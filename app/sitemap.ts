@@ -18,7 +18,7 @@ import { CARTILLAS, combinacionesPlanZona, fechaCartillaISO, indiceZonas, slugPl
 import { CARTILLAS_SINDICALES, provinciasConPagina } from '@/lib/data/sindicales-cartillas'
 import { DESCARGADO_CENTROS_OSECAC } from '@/lib/data/osecac-centros'
 import { coberturasMarca } from '@/lib/data/coberturas-marca'
-import { provinciasSEO, prepagaEnLocalidad } from '@/lib/data/zonas'
+import { provinciasSEO, prepagaEnLocalidad, ZONA_CANONICA_FICHA } from '@/lib/data/zonas'
 import { mesesArchivoAumentos } from '@/lib/data/aumentos'
 import { PREPAGAS_DERIVAR } from '@/lib/data/convenios'
 import { sanatoriosPublicables } from '@/lib/data/sanatorios-seo'
@@ -188,7 +188,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const zonaRoutes: MetadataRoute.Sitemap = provinciasSEO.flatMap((prov) => [
     { url: `${BASE}/prepagas/${prov.slug}`, lastModified: PRECIOS_UPDATE, changeFrequency: 'weekly' as const, priority: 0.85 },
     { url: `${BASE}/prepagas/${prov.slug}/mejores-prepagas`, lastModified: PRECIOS_UPDATE, changeFrequency: 'weekly' as const, priority: 0.8 },
-    ...prov.prepagas.filter((pz) => pz.enSitio).map((pz) => ({
+    // Sin las que tienen canonical a su ficha (ZONA_CANONICA_FICHA, 28-nov-2026)
+    ...prov.prepagas.filter((pz) => pz.enSitio && !ZONA_CANONICA_FICHA.includes(pz.slug)).map((pz) => ({
       url: `${BASE}/prepagas/${prov.slug}/${pz.slug}`,
       lastModified: PRECIOS_UPDATE,
       changeFrequency: 'monthly' as const,

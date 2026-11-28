@@ -1058,6 +1058,12 @@ export function ciudadesDestacadas(prepagaSlug: string): { href: string; nombre:
   })
 }
 
+// Prepagas que solo operan en el AMBA con los mismos planes y precios que su
+// ficha (28-nov-2026: Plan de Salud Hospital Italiano). La página por
+// provincia repetía la ficha y competía con ella: canonical a la ficha y
+// fuera del sitemap.
+export const ZONA_CANONICA_FICHA = ['hospital-italiano']
+
 export function getProvinciaSEO(slug: string): ProvinciaSEO | undefined {
   return provinciasSEO.find((p) => p.slug === slug)
 }

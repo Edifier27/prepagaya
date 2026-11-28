@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { prepagasEnSanatorio } from '@/lib/data/sanatorios-seo'
+import { BotonCotizarArriba } from '@/components/ui/BotonCotizarArriba'
 import { notFound } from 'next/navigation'
 import { prepagas, PRECIO_ACTUALIZADO, PRECIOS_FUENTE_URL, nivelPrecio } from '@/lib/data/prepagas'
 import { ciudadesDestacadas, getProvinciaSEO, provinciasSEO } from '@/lib/data/zonas'
@@ -178,6 +180,10 @@ function tituloFicha(prep: Prepaga) {
   const n = nombreCortoPrepaga(prep.nombre)
   const N = prep.planes.length
   const y = anioPrecios()
+  // Plan de Salud del Hospital Italiano (28-nov-2026): "hospital italiano plan de
+  // salud" (3.120 impresiones, pos. 10,5, CTR 0,1%) se repartía entre la ficha y
+  // las páginas "en CABA" y "en Buenos Aires". La ficha es la dueña y lo dice.
+  if (prep.slug === 'hospital-italiano') return `Plan de Salud Hospital Italiano: planes y precios ${y}`
   if (FICHAS_TITULO_PRECIO.includes(prep.slug) && Number.isFinite(precioDesde(prep))) {
     const mes = PRECIO_ACTUALIZADO.toLowerCase()
     const desde = pesosTitulo(precioDesde(prep))
@@ -1103,6 +1109,27 @@ export default async function PrepagaSlugPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      {/* Italiano con Swiss Medical (28-nov-2026): el que busca el plan del
+          Italiano puede tenerlo en cartilla con Swiss, según su cartilla oficial */}
+      {prep.slug === 'hospital-italiano' && (() => {
+        const sw = prepagasEnSanatorio('hospital-italiano').find((x) => x.prepagaSlug === 'swiss-medical')
+        if (!sw?.desde) return null
+        return (
+          <section className="py-10 bg-white border-t border-gray-100">
+            <div className="container max-w-3xl mx-auto rounded-2xl border-2 border-[#E8002D]/25 p-5 sm:p-6">
+              <h2 className="text-lg font-bold text-gray-900 mb-2">¿Querés atenderte en el Hospital Italiano con otra prepaga?</h2>
+              <p className="text-sm text-gray-700 leading-relaxed mb-4">
+                Swiss Medical tiene el Hospital Italiano en su cartilla: para internación desde el {sw.desde.label}{sw.guardia.length ? `, y para guardia en ${sw.guardia.map((g) => g.label).join(', ').replace(/, ([^,]*)$/, ' y $1')}` : ''} ({sw.fecha}). Sumás la red de sanatorios propios de Swiss y cotizando online tenés 15% OFF.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <BotonCotizarArriba desde="italiano-swiss" query="prepaga=swiss-medical" />
+                <Link href="/sanatorios/hospital-italiano" className="text-sm font-semibold text-[#E8002D] hover:underline">Qué prepagas atienden en el Hospital Italiano →</Link>
+              </div>
+            </div>
+          </section>
+        )
+      })()}
 
       {/* Para quién es ideal */}
       <section className="py-10 bg-gray-50 border-t border-gray-100">

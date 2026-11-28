@@ -253,6 +253,12 @@ export default async function SanatorioPage({ params }: Props) {
               ¿Te atendés en otro sanatorio también? Mirá qué plan los cubre a todos →
             </Link>
           </div>
+          {/* Hospital con plan propio (28-nov-2026): "hospital italiano plan de salud" es de la ficha */}
+          {slug === 'hospital-italiano' && (
+            <p className="mt-4 text-sm">
+              <Link href="/prepagas/hospital-italiano" className="font-semibold text-[#E8002D] hover:underline">¿Buscás el Plan de Salud del Hospital Italiano? Planes y precios →</Link>
+            </p>
+          )}
           {/* Quién es el dueño (28-nov-2026): compras de clínicas y red propia, con fuente */}
           {(() => {
             const ops = operacionesDeSanatorio(slug)
