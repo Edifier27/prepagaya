@@ -7,7 +7,7 @@ import { metaMarcaLugar } from '@/lib/seo/marca-lugar'
 import { sucursalesEnProvincia } from '@/lib/data/sucursales'
 import type { Metadata } from 'next'
 import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio } from '@/lib/data/prepagas'
-import { provinciasSEO, prepagaEnLocalidad, type PrepagaZona, type ProvinciaSEO } from '@/lib/data/zonas'
+import { provinciasSEO, prepagaEnLocalidad, ZONA_CANONICA_FICHA, type PrepagaZona, type ProvinciaSEO } from '@/lib/data/zonas'
 import { SITE_URL, formatPrecio } from '@/lib/utils'
 import { preciosDeZona } from '@/lib/precios/zona'
 import { NivelPrecioBadge } from '@/components/ui/NivelPrecioBadge'
@@ -16,6 +16,7 @@ import { BreadcrumbBar, CtaCotizador, FaqSection, FUERZA_LABEL, jsonLdArticle, j
 import { ldJson } from '@/lib/jsonld'
 
 export function prepagaZonaMetadata(prov: ProvinciaSEO, pz: PrepagaZona): Metadata {
+  const canonical = ZONA_CANONICA_FICHA.includes(pz.slug) ? `${SITE_URL}/prepagas/${pz.slug}` : `${SITE_URL}/prepagas/${prov.slug}/${pz.slug}`
   // Mismo criterio de precio real "desde" que /prepagas/[slug] y el hub
   // provincial (Search Console, sept 2026): "sancor salud mendoza" y
   // similares ya rankeaban en página 1 con CTR bajo por un título sin
@@ -31,7 +32,7 @@ export function prepagaZonaMetadata(prov: ProvinciaSEO, pz: PrepagaZona): Metada
     return {
       title: { absolute: propia.title },
       description: propia.description,
-      alternates: { canonical: `${SITE_URL}/prepagas/${prov.slug}/${pz.slug}` },
+      alternates: { canonical },
       keywords: [`${pz.nombre.toLowerCase()} ${prov.nombre.toLowerCase()}`, `${pz.nombre.toLowerCase()} ${prov.nombre.toLowerCase()} telefono`, `${pz.nombre.toLowerCase()} ${prov.capitalNombre.toLowerCase()}`, `${pz.nombre.toLowerCase()} ${prov.nombre.toLowerCase()} precios`],
     }
   }
@@ -42,7 +43,7 @@ export function prepagaZonaMetadata(prov: ProvinciaSEO, pz: PrepagaZona): Metada
         ? `${pz.nombre} en ${prov.nombre}: desde ${formatPrecio(precioMin)}/mes — Planes y precios`
         : `${pz.nombre} en ${prov.nombre}: ${nSuc ? 'sucursales, ' : ''}planes y precios ${new Date().getFullYear()}`,
     description: `¿Qué cubre ${pz.nombre} en ${prov.nombre}?${precioMin ? ` Planes desde ${formatPrecio(precioMin)}/mes.` : ''} Cobertura en la provincia y planes actualizados ${PRECIO_ACTUALIZADO.toLowerCase()}. Compará con las demás prepagas de ${prov.nombre} y cotizá online.`,
-    alternates: { canonical: `${SITE_URL}/prepagas/${prov.slug}/${pz.slug}` },
+    alternates: { canonical },
     keywords: [`${pz.nombre.toLowerCase()} ${prov.nombre.toLowerCase()}`, `${pz.nombre.toLowerCase()} en ${prov.nombre.toLowerCase()}`, `${pz.nombre.toLowerCase()} ${prov.capitalNombre.toLowerCase()}`, `${pz.nombre.toLowerCase()} ${prov.nombre.toLowerCase()} precios`],
   }
 }
