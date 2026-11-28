@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SITE_URL } from '@/lib/utils'
 import { estructuraPrepagas, ESTRUCTURA_FECHA } from '@/lib/data/estructura-prepagas'
-import { SANATORIOS_SEO, prepagasEnSanatorio } from '@/lib/data/sanatorios-seo'
+import { SANATORIOS_SEO, ASESOR_FECHA, prepagasEnSanatorio } from '@/lib/data/sanatorios-seo'
 import { SANATORIOS_PROPIOS, operacionesClinicas, OPERACIONES_ACTUALIZADO } from '@/lib/data/operaciones-clinicas'
 import { BreadcrumbSchema } from '@/components/ui/BreadcrumbSchema'
 import { BotonCotizarArriba } from '@/components/ui/BotonCotizarArriba'
@@ -111,6 +111,11 @@ export default async function RedPropiaPage({ params }: Props) {
       q: `¿${est.nombre} tiene clínicas en Rosario?`,
       a: `Sí. En ${rosario.fecha}, ${est.nombre} y Chicago Capital compraron el Grupo Oroño: Sanatorio Parque, Sanatorio de Niños, Instituto Cardiovascular de Rosario, Maternidad Oroño, GO Sanatorio Funes, Diagnóstico Médico Oroño e INECO Oroño.`,
     }] : []),
+    // "diagnostico maipu atiende swiss medical" (28-nov-2026): todos los planes, según Darío como asesor oficial
+    ...(maipu && prepaga === 'swiss-medical' ? [{
+      q: '¿Diagnóstico Maipú atiende Swiss Medical?',
+      a: `Sí, a todos los planes de Swiss Medical, incluidos el S1 y el SMG02, según nuestro asesor oficial (${ASESOR_FECHA}). Además, desde ${maipu.fecha} Diagnóstico Maipú es de Swiss Medical.`,
+    }] : []),
     {
       q: `¿Conviene atenderse en la red propia de ${est.nombre}?`,
       a: `Según nuestros asesores oficiales de ${est.nombre}, la prepaga concentra la internación y las cirugías de sus socios en sus propios sanatorios. Igual, qué sanatorio te cubre depende de tu plan: en la tabla de arriba está desde qué plan entra cada uno, según la cartilla oficial.`,
@@ -184,7 +189,7 @@ export default async function RedPropiaPage({ params }: Props) {
             <h2 className="text-xl font-bold text-gray-900 mb-3">Diagnóstico y centros médicos</h2>
             <ul className="space-y-3 text-sm text-gray-700">
               <li><strong className="text-gray-900">{est.centrosMedicos} centros médicos propios.</strong> {est.nota}</li>
-              {maipu && <li><strong className="text-gray-900">Diagnóstico Maipú ({maipu.fecha}).</strong> {maipu.detalle}</li>}
+              {maipu && <li><strong className="text-gray-900">Diagnóstico Maipú ({maipu.fecha}).</strong> {maipu.detalle}{prepaga === 'swiss-medical' && ` Atiende a todos los planes de Swiss Medical, incluidos el S1 y el SMG02, según nuestro asesor oficial (${ASESOR_FECHA}).`}</li>}
               {icba && <li><strong className="text-gray-900"><Link href="/sanatorios/instituto-cardiovascular-de-buenos-aires" className="hover:text-[#E8002D] hover:underline">ICBA</Link> ({icba.fecha}).</strong> {icba.detalle}</li>}
             </ul>
           </section>
