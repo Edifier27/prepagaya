@@ -880,7 +880,8 @@ export const obrasSociales: ObraSocialData[] = [
     nombre: 'OSSACRA (Amasalud)',
     emoji: '🏠',
     tipo: 'sindical',
-    titulo: 'OSSACRA (Amasalud): la obra social de amas de casa, teléfonos (2026)',
+    // 28-nov-2026: "ossacra obra social" (1.856 impresiones, CTR 0,11%)
+    titulo: 'OSSACRA obra social (Amasalud): amas de casa, teléfonos y afiliación',
     metaDescripcion: 'OSSACRA, la obra social del Sindicato de Amas de Casa, y su plan de salud Amasalud: teléfono 0800 345 2627, quién puede afiliarse y cómo pasar tus aportes.',
     descripcion: 'La obra social del Sindicato de Amas de Casa de la República Argentina; Amasalud es su plan de salud.',
     intro: 'OSSACRA es la Obra Social de la Asociación Civil Prosindicato de Amas de Casa de la República Argentina, inscripta en el Registro Nacional de Obras Sociales con el número 0-0150-8. Amasalud es el nombre de su plan de salud. Nació para las amas de casa y hoy también cubre a trabajadoras y trabajadores de otras actividades, con alcance nacional.',

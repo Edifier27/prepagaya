@@ -60,7 +60,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { ficha: f, entidad: e } = r
     // Intenciones de búsqueda (autocompletado de Google, 1-oct-2026): teléfono,
     // código, afiliación/baja, discapacidad, monotributo y "¿es buena?"
-    const title = `${f.nombreCorto}: teléfono, código y cómo cambiarte (2026)`
+    // 28-nov-2026: se busca "[sigla] obra social" ("osmata obra social" 2.205
+    // impresiones, CTR 0,23%; "osuomra obra social" 706, 0,28%). El título arranca así.
+    const sigla = f.nombreCorto.replace(/\s*\(.*\)$/, '')
+    const quien = f.nombreCorto.match(/\(([^)]*)\)/)?.[1]
+    const title = `${sigla} obra social${quien ? ` (${quien})` : ''}: teléfono, código y cómo cambiarte`
     const description = `${f.nombreCorto}: código ${codigoSeisDigitos(e.codigo!)}${e.telefono ? `, teléfono ${e.telefono}` : ''}, cómo darte de baja, qué cubre en discapacidad y si acepta monotributistas. Y cómo pasar tus aportes a Swiss Medical pagando solo la diferencia.`
     return {
       title,
