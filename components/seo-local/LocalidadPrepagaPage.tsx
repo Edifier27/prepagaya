@@ -7,7 +7,7 @@ import { metaMarcaLugar } from '@/lib/seo/marca-lugar'
 import { sucursalesEnLocalidad } from '@/lib/data/sucursales'
 import type { Metadata } from 'next'
 import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio } from '@/lib/data/prepagas'
-import { provinciasSEO, prepagaEnLocalidad, type PrepagaZona, type ProvinciaSEO, type LocalidadZona } from '@/lib/data/zonas'
+import { provinciasSEO, prepagaEnLocalidad, ZONA_CANONICA_FICHA, type PrepagaZona, type ProvinciaSEO, type LocalidadZona } from '@/lib/data/zonas'
 import { SITE_URL, formatPrecio } from '@/lib/utils'
 import { preciosDeZona, zonaDeLocalidad } from '@/lib/precios/zona'
 import { NivelPrecioBadge } from '@/components/ui/NivelPrecioBadge'
@@ -25,6 +25,12 @@ import { ldJson } from '@/lib/jsonld'
 // datos ya verificados (pz.cartillaLocal / prep.profesionales) — nada inventado.
 const UMBRAL_CARTILLA_FINA = 3
 
+// Prepagas con canonical a su ficha (ZONA_CANONICA_FICHA, 28-nov-2026: Plan de
+// Salud Hospital Italiano, mismos planes y precios en cada barrio del AMBA)
+function canonicalLocalidad(prov: ProvinciaSEO, loc: LocalidadZona, pz: PrepagaZona): string {
+  return ZONA_CANONICA_FICHA.includes(pz.slug) ? `${SITE_URL}/prepagas/${pz.slug}` : `${SITE_URL}/prepagas/${prov.slug}/${loc.slug}/${pz.slug}`
+}
+
 export function localidadPrepagaMetadata(prov: ProvinciaSEO, loc: LocalidadZona, pz: PrepagaZona): Metadata {
   const corto = nombreCorto(loc.nombre)
   const year = new Date().getFullYear()
@@ -39,7 +45,7 @@ export function localidadPrepagaMetadata(prov: ProvinciaSEO, loc: LocalidadZona,
     return {
       title: { absolute: propia.title },
       description: propia.description,
-      alternates: { canonical: `${SITE_URL}/prepagas/${prov.slug}/${loc.slug}/${pz.slug}` },
+      alternates: { canonical: canonicalLocalidad(prov, loc, pz) },
       keywords: [`${pz.nombre.toLowerCase()} ${corto.toLowerCase()}`, `${pz.nombre.toLowerCase()} ${corto.toLowerCase()} telefono`, `${pz.nombre.toLowerCase()} ${corto.toLowerCase()} sucursal`, `planes ${pz.nombre.toLowerCase()} ${corto.toLowerCase()}`],
     }
   }
@@ -58,7 +64,7 @@ export function localidadPrepagaMetadata(prov: ProvinciaSEO, loc: LocalidadZona,
     description: suc.length
       ? `${suc.length === 1 ? 'Sucursal' : 'Sucursales'} de ${pz.nombre} en ${corto}: ${suc.slice(0, 2).map((x) => x.direccion.split(' - ')[0]).join(' y ')}. Planes y precios (${PRECIO_ACTUALIZADO.toLowerCase()}) y cotización online gratis.`
       : `Planes y precios de ${pz.nombre} en ${loc.nombre}, ${prov.nombre} (${PRECIO_ACTUALIZADO.toLowerCase()}), cobertura en la zona y cotización online gratis, sin DNI.`,
-    alternates: { canonical: `${SITE_URL}/prepagas/${prov.slug}/${loc.slug}/${pz.slug}` },
+    alternates: { canonical: canonicalLocalidad(prov, loc, pz) },
     keywords: [
       `${pz.nombre.toLowerCase()} en ${corto.toLowerCase()}`,
       `${pz.nombre.toLowerCase()} ${corto.toLowerCase()} precios`,

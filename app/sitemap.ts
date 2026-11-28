@@ -204,7 +204,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Cruce localidad × prepaga (ej. "Swiss Medical en Bahía Blanca") —
     // un nivel más específico que la ficha de prepaga a nivel provincial.
     ...prov.localidades.flatMap((loc) =>
-      prov.prepagas.filter((pz) => prepagaEnLocalidad(pz, loc.slug)).map((pz) => ({
+      prov.prepagas.filter((pz) => prepagaEnLocalidad(pz, loc.slug) && !ZONA_CANONICA_FICHA.includes(pz.slug)).map((pz) => ({
         url: `${BASE}/prepagas/${prov.slug}/${loc.slug}/${pz.slug}`,
         lastModified: PRECIOS_UPDATE,
         changeFrequency: 'monthly' as const,
