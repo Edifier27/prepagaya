@@ -22,7 +22,9 @@ const URL = `${SITE_URL}/calculadora-aportes`
 const ALTO_WIDGET = 510
 
 export const metadata: Metadata = {
-  title: 'Calculadora de aportes: cuánto pagás de diferencia si pasás tu obra social a una prepaga',
+  // 28-nov-2026: 84 caracteres, Google lo cortaba (CTR 0,9% en pos. 4,8; lo normal
+  // del sitio en esa posición es ~2,6%). Convierte al 1,5%.
+  title: { absolute: 'Calculadora de aportes: cuánto pagás de prepaga con tu sueldo' },
   description: 'Poné tu sueldo bruto y mirá cuánto de tus aportes llega a la prepaga y cuántos planes te quedan cubiertos sin pagar diferencia. Con los precios oficiales con aportes.',
   alternates: { canonical: URL },
   openGraph: {
