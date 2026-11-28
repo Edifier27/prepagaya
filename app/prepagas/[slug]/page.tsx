@@ -200,6 +200,15 @@ function descripcionFicha(prep: Prepaga, desde: number) {
   const mes = PRECIO_ACTUALIZADO.toLowerCase()
   // El 15% OFF solo en Swiss Medical (29-oct-2026: lo decía en todas)
   const cierre = prep.slug === 'swiss-medical' ? 'Tu precio con 15% OFF, sin DNI.' : 'Cotizá gratis para tu edad, sin DNI.'
+  // Sancor (28-nov-2026): "sancor salud" 7.003 impresiones con CTR 0,13%; se
+  // busca "plan 1000 precio" y "plan 3000 precio". Precios del cuadro oficial a los 30.
+  if (prep.slug === 'sancor-salud') {
+    const p = (s: string) => prep.planes.find((x) => x.slug === s)?.precio
+    const [f700, p1000, p3000] = [p('f700'), p('plan-1000'), p('plan-3000')]
+    if (f700 && p1000 && p3000) {
+      return `Precios oficiales de Sancor Salud (${mes}) a los 30 años: F700 ${pesosTitulo(f700)}, Plan 1000 ${pesosTitulo(p1000)} y Plan 3000 ${pesosTitulo(p3000)}. Sus ${N} planes comparados.`
+    }
+  }
   if (FICHAS_TITULO_PRECIO.includes(prep.slug) && Number.isFinite(desde)) {
     const plan = codigoCorto([...prep.planes].sort((a, b) => a.precio - b.precio)[0].nombre)
     const sinCopago = prep.planes.every((pl) => !pl.copago) ? ', sin copago en todos' : ''

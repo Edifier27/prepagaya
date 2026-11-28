@@ -13,6 +13,28 @@ import { PARES_CRUZADOS, comparacionCruzada, EQUIVALENCIAS_OSDE_SWISS } from '@/
 import { escalaPorEdad } from '@/lib/precios/motor'
 import { ComparacionCruzadaPage } from '@/components/comparativas/ComparacionCruzadaPage'
 import { ldJson } from '@/lib/jsonld'
+import { precioPlan } from '@/lib/precios/en'
+
+// Título y descripción con el dato concreto (28-nov-2026): "Swiss Medical vs
+// OSDE" convierte al 4% (97 visitantes/mes, 4 leads) pero tenía CTR 1,26% en
+// posición 5,1, con un título genérico ("¿Cuál es mejor en 2026?"). Precios de
+// lista a los 30 años del cuadro oficial; Swiss con el 15% OFF online.
+const PAR_META: Record<string, { otraSlug: string; otraPlan: string; otraNombre: string; otraCorto: string; otraPlanNombre: string }> = {
+  'swiss-medical-vs-osde': { otraSlug: 'osde', otraPlan: '210', otraNombre: 'OSDE', otraCorto: '210', otraPlanNombre: 'OSDE 210' },
+  'swiss-medical-vs-sancor-salud': { otraSlug: 'sancor-salud', otraPlan: 'plan-3000', otraNombre: 'Sancor Salud', otraCorto: '3000', otraPlanNombre: 'Sancor Salud Plan 3000' },
+}
+const pesosAR = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
+function metaPar(slug: string): { titulo: string; descripcion: string } | null {
+  const m = PAR_META[slug]
+  if (!m) return null
+  const sw = precioPlan('swiss-medical', 'smg20')
+  const ot = precioPlan(m.otraSlug, m.otraPlan)
+  if (!Number.isFinite(sw) || !Number.isFinite(ot)) return null
+  return {
+    titulo: `Swiss Medical vs ${m.otraNombre} 2026: SMG20 vs ${m.otraCorto}, precio y cartilla`,
+    descripcion: `Precio oficial a los 30 años (${PRECIO_ACTUALIZADO.toLowerCase()}): Swiss Medical SMG20 ${pesosAR(sw)}, ${pesosAR(sw * 0.85)} con 15% OFF online; ${m.otraPlanNombre} ${pesosAR(ot)}. Cartilla y cuál te conviene.`,
+  }
+}
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -35,6 +57,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const comp = comparativas.find((c) => c.slug === slug)
   if (!comp) return {}
+  const par = metaPar(slug)
+  if (par) {
+    return {
+      title: { absolute: par.titulo },
+      description: par.descripcion,
+      alternates: { canonical: `${SITE_URL}/comparativas/${slug}` },
+      openGraph: { title: par.titulo, description: par.descripcion, type: 'article', images: [OG_IMAGE] },
+    }
+  }
   return {
     title: comp.titulo,
     description: comp.descripcion,
