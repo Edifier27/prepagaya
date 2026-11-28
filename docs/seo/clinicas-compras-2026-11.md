@@ -67,8 +67,12 @@ Contexto: las cámaras (ADECRA, ACAMI, CAPRESS) piden audiencia por la crisis y 
 4. **"[Sanatorio] atiende Swiss Medical"** (28-nov):
    - Juncal, Bazterrica y Santa Isabel ya tenían página (1.833, 1.136 y 1.324 impresiones). El primer análisis las dio por faltantes por error.
    - Juncal y Santa Isabel están en la cartilla de Swiss desde el SMG02 y el S1, y responden "Sí" desde el 27-nov.
-   - En los sanatorios del AMBA que no figuran en la cartilla de Swiss, la página ahora responde "¿atiende Swiss Medical?" con un "No figura", la fecha del relevamiento y la derivación a un asesor. Son Bazterrica, Anchorena, Colegiales, Sirio Libanés, Bernal e Itoiz.
-   - Pendiente: confirmar con Swiss si alguno entró a la cartilla después del 22-sep.
+   - El buscador de Swiss relevado el 22-sep está incompleto en el AMBA. El "No figura" genérico que se publicó el 28-nov estaba mal y se sacó el mismo día.
+   - Con los datos de Darío como asesor oficial (28-nov), las páginas responden así:
+     - Anchorena, Colegiales, Sirio Libanés, Bernal e Itoiz: "Sí, desde todos los planes" (el S1 comparte cartilla con el SMG02);
+     - Bazterrica: "No, sin convenio".
+   - Páginas nuevas con el mismo criterio: Clínica IMA (Adrogué), Clínica Espora, Maternidad Oroño y GO Sanatorio Funes.
+   - Pendiente: la cartilla de Swiss que usan los asesores, para cruzarla completa contra la nuestra.
 
 ## Volúmenes (Planificador de Google Ads, 28-nov-2026)
 
@@ -76,7 +80,7 @@ Planificador de palabras clave de la cuenta de Google Ads, Argentina, Google, pr
 
 | Frase | Búsquedas/mes | Página nuestra |
 |---|---|---|
-| diagnostico maipu | 135.000 | **no hay** |
+| diagnostico maipu | 135.000 | sin página propia; se cubre en la red propia de Swiss y en el informe |
 | sanatorio las lomas | 49.500 | `/sanatorios/sanatorio-las-lomas` |
 | icba | 40.500 | `/sanatorios/instituto-cardiovascular-de-buenos-aires` |
 | go sanatorio funes | 5.400 | `/sanatorios/go-sanatorio-funes` |
@@ -99,7 +103,11 @@ Planificador de palabras clave de la cuenta de Google Ads, Argentina, Google, pr
 ### Qué dicen, con el criterio del sitio (volumen × intención de compra)
 
 1. **El volumen está en los nombres propios y es navegacional.** Quien busca "diagnostico maipu" o "sanatorio las lomas" casi siempre quiere un turno, un teléfono o un resultado, no una prepaga. Lo que se puede captar es una parte: el que pregunta qué cobertura lo atiende o de quién es. No reemplaza a las búsquedas transaccionales ("[prepaga] planes", "precio"), que siguen primero.
-2. **Hueco más grande: Diagnóstico Maipú (135.000) no tiene página.** Es de Swiss Medical desde oct-2025. La cartilla de Swiss que tenemos bajada no lo lista (es una red de diagnóstico, no un sanatorio), así que la página no puede salir solo del cruce de cartillas: necesita la confirmación del asesor, como Maternidad Oroño y GO Funes (`todos: true`). Si Darío lo confirma, es la próxima página.
+2. **Diagnóstico Maipú (135.000) sin página propia, a propósito.**
+   - Casi todo es búsqueda navegacional: turnos, resultados, sedes.
+   - No figura en ninguna cartilla oficial bajada (los "Maipú" que aparecen son del departamento de Mendoza). Además es laboratorio e imágenes, sin internación ni guardia, así que no encaja en `/sanatorios/[slug]`.
+   - Lo que se puede captar son unas 100 búsquedas por mes ("diagnostico maipu swiss medical", "atiende swiss medical", "es de swiss medical"). Esa intención ya la cubren la red propia de Swiss, el informe de compras y la ficha de Swiss: es de Swiss desde oct-2025, con fuentes, confirmado por Darío.
+   - Pendiente: si Darío confirma que atiende a todos los planes de Swiss (incluido S1/SMG02), sumar en la red propia la pregunta "¿Diagnóstico Maipú atiende Swiss Medical?", atribuida al asesor oficial y sin inventar planes.
 3. **Swiss Medical + clínica es poco volumen pero con la intención correcta.** "clinica swiss medical" (390), "clinicas de swiss medical" (170) y "sanatorios de swiss medical" (70) ya tienen URL dueña: la red propia de Swiss, cuyo título dice "Clínicas y sanatorios de Swiss Medical". No hace falta otra página.
 4. **"[Clínica] atiende Swiss Medical" no justifica páginas nuevas.** Va de 10 a 70 por frase. Se cubre con la pregunta en cada `/sanatorios/[slug]`; donde falte el sanatorio, se suma al listado solo si tiene volumen propio.
 5. **"Dueño de…" (Swiss 590, Galeno 110, OSDE 90) y los grupos (Gamma y Olmos, 1.900 c/u)** son informativos. Los responde el informe de compras. No crear URLs aparte.
