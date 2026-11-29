@@ -325,6 +325,7 @@ export const guias: GuiaData[] = [
         {
           titulo: 'Qué pasa a los 21 (si no estudia) o a los 26',
           cuerpo: 'Deja de ser parte del grupo familiar primario y sale de la cobertura del titular. Si trabaja en relación de dependencia, tiene su propia obra social con sus aportes, y puede elegir otra con la opción de cambio. Si es monotributista, la cuota del monotributo incluye la obra social. Si no trabaja, la alternativa es un plan particular de prepaga.',
+          enlaces: [{ texto: 'Obra social o prepaga para estudiantes universitarios', url: '/para/estudiantes-universitarios' }],
           cta: {
             texto: 'A esa edad los planes de prepaga están entre los más baratos de la lista. Te cotizamos online con 15% OFF.',
             boton: 'Cotizar plan joven',

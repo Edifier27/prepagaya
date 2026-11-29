@@ -58,3 +58,20 @@ export function faqEstudiante(): { q: string; a: string } | null {
     a: `Lo mismo que para un argentino de tu edad: el precio depende de la edad y del plan, no de la nacionalidad. Para una persona de ${EDAD_ESTUDIANTE} años, la lista oficial de ${PRECIO_ACTUALIZADO.toLowerCase()} de Swiss Medical en CABA y GBA es: ${filas.join('; ')} por mes (contratación directa, IVA incluido). Cotizando online tenés 15% OFF.`,
   }
 }
+
+// Estudiantes universitarios (29-nov-2026): la cuota a los 22 años de los
+// planes más baratos de cada prepaga, del cuadro oficial del mes.
+const PLANES_UNIVERSITARIO: [string, string][] = [['swiss-medical', 's1'], ['swiss-medical', 'smg02'], ['osde', '210'], ['sancor-salud', 'f700'], ['avalian', 'as100'], ['premedic', 'plan-c100']]
+
+export function faqUniversitario(): { q: string; a: string } | null {
+  const filas = PLANES_UNIVERSITARIO.flatMap(([slug, plan]) => {
+    const r = precioGrupo(slug, plan, [EDAD_ESTUDIANTE], 'caba')
+    const nombre = nombrePlan(slug, plan)
+    return r && nombre ? [`${nombre}, ${formatPrecio(r.total)}`] : []
+  })
+  if (filas.length < 3) return null
+  return {
+    q: '¿Cuánto sale una prepaga para un estudiante universitario?',
+    a: `Depende de la edad y del plan: a los ${EDAD_ESTUDIANTE} años, los planes están entre los más baratos de cada lista. Según los cuadros oficiales de ${PRECIO_ACTUALIZADO.toLowerCase()} (CABA y GBA, contratación directa, IVA incluido), por mes: ${filas.join('; ')}. Los planes con copago tienen la cuota más baja y cobran un monto fijo en cada consulta. Cotizando online tenés 15% OFF.`,
+  }
+}

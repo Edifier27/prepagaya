@@ -9,7 +9,7 @@ import { SITE_NAME, SITE_URL, formatPrecio, CONTENT_UPDATE, OG_IMAGE } from '@/l
 import { PrepagaLogo } from '@/components/ui/PrepagaLogo'
 import { NivelPrecioBadge } from '@/components/ui/NivelPrecioBadge'
 import { PreciosMayores, faqPreciosMayores } from '@/components/perfiles/PreciosMayores'
-import { faqAporteMonotributo, faqEstudiante, faqFamilia } from '@/lib/perfiles-faq'
+import { faqAporteMonotributo, faqEstudiante, faqFamilia, faqUniversitario } from '@/lib/perfiles-faq'
 import { ldJson } from '@/lib/jsonld'
 
 const FAQ_CON_DATOS: Record<string, () => { q: string; a: string } | null> = {
@@ -17,6 +17,7 @@ const FAQ_CON_DATOS: Record<string, () => { q: string; a: string } | null> = {
   familias: faqFamilia,
   monotributistas: faqAporteMonotributo,
   'estudiantes-extranjeros': faqEstudiante,
+  'estudiantes-universitarios': faqUniversitario,
 }
 
 interface Props {
