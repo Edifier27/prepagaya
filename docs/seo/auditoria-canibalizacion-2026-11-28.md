@@ -47,3 +47,22 @@ El bloque de obras sociales suma 529.000 impresiones en 3 meses.
   - el molde de las 57 fichas del registro pasa a "[SIGLA] obra social ([sindicato]): teléfono, código y cómo cambiarte";
   - OSSACRA, que tiene título propio, pasa a "OSSACRA obra social (Amasalud): …".
 - **Base para medir** (Search Console al 22-nov): las 57 fichas suman 717 clics y 164.405 impresiones, CTR 0,44%. Medir el 12-dic y el 26-dic.
+
+## 4. Página de universitarios (29-nov)
+
+Darío decidió hacer una página propia: `/para/estudiantes-universitarios`, con el título "Obra social o prepaga para estudiantes universitarios 2026".
+
+**Qué intención toma y con qué no compite**:
+- Toma "qué cobertura tengo si estudio": obra social de los padres hasta los 25, lo que da la universidad, trabajo o monotributo, y prepaga.
+- No compite con `/para/jovenes`, que es sobre el plan más barato y le cede la palabra "prepaga para estudiantes".
+- No compite con la guía de hijos de 21 a 25, que es sobre la ley.
+- Las tres se enlazan entre sí, y también la de estudiantes extranjeros.
+
+**Datos con fuente**:
+- Ley 23.660, artículo 9.
+- PASoS de la UNC (unc.edu.ar).
+- Programa de salud de la UBA para alumnos sin cobertura (extension.rec.uba.ar).
+- Precios a los 22 años, del cuadro oficial del mes.
+- No nombré servicios de otras universidades (UNR, UNLP, UNT, UNNE) que no pude verificar en fuentes oficiales.
+
+**Medición**: hoy no tiene impresiones. Revisar en Search Console el 26-dic las consultas con "estudiantes universitarios" y "para estudiantes".

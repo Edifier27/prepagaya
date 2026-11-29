@@ -2,6 +2,7 @@ import type { Prepaga } from '@/types'
 import { PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
 import { formatPrecio } from '@/lib/utils'
 import { extremosA30 } from '@/lib/precios/resumen'
+import { EDAD_MAX_HIJO_SWISS, EDAD_TARIFA_HIJO } from '@/lib/data/swiss-grupo-familiar'
 
 // Extremos del mercado a los 30 años, del cuadro oficial (28-oct-2026)
 const A30 = extremosA30()
@@ -260,7 +261,10 @@ export const perfiles: PerfilData[] = [
         a: 'Según las listas oficiales que cada prepaga declara ante la Superintendencia de Servicios de Salud, la cuota más baja es la del Plan C-100 de Premedic, con copago. Entre las prepagas grandes, el S1 de Swiss Medical es su plan más económico. Todos los planes cubren como mínimo el Programa Médico Obligatorio. Cotizá gratis para ver el monto exacto a tu edad, con 15% OFF online.',
       },
     ],
-    keywords: ['prepaga economica jovenes', 'prepaga barata argentina 2026', 'prepaga para estudiantes', 'prepaga mas barata argentina'],
+    relacionados: [
+      { href: '/para/estudiantes-universitarios', titulo: '¿Estudiás en la facultad?', texto: 'Obra social o prepaga para estudiantes universitarios' },
+    ],
+    keywords: ['prepaga economica jovenes', 'prepaga barata argentina 2026', 'prepaga mas barata argentina'],
   },
   {
     slug: 'extranjeros',
@@ -430,11 +434,116 @@ export const perfiles: PerfilData[] = [
       },
     ],
     relacionados: [
+      { href: '/para/estudiantes-universitarios', titulo: '¿Ya tenés residencia permanente?', texto: 'Obra social o prepaga para estudiantes universitarios' },
       { href: '/para/extranjeros', titulo: '¿No venís a estudiar?', texto: 'Prepaga para extranjeros en Argentina: trabajo, residencia y jubilados' },
       { href: '/guias/seguro-medico-obligatorio-extranjeros', titulo: '¿Qué exige el decreto 366?', texto: 'Seguro médico obligatorio para extranjeros: qué pide la ley y quién está exento' },
       { href: '/pt/plano-de-saude-argentina', titulo: 'Lê em português?', texto: 'Plano de saúde na Argentina para estudantes brasileiros' },
     ],
     keywords: ['seguro medico para estudiantes extranjeros en argentina', 'prepaga para estudiantes extranjeros', 'seguro medico para estudiar en argentina', 'estudiar medicina en argentina seguro medico', 'certificado de cobertura medica para dni'],
+  },
+  {
+    // Estudiantes universitarios (29-nov-2026, Darío: "armala como página
+    // propia"). Autocompletado: "obra social para estudiantes universitarios"
+    // (+ UBA, UNC, UNR, UNLP, UNT, UNNE), "prepaga para estudiantes
+    // universitarios", "seguro médico para universitarios". No compite con
+    // /para/jovenes (precio, plan barato) ni con la guía de hijos de 21 a 25
+    // (la ley): esta responde "qué cobertura tengo si estudio" y enlaza a las
+    // dos. Ver docs/seo/auditoria-canibalizacion-2026-11-28.md.
+    slug: 'estudiantes-universitarios',
+    nombre: 'Estudiantes universitarios',
+    emoji: '📚',
+    titulo: 'Obra social o prepaga para estudiantes universitarios',
+    tituloSeo: 'Obra social o prepaga para estudiantes universitarios 2026',
+    metaDescripcion: 'Si estudiás y tenés hasta 25 años, seguís en la obra social de tus padres. Si no, qué da tu universidad (UBA, UNC) y cuánto sale una prepaga a tu edad, con precios oficiales.',
+    descripcion: `Si tenés hasta 25 años, sos soltero, estudiás y estás a cargo de tu papá o tu mamá, seguís en su obra social: lo dice la Ley 23.660. Si tenés 26 o más, si tus padres no tienen obra social o si venís de otro país, tenés tres caminos: el servicio de salud de tu universidad, que en general es para quienes no tienen ninguna cobertura; la obra social de tu trabajo o del monotributo; o un plan de prepaga, que a tu edad está entre los más baratos de cada lista.`,
+    necesidades: [
+      'Saber si seguís cubierto por la obra social de tus padres',
+      'Una cuota que entre en un presupuesto de estudiante',
+      'Guardia y médicos cerca de la facultad o de donde vivís',
+      'Salud mental: psicología y psiquiatría',
+      'Turnos y credencial desde el celular',
+      'Cobertura que siga si te mudás de ciudad para estudiar',
+    ],
+    prepagasRecomendadas: [
+      { slug: 'swiss-medical', razon: `El S1, con copago, es su cuota más baja según su lista oficial, y el SMG02 tiene la misma cartilla sin copago en consultas. Si tus padres son socios, podés seguir en su grupo hasta los ${EDAD_MAX_HIJO_SWISS} años.` },
+      { slug: 'osde', razon: 'En su lista oficial, los jóvenes de hasta 27 años pagan bastante menos que un adulto.' },
+      { slug: 'sancor-salud', razon: 'Los planes F700 y F800, con copago, son sus cuotas más bajas según su lista oficial.' },
+      { slug: 'premedic', razon: 'Tiene la cuota más baja del mercado según las listas oficiales: el Plan C-100, con copago. Su red está concentrada en CABA y GBA.' },
+    ],
+    planesRecomendados: [
+      { prepagaSlug: 'swiss-medical', planSlug: 's1', razon: 'La cuota más baja de Swiss Medical, con copago. Cartilla Nubial Quality: en CABA, Hospital Británico, Güemes y Trinidad' },
+      { prepagaSlug: 'swiss-medical', planSlug: 'smg02', razon: 'La misma cartilla que el S1, sin copago en consultas' },
+      { prepagaSlug: 'osde', planSlug: '210', razon: 'Hasta los 27 años paga mucho menos que un adulto según su lista oficial' },
+      { prepagaSlug: 'premedic', planSlug: 'plan-c100', razon: 'La cuota más baja del mercado según las listas oficiales, con copago' },
+    ],
+    faq: [
+      {
+        q: '¿Hasta qué edad me cubre la obra social de mis padres si estudio?',
+        a: 'Hasta los 25 años inclusive, si sos soltero, estás a exclusivo cargo de tu papá o tu mamá y cursás estudios regulares oficialmente reconocidos (Ley 23.660, artículo 9). La obra social te pide el certificado de alumno regular. Si no estudiás, la cobertura llega hasta los 21.',
+      },
+      {
+        q: '¿Y si mis padres tienen prepaga?',
+        a: `La Ley 23.660 rige para las obras sociales. En un plan particular de prepaga, la edad la fija el contrato de cada empresa: en Swiss Medical, los hijos solteros pagan tarifa de hijo hasta los ${EDAD_TARIFA_HIJO} años y pueden seguir en el grupo hasta los ${EDAD_MAX_HIJO_SWISS}, pagando como un adulto de su edad.`,
+      },
+      {
+        q: '¿La universidad me da obra social?',
+        a: 'Algunas universidades públicas tienen un servicio de salud para sus estudiantes, en general para quienes no tienen obra social ni prepaga. La UNC tiene el PASoS, gratuito, con especialidades, estudios e internación en el Hospital Nacional de Clínicas y otros centros. La UBA tiene un programa de atención primaria para alumnos sin cobertura. En las demás, preguntá en la Secretaría de Asuntos Estudiantiles o de Bienestar de tu facultad.',
+      },
+      {
+        q: '¿Cómo demuestro que no tengo obra social?',
+        a: 'Con el certificado de negativa de ANSES, que se descarga gratis en la web de ANSES con tu CUIL. Lo piden los servicios de salud de las universidades y los hospitales públicos.',
+      },
+      {
+        q: 'Trabajo mientras estudio, ¿qué cobertura tengo?',
+        a: 'Si trabajás en relación de dependencia, tenés tu propia obra social con tus aportes y podés pasarlos a una prepaga pagando la diferencia. Si sos monotributista, la cuota del monotributo incluye la obra social, y también la podés derivar a una prepaga.',
+      },
+      {
+        q: 'Soy extranjero y vengo a estudiar, ¿qué necesito?',
+        a: 'Mientras no tengas residencia permanente, el DNU 366/2025 pide seguro de salud y los hospitales públicos te cobran la atención programada; las emergencias se atienden siempre. Swiss Medical te afilia con pasaporte o residencia precaria, y te damos el certificado de cobertura para tu DNI.',
+      },
+    ],
+    secciones: [
+      {
+        titulo: '¿Qué cobertura tenés según tu situación?',
+        parrafos: [
+          'La respuesta depende de tu edad, de si tus padres tienen obra social o prepaga y de si trabajás:',
+        ],
+        tabla: {
+          columnas: ['Tu situación', 'Qué cobertura tenés'],
+          filas: [
+            ['Hasta 21 años, soltero', 'La obra social de tu papá o tu mamá, estudies o no'],
+            ['De 21 a 25 años, soltero, estudiando y a cargo de tus padres', 'Seguís en su obra social presentando el certificado de alumno regular'],
+            ['26 años o más', 'Salís de la obra social de tus padres: necesitás tu propia cobertura'],
+            ['Tus padres tienen prepaga particular', `Depende del contrato. En Swiss Medical, tarifa de hijo hasta los ${EDAD_TARIFA_HIJO} y en el grupo hasta los ${EDAD_MAX_HIJO_SWISS}`],
+            ['Trabajás en relación de dependencia', 'Tu propia obra social, que podés pasar a una prepaga'],
+            ['Sos monotributista', 'La obra social que incluye la cuota del monotributo'],
+            ['Venís de otro país', 'Seguro o prepaga mientras no tengas residencia permanente (DNU 366/2025)'],
+          ],
+        },
+        fuentes: [
+          { texto: 'Ley 23.660, artículo 9 (Infoleg)', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/62/texact.htm' },
+        ],
+      },
+      {
+        titulo: 'Lo que da tu universidad',
+        parrafos: [
+          'La UNC tiene el PASoS (Plan de Asistencia Social Solidario), gratuito para sus estudiantes sin obra social: especialidades médicas y odontológicas, estudios, e internaciones y cirugías de mediana complejidad, en el Hospital Nacional de Clínicas, la Maternidad Nacional y otros centros. Se renueva cada año con el certificado de alumno regular.',
+          'La UBA tiene un programa de la Dirección General de Salud y Asistencia Social para alumnos que no tienen obra social ni prepaga, con atención primaria programada.',
+          'Son una gran ayuda si no tenés cobertura. Lo que no tienen es una cartilla de guardias y sanatorios privados en toda la ciudad ni te siguen si te recibís o dejás de ser alumno regular: para eso está la prepaga. Los requisitos cambian; confirmalos en tu facultad.',
+        ],
+        fuentes: [
+          { texto: 'PASoS, Universidad Nacional de Córdoba', url: 'https://www.unc.edu.ar/vida-estudiantil/pasos' },
+          { texto: 'UBA Salud, Secretaría de Extensión Universitaria y Bienestar Estudiantil', url: 'http://extension.rec.uba.ar/Paginas/Salud.aspx' },
+        ],
+      },
+    ],
+    relacionados: [
+      { href: '/guias/hijos-21-a-25-anos-obra-social', titulo: '¿Tus padres tienen obra social?', texto: 'Hasta qué edad cubre la obra social a los hijos: 21, 25 o sin límite' },
+      { href: '/para/jovenes', titulo: '¿Buscás el plan más barato?', texto: 'Mejor prepaga para jóvenes: las opciones más económicas' },
+      { href: '/para/estudiantes-extranjeros', titulo: '¿Venís de otro país a estudiar?', texto: 'Seguro médico para estudiantes extranjeros en Argentina' },
+      { href: '/para/monotributistas', titulo: '¿Sos monotributista?', texto: 'Cómo usar la obra social del monotributo en una prepaga' },
+    ],
+    keywords: ['obra social para estudiantes universitarios', 'prepaga para estudiantes universitarios', 'prepaga para estudiantes', 'obra social para estudiantes', 'seguro medico para universitarios'],
   },
 ]
 
