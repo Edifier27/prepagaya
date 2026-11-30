@@ -111,8 +111,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: os.length
       ? `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}`
       : `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}: desde qué plan`,
+    // Con obras sociales se resume la cantidad (la lista completa está en la página) para no pasar los 160 caracteres.
     description: os.length
-      ? `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} (desde qué plan, para internación y guardia) y las obras sociales ${os.map((o) => o.osNombre).join(', ')}, según sus cartillas oficiales. Cotizá gratis.`
+      ? `${s.nombre}: lo tienen en cartilla ${nombres.slice(0, 4).join(', ')}${nombres.length > 4 ? ' y más prepagas' : ''} y ${os.length === 1 ? '1 obra social' : `${os.length} obras sociales`}, según sus cartillas oficiales. Cotizá gratis.`
       : `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${nombres.join(', ')}. Desde qué plan lo cubre cada una para internación y guardia, según sus cartillas oficiales. Cotizá gratis.`,
     alternates: { canonical: `${SITE_URL}/sanatorios/${slug}` },
     keywords: [
