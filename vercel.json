@@ -3,7 +3,7 @@
   "crons": [
     {
       "path": "/api/cron/procesar-leads-kommo",
-      "schedule": "*/30 * * * *"
+      "schedule": "0 * * * *"
     }
   ]
 }

@@ -303,8 +303,8 @@ export function dbConfigurada(): boolean {
  * fila en vez de crear una nueva — pasa seguido cuando alguien prueba
  * "elegir plan" en más de una prepaga desde el comparador y cada click
  * dispara su propio POST a /api/leads (pedido de Darío, 21-sep-2026: antes
- * cada click generaba una fila distinta en el panel). Nunca tira: si falla,
- * solo loguea.
+ * cada click generaba una fila distinta en el panel). Nunca tira: devuelve
+ * false si ninguna base pudo guardarlo (el llamador manda el respaldo por mail).
  *
  * El envío a Kommo NO pasa por acá: todo lead nuevo entra con
  * kommo_estado = 'Pendiente' y sale recién un rato después de la última
@@ -315,8 +315,8 @@ export function dbConfigurada(): boolean {
  * actualizado_en en cada touch, extiende esa ventana de espera
  * automáticamente — no hace falta tocar kommo_estado en el UPDATE.
  */
-export async function guardarLead(d: NuevoLead): Promise<void> {
-  if (!DB_CONFIGURADA) return
+export async function guardarLead(d: NuevoLead): Promise<boolean> {
+  if (!DB_CONFIGURADA) return true // sin base configurada no hay nada que guardar (desarrollo)
   try {
     await enPrimeraQueResponda(async (sql) => {
 
@@ -375,8 +375,10 @@ export async function guardarLead(d: NuevoLead): Promise<void> {
       VALUES (${d.nombre}, ${d.celular}, ${d.email}, ${d.prepaga}, ${d.provincia}, ${d.edades}, ${d.fuente}, ${KOMMO_PENDIENTE}, '', ${d.pais ?? null}, ${d.zonaDetectada ?? null}, ${d.situacionLaboral || null}, ${d.presupuesto || null}, ${d.prepagaActual || null}, ${d.preferencias || null}, ${d.paginaOrigen ?? null}, ${d.canal ?? null}, ${d.paginaEntrada ?? null})
     `
     })
+    return true
   } catch (err) {
     console.error('[DB] error guardando lead:', err)
+    return false
   }
 }
 
