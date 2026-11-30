@@ -9,35 +9,102 @@
 // el resto de las integraciones opcionales del sitio (Kommo, Telegram,
 // Sheets): las funciones devuelven vacío/no hacen nada en vez de tirar.
 import type { FilaSondeo } from '@/lib/data/sondeo'
-import { neon } from '@neondatabase/serverless'
+import { neon, type NeonQueryFunction } from '@neondatabase/serverless'
 
-// BASE2_*: base puente (19-oct-2026). La base original agotó el cupo gratis
-// del mes (100 horas de cómputo de Neon, por el cron de cada minuto); si en
-// Vercel se conecta una base nueva con el prefijo BASE2, el sitio usa esa
-// hasta que se pase todo de vuelta. Sin BASE2, sigue la de siempre.
-const CONNECTION_STRING = process.env.BASE2_DATABASE_URL ?? process.env.DATABASE_URL ?? process.env.POSTGRES_URL ?? ''
-const DB_CONFIGURADA = Boolean(CONNECTION_STRING)
+// Varias bases por si una se queda sin cupo gratis de Neon (30-nov-2026: la
+// base 2 se agotó y el sitio dejó de guardar leads durante horas). Cada base
+// tiene su "casilla" fija — de ahí salen los ids que ve el panel:
+//   0 = DATABASE_URL (la original) · 1 = BASE2_DATABASE_URL · 2 = BASE3_DATABASE_URL
+// Se escribe en la primera que responda, en este orden: BASE2, BASE3, la original.
+// El panel junta los leads de todas las que respondan. Sin BASE2 ni BASE3 funciona
+// con una sola base, como siempre.
+type Db = NeonQueryFunction<false, false>
+const URL_POR_CASILLA: string[] = [
+  process.env.DATABASE_URL ?? process.env.POSTGRES_URL ?? '',
+  process.env.BASE2_DATABASE_URL ?? '',
+  process.env.BASE3_DATABASE_URL ?? '',
+]
+const CASILLAS: (Db | null)[] = URL_POR_CASILLA.map((u) => (u ? neon(u) : null))
+const ORDEN_ESCRITURA = [1, 2, 0].filter((c) => CASILLAS[c])
+const DB_CONFIGURADA = ORDEN_ESCRITURA.length > 0
 
-const sql = DB_CONFIGURADA ? neon(CONNECTION_STRING) : null
+// La base original, solo para la pestaña "Base anterior" del panel (31-oct-2026).
+const hayOtraBase = CASILLAS[1] !== null || CASILLAS[2] !== null
+const sqlAnterior = hayOtraBase ? CASILLAS[0] : null
 
-// Base anterior (31-oct-2026, pedido de Darío para medir): con BASE2 activa, la
-// original queda solo para consultar desde la pestaña "Base anterior" del panel.
-// Solo lectura: nada del sitio escribe ahí.
-const URL_BASE_ANTERIOR = process.env.BASE2_DATABASE_URL ? (process.env.DATABASE_URL ?? process.env.POSTGRES_URL ?? '') : ''
-const sqlAnterior = URL_BASE_ANTERIOR ? neon(URL_BASE_ANTERIOR) : null
+// Ids que ve el panel. Con una sola base se ven los ids de siempre. Con varias, el
+// id de cada lead lleva su casilla y su momento de creación (segundos × 2^22 +
+// casilla × 2^20 + id real): así los ids siguen creciendo con el tiempo entre bases
+// y el panel puede seguir pidiendo "lo más nuevo que el último que vi".
+const BITS_REAL = 1048576 // 2^20
+const POR_SEGUNDO = 4194304 // 2^22
+function conMultiples(): boolean {
+  return ORDEN_ESCRITURA.length > 1
+}
+function idPublicoLead(casilla: number, real: number, creado: string | Date): number {
+  if (!conMultiples()) return real
+  const seg = Math.floor(new Date(creado).getTime() / 1000)
+  return seg * POR_SEGUNDO + casilla * BITS_REAL + (real % BITS_REAL)
+}
+function decodificarLead(id: number): { casilla: number; real: number } {
+  if (!conMultiples()) return { casilla: ORDEN_ESCRITURA[0], real: id }
+  return { casilla: Math.floor((id % POR_SEGUNDO) / BITS_REAL), real: id % BITS_REAL }
+}
+function publicarLeads(rows: unknown[], casilla: number): LeadRow[] {
+  return (rows as LeadRow[]).map((r) => ({ ...r, id: idPublicoLead(casilla, r.id, r.creado_en) }))
+}
+// Reseñas: el id lleva solo la casilla (no hace falta que crezca con el tiempo)
+const idPublicoResena = (casilla: number, real: number) => (conMultiples() ? casilla * BITS_REAL + real : real)
+function decodificarResena(id: number): { casilla: number; real: number } {
+  if (!conMultiples()) return { casilla: ORDEN_ESCRITURA[0], real: id }
+  return { casilla: Math.floor(id / BITS_REAL), real: id % BITS_REAL }
+}
 
-let tablasListas: Promise<unknown> | null = null
+/** Prueba cada base en orden hasta que una responde. Para guardar o leer algo de una sola base. */
+async function enPrimeraQueResponda<T>(fn: (db: Db, casilla: number) => Promise<T>): Promise<T> {
+  let ultimoError: unknown = new Error('Sin base configurada')
+  for (const c of ORDEN_ESCRITURA) {
+    try {
+      await asegurarTablas(c)
+      return await fn(CASILLAS[c]!, c)
+    } catch (err) {
+      ultimoError = err
+      if (ORDEN_ESCRITURA.length > 1) console.error(`[DB] la base ${c} no respondió, se prueba la siguiente:`, String(err).slice(0, 200))
+    }
+  }
+  throw ultimoError
+}
 
-function asegurarTablas(): Promise<unknown> {
-  if (!sql) return Promise.resolve()
-  if (!tablasListas) {
-    const db = sql
+/** Corre algo en todas las bases y devuelve lo de las que responden. Tira solo si ninguna responde. */
+async function enTodas<T>(fn: (db: Db, casilla: number) => Promise<T>): Promise<{ casilla: number; valor: T }[]> {
+  const res = await Promise.allSettled(
+    ORDEN_ESCRITURA.map(async (c): Promise<{ casilla: number; valor: T }> => {
+      await asegurarTablas(c)
+      return { casilla: c, valor: await fn(CASILLAS[c]!, c) }
+    })
+  )
+  const ok: { casilla: number; valor: T }[] = []
+  for (const r of res) if (r.status === 'fulfilled') ok.push(r.value)
+  if (ok.length === 0) {
+    const e = res.find((r): r is PromiseRejectedResult => r.status === 'rejected')
+    throw e?.reason ?? new Error('Ninguna base respondió')
+  }
+  res.forEach((r, i) => { if (r.status === 'rejected') console.error(`[DB] la base ${ORDEN_ESCRITURA[i]} no respondió:`, String(r.reason).slice(0, 200)) })
+  return ok
+}
+
+const tablasListas = new Map<number, Promise<unknown>>()
+
+function asegurarTablas(casilla: number): Promise<unknown> {
+  const db = CASILLAS[casilla]
+  if (!db) return Promise.resolve()
+  if (!tablasListas.has(casilla)) {
     // En dos tandas (19-oct-2026): primero las tablas y después las columnas
     // agregadas con el tiempo. Antes iba todo junto en un solo Promise.all y,
     // en una base nueva, un ALTER podía llegar antes que el CREATE de su
     // tabla. Si algo falla se reintenta en la próxima llamada, en vez de
     // quedar guardado el error hasta que se reinicie el servidor.
-    tablasListas = (async () => {
+    tablasListas.set(casilla, (async () => {
       await Promise.all([
       db`
         CREATE TABLE IF NOT EXISTS leads (
@@ -138,27 +205,31 @@ function asegurarTablas(): Promise<unknown> {
       db`ALTER TABLE leads ADD COLUMN IF NOT EXISTS pagina_entrada TEXT`,
       ])
     })().catch((err) => {
-      tablasListas = null
+      tablasListas.delete(casilla)
       throw err
-    })
+    }))
   }
-  return tablasListas
+  return tablasListas.get(casilla)!
 }
 
 export async function getConfig(clave: string): Promise<string | null> {
-  if (!sql) return null
-  await asegurarTablas()
-  const filas = await sql`SELECT valor FROM config WHERE clave = ${clave}`
-  return (filas[0]?.valor as string | undefined) ?? null
+  if (!DB_CONFIGURADA) return null
+  return enPrimeraQueResponda(async (db) => {
+    const filas = await db`SELECT valor FROM config WHERE clave = ${clave}`
+    return (filas[0]?.valor as string | undefined) ?? null
+  })
 }
 
+// La configuración (destino de los leads, etc.) se guarda en todas las bases que
+// respondan, así cualquiera que quede en pie tiene la misma.
 export async function setConfig(clave: string, valor: string): Promise<void> {
-  if (!sql) return
-  await asegurarTablas()
-  await sql`
-    INSERT INTO config (clave, valor, actualizado_en) VALUES (${clave}, ${valor}, now())
-    ON CONFLICT (clave) DO UPDATE SET valor = ${valor}, actualizado_en = now()
-  `
+  if (!DB_CONFIGURADA) return
+  await enTodas(async (db) => {
+    await db`
+      INSERT INTO config (clave, valor, actualizado_en) VALUES (${clave}, ${valor}, now())
+      ON CONFLICT (clave) DO UPDATE SET valor = ${valor}, actualizado_en = now()
+    `
+  })
 }
 
 export interface LeadRow {
@@ -245,9 +316,9 @@ export function dbConfigurada(): boolean {
  * automáticamente — no hace falta tocar kommo_estado en el UPDATE.
  */
 export async function guardarLead(d: NuevoLead): Promise<void> {
-  if (!sql) return
+  if (!DB_CONFIGURADA) return
   try {
-    await asegurarTablas()
+    await enPrimeraQueResponda(async (sql) => {
 
     // interval hardcodeado (no interpolado) a propósito: el tag `sql` de Neon
     // parametriza cada ${...} como bind variable, así que un valor dentro de
@@ -303,6 +374,7 @@ export async function guardarLead(d: NuevoLead): Promise<void> {
       INSERT INTO leads (nombre, celular, email, prepaga, provincia, edades, fuente, kommo_estado, kommo_link, pais, zona_detectada, situacion_laboral, presupuesto, prepaga_actual, preferencias, pagina_origen, canal, pagina_entrada)
       VALUES (${d.nombre}, ${d.celular}, ${d.email}, ${d.prepaga}, ${d.provincia}, ${d.edades}, ${d.fuente}, ${KOMMO_PENDIENTE}, '', ${d.pais ?? null}, ${d.zonaDetectada ?? null}, ${d.situacionLaboral || null}, ${d.presupuesto || null}, ${d.prepagaActual || null}, ${d.preferencias || null}, ${d.paginaOrigen ?? null}, ${d.canal ?? null}, ${d.paginaEntrada ?? null})
     `
+    })
   } catch (err) {
     console.error('[DB] error guardando lead:', err)
   }
@@ -315,38 +387,43 @@ export async function guardarLead(d: NuevoLead): Promise<void> {
  * celular juntos, así nadie puede tocar el lead de otro con solo un dato.
  */
 export async function complementarLead(c: { email: string; celular: string; situacionLaboral?: string; prepagaActual?: string; preferencias?: string; planElegido?: string }): Promise<boolean> {
-  if (!sql || !c.email || !c.celular) return false
-  try {
-    await asegurarTablas()
-    // Plan que tocó en "Consultar precios" (acción 3, 24-oct-2026): pasa
-    // primero en el interés, que es lo que ve el asesor. Si el lead todavía
-    // no salió al CRM, se corre la espera (actualizado_en) para que salga con
-    // todo lo que completó; antes situación y cobertura llegaban tarde.
-    const plan = c.planElegido ?? ''
-    const rows = await sql`
-      UPDATE leads SET
-        situacion_laboral = COALESCE(NULLIF(${c.situacionLaboral ?? ''}, ''), situacion_laboral),
-        prepaga_actual = COALESCE(NULLIF(${c.prepagaActual ?? ''}, ''), prepaga_actual),
-        preferencias = COALESCE(NULLIF(${c.preferencias ?? ''}, ''), preferencias),
-        prepaga = CASE
-          WHEN ${plan}::text = '' OR position(${plan}::text in coalesce(prepaga, '')) > 0 THEN prepaga
-          WHEN coalesce(prepaga, '') = '' THEN ${plan}::text
-          ELSE ${plan}::text || ', ' || prepaga
-        END,
-        actualizado_en = CASE WHEN kommo_estado = ${KOMMO_PENDIENTE} THEN now() ELSE actualizado_en END
-      WHERE id = (
-        SELECT id FROM leads
-        WHERE email = ${c.email} AND celular = ${c.celular} AND eliminado_en IS NULL
-          AND creado_en > now() - interval '24 hours'
-        ORDER BY creado_en DESC LIMIT 1
-      )
-      RETURNING id
-    `
-    return rows.length > 0
-  } catch (err) {
-    console.error('[DB] error complementando lead:', err)
-    return false
+  if (!DB_CONFIGURADA || !c.email || !c.celular) return false
+  // Plan que tocó en "Consultar precios" (acción 3, 24-oct-2026): pasa
+  // primero en el interés, que es lo que ve el asesor. Si el lead todavía
+  // no salió al CRM, se corre la espera (actualizado_en) para que salga con
+  // todo lo que completó; antes situación y cobertura llegaban tarde.
+  const plan = c.planElegido ?? ''
+  // El lead puede estar en cualquiera de las bases (si una se cayó, se guardó en otra):
+  // se prueba en cada una hasta que alguna lo encuentra.
+  for (const casilla of ORDEN_ESCRITURA) {
+    try {
+      await asegurarTablas(casilla)
+      const sql = CASILLAS[casilla]!
+      const rows = await sql`
+        UPDATE leads SET
+          situacion_laboral = COALESCE(NULLIF(${c.situacionLaboral ?? ''}, ''), situacion_laboral),
+          prepaga_actual = COALESCE(NULLIF(${c.prepagaActual ?? ''}, ''), prepaga_actual),
+          preferencias = COALESCE(NULLIF(${c.preferencias ?? ''}, ''), preferencias),
+          prepaga = CASE
+            WHEN ${plan}::text = '' OR position(${plan}::text in coalesce(prepaga, '')) > 0 THEN prepaga
+            WHEN coalesce(prepaga, '') = '' THEN ${plan}::text
+            ELSE ${plan}::text || ', ' || prepaga
+          END,
+          actualizado_en = CASE WHEN kommo_estado = ${KOMMO_PENDIENTE} THEN now() ELSE actualizado_en END
+        WHERE id = (
+          SELECT id FROM leads
+          WHERE email = ${c.email} AND celular = ${c.celular} AND eliminado_en IS NULL
+            AND creado_en > now() - interval '24 hours'
+          ORDER BY creado_en DESC LIMIT 1
+        )
+        RETURNING id
+      `
+      if (rows.length > 0) return true
+    } catch (err) {
+      console.error('[DB] error complementando lead (base ' + casilla + '):', String(err).slice(0, 200))
+    }
   }
+  return false
 }
 
 /**
@@ -355,15 +432,15 @@ export async function complementarLead(c: { email: string; celular: string; situ
  * los silos internacionales. El agregado se hace en lib/data/sondeo.ts.
  */
 export async function filasSondeo(desde: string): Promise<FilaSondeo[]> {
-  if (!sql) return []
+  if (!DB_CONFIGURADA) return []
   try {
-    await asegurarTablas()
-    const rows = await sql`
+    const porBase = await enTodas(async (sql) => sql`
       SELECT creado_en, provincia, edades, prepaga, situacion_laboral, presupuesto, prepaga_actual, preferencias
       FROM leads
       WHERE eliminado_en IS NULL AND (pais IS NULL OR pais = '') AND creado_en >= ${desde}::timestamptz
-    `
-    return (rows as Record<string, unknown>[]).map((r) => ({ ...(r as unknown as FilaSondeo), creado_en: new Date(r.creado_en as string | Date).toISOString() }))
+    `)
+    const rows = porBase.flatMap((b) => b.valor as Record<string, unknown>[])
+    return rows.map((r) => ({ ...(r as unknown as FilaSondeo), creado_en: new Date(r.creado_en as string | Date).toISOString() }))
   } catch (err) {
     console.error('[DB] error leyendo filas del sondeo:', err)
     return []
@@ -382,32 +459,37 @@ export const KOMMO_PROCESANDO = 'Procesando'
  * más de 10 minutos (el envío se cortó a la mitad) vuelve a la cola.
  */
 export async function reclamarLeadsPendientesDeKommo(minutosEspera = 3): Promise<LeadRow[]> {
-  if (!sql) return []
-  await asegurarTablas()
-  const rows = await sql`
-    UPDATE leads SET kommo_estado = ${KOMMO_PROCESANDO}, kommo_reclamado_en = now()
-    WHERE id IN (
-      SELECT id FROM leads
-      WHERE eliminado_en IS NULL
-        AND COALESCE(actualizado_en, creado_en) <= now() - (${minutosEspera}::text || ' minutes')::interval
+  if (!DB_CONFIGURADA) return []
+  const porBase = await enTodas(async (sql, casilla) => {
+    const rows = await sql`
+      UPDATE leads SET kommo_estado = ${KOMMO_PROCESANDO}, kommo_reclamado_en = now()
+      WHERE id IN (
+        SELECT id FROM leads
+        WHERE eliminado_en IS NULL
+          AND COALESCE(actualizado_en, creado_en) <= now() - (${minutosEspera}::text || ' minutes')::interval
+          AND (kommo_estado = ${KOMMO_PENDIENTE}
+            OR (kommo_estado = ${KOMMO_PROCESANDO} AND kommo_reclamado_en < now() - interval '10 minutes'))
+        ORDER BY creado_en ASC
+        LIMIT 50
+      )
         AND (kommo_estado = ${KOMMO_PENDIENTE}
           OR (kommo_estado = ${KOMMO_PROCESANDO} AND kommo_reclamado_en < now() - interval '10 minutes'))
-      ORDER BY creado_en ASC
-      LIMIT 50
-    )
-      AND (kommo_estado = ${KOMMO_PENDIENTE}
-        OR (kommo_estado = ${KOMMO_PROCESANDO} AND kommo_reclamado_en < now() - interval '10 minutes'))
-    RETURNING *
-  `
-  return (rows as unknown as LeadRow[]).sort((a, b) => new Date(a.creado_en).getTime() - new Date(b.creado_en).getTime())
+      RETURNING *
+    `
+    return publicarLeads(rows, casilla)
+  })
+  return porBase.flatMap((b) => b.valor).sort((a, b) => new Date(a.creado_en).getTime() - new Date(b.creado_en).getTime())
 }
 
 /** Nunca tira: si falla, el cron de procesar-leads-kommo igual tiene que seguir con el resto de la cola. */
 export async function marcarResultadoKommo(id: number, estado: string, link: string): Promise<void> {
-  if (!sql) return
+  if (!DB_CONFIGURADA) return
   try {
-    await asegurarTablas()
-    await sql`UPDATE leads SET kommo_estado = ${estado}, kommo_link = ${link} WHERE id = ${id}`
+    const { casilla, real } = decodificarLead(id)
+    const sql = CASILLAS[casilla]
+    if (!sql) return
+    await asegurarTablas(casilla)
+    await sql`UPDATE leads SET kommo_estado = ${estado}, kommo_link = ${link} WHERE id = ${real}`
   } catch (err) {
     console.error('[DB] error marcando resultado de Kommo, lead', id, ':', err)
   }
@@ -416,10 +498,10 @@ export async function marcarResultadoKommo(id: number, estado: string, link: str
 // Sin tope práctico (11-oct-2026): con LIMIT 300 el panel contaba solo los
 // últimos 300 y el total y los meses se quedaban clavados.
 export async function listarLeads(limite = 10000): Promise<LeadRow[]> {
-  if (!sql) return []
-  await asegurarTablas()
-  const rows = await sql`SELECT * FROM leads WHERE eliminado_en IS NULL ORDER BY creado_en DESC LIMIT ${limite}`
-  return rows as unknown as LeadRow[]
+  if (!DB_CONFIGURADA) return []
+  const porBase = await enTodas(async (sql, casilla) =>
+    publicarLeads(await sql`SELECT * FROM leads WHERE eliminado_en IS NULL ORDER BY creado_en DESC LIMIT ${limite}`, casilla))
+  return porBase.flatMap((b) => b.valor).sort((a, b) => new Date(b.creado_en).getTime() - new Date(a.creado_en).getTime()).slice(0, limite)
 }
 
 /** Leads de la base anterior (solo lectura). null si no hay base anterior configurada; tira si la base no responde. */
@@ -431,10 +513,18 @@ export async function listarLeadsBaseAnterior(): Promise<LeadRow[] | null> {
 
 /** Leads más nuevos que el id dado — usado por el panel para detectar "hay leads nuevos" al hacer polling. */
 export async function leadsDesde(ultimoId: number): Promise<LeadRow[]> {
-  if (!sql) return []
-  await asegurarTablas()
-  const rows = await sql`SELECT * FROM leads WHERE id > ${ultimoId} AND eliminado_en IS NULL ORDER BY creado_en DESC`
-  return rows as unknown as LeadRow[]
+  if (!DB_CONFIGURADA) return []
+  if (!conMultiples()) {
+    const porBase = await enTodas(async (sql, casilla) =>
+      publicarLeads(await sql`SELECT * FROM leads WHERE id > ${ultimoId} AND eliminado_en IS NULL ORDER BY creado_en DESC`, casilla))
+    return porBase.flatMap((b) => b.valor)
+  }
+  // Con varias bases el id lleva el momento de creación: se piden los leads creados desde un
+  // segundo antes y se filtra por id público.
+  const desdeSeg = Math.max(0, Math.floor(ultimoId / POR_SEGUNDO) - 1)
+  const porBase = await enTodas(async (sql, casilla) =>
+    publicarLeads(await sql`SELECT * FROM leads WHERE creado_en >= to_timestamp(${desdeSeg}) AND eliminado_en IS NULL ORDER BY creado_en DESC`, casilla))
+  return porBase.flatMap((b) => b.valor).filter((l) => l.id > ultimoId).sort((a, b) => new Date(b.creado_en).getTime() - new Date(a.creado_en).getTime())
 }
 
 /**
@@ -446,51 +536,63 @@ export async function actualizarLead(
   id: number,
   cambios: { estado?: EstadoLead; notas?: string; seguimiento_en?: string | null }
 ): Promise<void> {
-  if (!sql) return
-  await asegurarTablas()
+  const d = deLead(id)
+  if (!d) return
+  const { sql, real } = d
+  await asegurarTablas(d.casilla)
   if (cambios.estado !== undefined) {
-    await sql`UPDATE leads SET estado = ${cambios.estado} WHERE id = ${id}`
+    await sql`UPDATE leads SET estado = ${cambios.estado} WHERE id = ${real}`
   }
   if (cambios.notas !== undefined) {
-    await sql`UPDATE leads SET notas = ${cambios.notas} WHERE id = ${id}`
+    await sql`UPDATE leads SET notas = ${cambios.notas} WHERE id = ${real}`
   }
   if (cambios.seguimiento_en !== undefined) {
-    await sql`UPDATE leads SET seguimiento_en = ${cambios.seguimiento_en}, seguimiento_avisado = false WHERE id = ${id}`
+    await sql`UPDATE leads SET seguimiento_en = ${cambios.seguimiento_en}, seguimiento_avisado = false WHERE id = ${real}`
   }
 }
 
 /** Seguimientos cuya fecha ya llegó y todavía no se avisaron — los procesa el cron cada minuto. */
 export async function seguimientosVencidos(): Promise<LeadRow[]> {
-  if (!sql) return []
-  await asegurarTablas()
-  const rows = await sql`
+  if (!DB_CONFIGURADA) return []
+  const porBase = await enTodas(async (sql, casilla) => publicarLeads(await sql`
     SELECT * FROM leads
     WHERE seguimiento_en IS NOT NULL
       AND seguimiento_en <= now()
       AND seguimiento_avisado = false
       AND eliminado_en IS NULL
     LIMIT 50
-  `
-  return rows as unknown as LeadRow[]
+  `, casilla))
+  return porBase.flatMap((b) => b.valor)
+}
+
+/** Base y id real de un lead según el id que ve el panel. null si esa base no está configurada. */
+function deLead(id: number): { casilla: number; sql: Db; real: number } | null {
+  if (!DB_CONFIGURADA) return null
+  const { casilla, real } = decodificarLead(id)
+  const sql = CASILLAS[casilla]
+  return sql ? { casilla, sql, real } : null
 }
 
 export async function marcarSeguimientoAvisado(id: number): Promise<void> {
-  if (!sql) return
-  await asegurarTablas()
-  await sql`UPDATE leads SET seguimiento_avisado = true WHERE id = ${id}`
+  const d = deLead(id)
+  if (!d) return
+  await asegurarTablas(d.casilla)
+  await d.sql`UPDATE leads SET seguimiento_avisado = true WHERE id = ${d.real}`
 }
 
 /** Borrado desde el panel: soft delete (ver eliminado_en en asegurarTablas). */
 export async function eliminarLead(id: number): Promise<void> {
-  if (!sql) return
-  await asegurarTablas()
-  await sql`UPDATE leads SET eliminado_en = now() WHERE id = ${id}`
+  const d = deLead(id)
+  if (!d) return
+  await asegurarTablas(d.casilla)
+  await d.sql`UPDATE leads SET eliminado_en = now() WHERE id = ${d.real}`
 }
 
 export async function marcarLeido(id: number, leido: boolean): Promise<void> {
-  if (!sql) return
-  await asegurarTablas()
-  await sql`UPDATE leads SET leido = ${leido} WHERE id = ${id}`
+  const d = deLead(id)
+  if (!d) return
+  await asegurarTablas(d.casilla)
+  await d.sql`UPDATE leads SET leido = ${leido} WHERE id = ${d.real}`
 }
 
 // ─── Suscripciones push ─────────────────────────────────────────────────────
@@ -501,29 +603,33 @@ export interface SubscripcionPush {
 }
 
 export async function guardarSubscripcionPush(s: SubscripcionPush): Promise<void> {
-  if (!sql) return
-  await asegurarTablas()
-  await sql`
-    INSERT INTO push_subscriptions (endpoint, p256dh, auth)
-    VALUES (${s.endpoint}, ${s.keys.p256dh}, ${s.keys.auth})
-    ON CONFLICT (endpoint) DO NOTHING
-  `
+  if (!DB_CONFIGURADA) return
+  await enTodas(async (sql) => {
+    await sql`
+      INSERT INTO push_subscriptions (endpoint, p256dh, auth)
+      VALUES (${s.endpoint}, ${s.keys.p256dh}, ${s.keys.auth})
+      ON CONFLICT (endpoint) DO NOTHING
+    `
+  })
 }
 
 export async function borrarSubscripcionPush(endpoint: string): Promise<void> {
-  if (!sql) return
-  await asegurarTablas()
-  await sql`DELETE FROM push_subscriptions WHERE endpoint = ${endpoint}`
+  if (!DB_CONFIGURADA) return
+  await enTodas(async (sql) => {
+    await sql`DELETE FROM push_subscriptions WHERE endpoint = ${endpoint}`
+  })
 }
 
 export async function listarSubscripcionesPush(): Promise<SubscripcionPush[]> {
-  if (!sql) return []
-  await asegurarTablas()
-  const rows = await sql`SELECT endpoint, p256dh, auth FROM push_subscriptions`
-  return (rows as { endpoint: string; p256dh: string; auth: string }[]).map((r) => ({
-    endpoint: r.endpoint,
-    keys: { p256dh: r.p256dh, auth: r.auth },
-  }))
+  if (!DB_CONFIGURADA) return []
+  const porBase = await enTodas(async (sql) => sql`SELECT endpoint, p256dh, auth FROM push_subscriptions`)
+  const unicas = new Map<string, SubscripcionPush>()
+  for (const b of porBase) {
+    for (const r of b.valor as { endpoint: string; p256dh: string; auth: string }[]) {
+      unicas.set(r.endpoint, { endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } })
+    }
+  }
+  return [...unicas.values()]
 }
 
 
@@ -552,42 +658,59 @@ function normalizarResena(r: Record<string, unknown>): ResenaRow {
 }
 
 export async function guardarResena(r: { prepagaSlug: string; planNombre: string; nombre: string; ciudad: string; rating: number; texto: string; ipHash: string }): Promise<void> {
-  if (!sql) return
-  await asegurarTablas()
-  await sql`
-    INSERT INTO resenas (prepaga_slug, plan_nombre, nombre, ciudad, rating, texto, ip_hash)
-    VALUES (${r.prepagaSlug}, ${r.planNombre || null}, ${r.nombre}, ${r.ciudad || null}, ${r.rating}, ${r.texto}, ${r.ipHash})
-  `
+  if (!DB_CONFIGURADA) return
+  await enPrimeraQueResponda(async (sql) => {
+    await sql`
+      INSERT INTO resenas (prepaga_slug, plan_nombre, nombre, ciudad, rating, texto, ip_hash)
+      VALUES (${r.prepagaSlug}, ${r.planNombre || null}, ${r.nombre}, ${r.ciudad || null}, ${r.rating}, ${r.texto}, ${r.ipHash})
+    `
+  })
 }
 
 /** Reseñas enviadas desde esa IP en las últimas 24 hs (freno anti-spam). */
 export async function resenasRecientesDeIp(ipHash: string): Promise<number> {
-  if (!sql) return 0
-  await asegurarTablas()
-  const rows = await sql`SELECT count(*)::int AS n FROM resenas WHERE ip_hash = ${ipHash} AND creado_en > now() - interval '24 hours'`
-  return (rows[0] as { n: number }).n
+  if (!DB_CONFIGURADA) return 0
+  const porBase = await enTodas(async (sql) => sql`SELECT count(*)::int AS n FROM resenas WHERE ip_hash = ${ipHash} AND creado_en > now() - interval '24 hours'`)
+  return porBase.reduce((t, b) => t + ((b.valor[0] as { n: number } | undefined)?.n ?? 0), 0)
 }
 
 export async function listarResenas(estado?: EstadoResena): Promise<ResenaRow[]> {
-  if (!sql) return []
-  await asegurarTablas()
-  const rows = estado
-    ? await sql`SELECT id, creado_en, prepaga_slug, plan_nombre, nombre, ciudad, rating, texto, estado, moderado_en FROM resenas WHERE estado = ${estado} ORDER BY creado_en DESC LIMIT 300`
-    : await sql`SELECT id, creado_en, prepaga_slug, plan_nombre, nombre, ciudad, rating, texto, estado, moderado_en FROM resenas ORDER BY creado_en DESC LIMIT 300`
-  return (rows as Record<string, unknown>[]).map(normalizarResena)
+  if (!DB_CONFIGURADA) return []
+  const porBase = await enTodas(async (sql, casilla) => {
+    const rows = estado
+      ? await sql`SELECT id, creado_en, prepaga_slug, plan_nombre, nombre, ciudad, rating, texto, estado, moderado_en FROM resenas WHERE estado = ${estado} ORDER BY creado_en DESC LIMIT 300`
+      : await sql`SELECT id, creado_en, prepaga_slug, plan_nombre, nombre, ciudad, rating, texto, estado, moderado_en FROM resenas ORDER BY creado_en DESC LIMIT 300`
+    return (rows as Record<string, unknown>[]).map((r) => {
+      const n = normalizarResena(r)
+      return { ...n, id: idPublicoResena(casilla, n.id) }
+    })
+  })
+  return porBase.flatMap((b) => b.valor).sort((a, b) => b.creado_en.localeCompare(a.creado_en)).slice(0, 300)
 }
 
 /** Aprobadas de una prepaga + resumen (promedio y cantidad) para la ficha y el rich snippet. */
 export async function resenasAprobadas(prepagaSlug: string): Promise<{ resenas: ResenaRow[]; promedio: number; cantidad: number }> {
-  if (!sql) return { resenas: [], promedio: 0, cantidad: 0 }
+  if (!DB_CONFIGURADA) return { resenas: [], promedio: 0, cantidad: 0 }
   try {
-    await asegurarTablas()
-    const [rows, resumen] = await Promise.all([
-      sql`SELECT id, creado_en, prepaga_slug, plan_nombre, nombre, ciudad, rating, texto, estado, moderado_en FROM resenas WHERE prepaga_slug = ${prepagaSlug} AND estado = 'aprobada' ORDER BY creado_en DESC LIMIT 20`,
-      sql`SELECT count(*)::int AS cantidad, coalesce(avg(rating), 0)::float AS promedio FROM resenas WHERE prepaga_slug = ${prepagaSlug} AND estado = 'aprobada'`,
-    ])
-    const r = resumen[0] as { cantidad: number; promedio: number }
-    return { resenas: (rows as Record<string, unknown>[]).map(normalizarResena), promedio: Math.round(r.promedio * 10) / 10, cantidad: r.cantidad }
+    const porBase = await enTodas(async (sql, casilla) => {
+      const [rows, resumen] = await Promise.all([
+        sql`SELECT id, creado_en, prepaga_slug, plan_nombre, nombre, ciudad, rating, texto, estado, moderado_en FROM resenas WHERE prepaga_slug = ${prepagaSlug} AND estado = 'aprobada' ORDER BY creado_en DESC LIMIT 20`,
+        sql`SELECT count(*)::int AS cantidad, coalesce(avg(rating), 0)::float AS promedio FROM resenas WHERE prepaga_slug = ${prepagaSlug} AND estado = 'aprobada'`,
+      ])
+      const r = resumen[0] as { cantidad: number; promedio: number }
+      return {
+        resenas: (rows as Record<string, unknown>[]).map((x) => {
+          const n = normalizarResena(x)
+          return { ...n, id: idPublicoResena(casilla, n.id) }
+        }),
+        cantidad: r.cantidad,
+        suma: r.promedio * r.cantidad,
+      }
+    })
+    const cantidad = porBase.reduce((t, b) => t + b.valor.cantidad, 0)
+    const suma = porBase.reduce((t, b) => t + b.valor.suma, 0)
+    const resenas = porBase.flatMap((b) => b.valor.resenas).sort((a, b) => b.creado_en.localeCompare(a.creado_en)).slice(0, 20)
+    return { resenas, promedio: cantidad ? Math.round((suma / cantidad) * 10) / 10 : 0, cantidad }
   } catch (err) {
     console.error('[DB] error leyendo reseñas:', err)
     return { resenas: [], promedio: 0, cantidad: 0 }
@@ -595,23 +718,25 @@ export async function resenasAprobadas(prepagaSlug: string): Promise<{ resenas: 
 }
 
 export async function moderarResena(id: number, estado: EstadoResena): Promise<string | null> {
+  if (!DB_CONFIGURADA) return null
+  const { casilla, real } = decodificarResena(id)
+  const sql = CASILLAS[casilla]
   if (!sql) return null
-  await asegurarTablas()
-  const rows = await sql`UPDATE resenas SET estado = ${estado}, moderado_en = now() WHERE id = ${id} RETURNING prepaga_slug`
+  await asegurarTablas(casilla)
+  const rows = await sql`UPDATE resenas SET estado = ${estado}, moderado_en = now() WHERE id = ${real} RETURNING prepaga_slug`
   return (rows[0] as { prepaga_slug: string } | undefined)?.prepaga_slug ?? null
 }
 
 /** Cupo diario por mail (14-oct-2026): cuántos leads reales (no de prueba) salieron hoy por el cupo. */
 export async function contarCupoMailDesde(desdeISO: string): Promise<number> {
-  if (!sql) return 0
+  if (!DB_CONFIGURADA) return 0
   try {
-    await asegurarTablas()
-    const filas = await sql`
+    const porBase = await enTodas(async (sql) => sql`
       SELECT count(*)::int AS n FROM leads
       WHERE (kommo_estado LIKE 'Cupo mail:%' OR kommo_estado = 'Dario B2')
         AND coalesce(fuente, '') NOT LIKE 'prueba%'
-        AND creado_en >= ${desdeISO}`
-    return Number(filas[0]?.n) || 0
+        AND creado_en >= ${desdeISO}`)
+    return porBase.reduce((t, b) => t + (Number((b.valor[0] as { n: number } | undefined)?.n) || 0), 0)
   } catch (err) {
     console.error('[DB] error contando el cupo por mail:', err)
     return 0
