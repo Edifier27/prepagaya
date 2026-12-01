@@ -3,6 +3,7 @@ import { track } from '@vercel/analytics/server'
 import { avisarLeadPorTelegram, textoAlertaLead } from '@/lib/telegram'
 import { guardarLeadEnPlanilla } from '@/lib/sheets'
 import { guardarLead } from '@/lib/db'
+import { mandarLeadPorEmail } from '@/lib/emailjs'
 import { procesarLeadsPendientesDeKommo, MINUTOS_ESPERA_KOMMO } from '@/lib/procesar-leads-kommo'
 import { avisarLeadPorPush } from '@/lib/push'
 import { detectarZona } from '@/lib/geo-zonas'
@@ -127,7 +128,14 @@ export async function POST(req: NextRequest) {
   await Promise.allSettled([
     // Sin las pruebas (fuente "prueba-…"): no cuentan como contacto en los informes (informe 12–18 oct)
     fuente.startsWith('prueba') ? Promise.resolve() : track('Lead enviado', { fuente: fuenteMedida.slice(0, 60), pagina: pagina || '(desconocida)', provincia: provincia ? provincia.slice(0, 40) : 'Sin especificar', entrada: entrada ? `${entrada.canal} ${entrada.pagina}`.slice(0, 100) : '(sin dato)' }, { headers: req.headers }),
-    guardarLead({ nombre, celular, email, prepaga, provincia, edades: personas, fuente, pais: pais || undefined, zonaDetectada, situacionLaboral, presupuesto, prepagaActual, preferencias, paginaOrigen: pagina || undefined, canal: entrada?.canal, paginaEntrada: entrada?.pagina }),
+    guardarLead({ nombre, celular, email, prepaga, provincia, edades: personas, fuente, pais: pais || undefined, zonaDetectada, situacionLaboral, presupuesto, prepagaActual, preferencias, paginaOrigen: pagina || undefined, canal: entrada?.canal, paginaEntrada: entrada?.pagina }).then(async (guardado) => {
+      // Seguro (30-nov-2026): si ninguna base pudo guardarlo, el lead llega igual por mail, con todos los datos
+      if (guardado || fuente.startsWith('prueba')) return
+      await mandarLeadPorEmail({
+        nombre, celular, email, prepaga, provincia, edades: personas, fuente: `SIN GUARDAR EN LA BASE · ${fuente}`, fecha,
+        pais: pais || undefined, kommo_link: '', kommo_label: 'Ninguna base lo guardó: cargarlo a mano', duplicado_banner: '',
+      })
+    }),
     avisarLeadPorTelegram(textoAlertaLead({
       nombre, celular, email, prepaga, provincia, edades: personas, fuente, kommoLink: '',
     })),

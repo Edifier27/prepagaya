@@ -405,9 +405,9 @@ function getPerfilesIdeales(prep: Prepaga, precioMin: number): { titulo: string;
 
 // El segmento [slug] despacha dos tipos: prepaga (/prepagas/osde) y hub
 // provincial del silo SEO local (/prepagas/cordoba). Sin colisiones de slug.
-// Reseñas de usuarios: la ficha se regenera cada hora y al aprobar una reseña
+// Reseñas de usuarios: la ficha se regenera una vez por día (cada lectura despierta la base de Neon y gasta cupo) y al aprobar una reseña
 // en el panel (revalidatePath en /api/panel/resenas).
-export const revalidate = 3600
+export const revalidate = 86400
 
 export async function generateStaticParams() {
   return [

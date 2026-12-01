@@ -21,6 +21,8 @@ import { esLeadMayor, ESTADO_MAYOR_66 } from '@/lib/edad-lead'
 // de cada lead (reclamarLeadsPendientesDeKommo) evita mandarlo dos veces.
 // Minutos sin actividad de la persona antes de mandar su lead
 export const MINUTOS_ESPERA_KOMMO = 1.5
+/** Marca en kommo_link de un lead pendiente que tiene que ir al destino de siempre, sin pasar por el cupo por mail. */
+export const SIN_CUPO = 'sin-cupo'
 
 export async function procesarLeadsPendientesDeKommo(): Promise<{ procesados: number; ok: number; fallidos: number }> {
   const pendientes = await reclamarLeadsPendientesDeKommo(MINUTOS_ESPERA_KOMMO)
@@ -67,7 +69,11 @@ export async function procesarLeadsPendientesDeKommo(): Promise<{ procesados: nu
     // Cupo diario por mail (pedido de Darío, 14-oct-2026): los primeros 3 leads de cada día van a un mail aparte y
     // en el panel quedan con su rótulo ("Dario B2"). Va antes del destino normal y no lo toca (ni avanza alternancias).
     // Los datos de prueba del cupo (fuente "prueba-cupo-mail") van siempre al mail y no gastan lugar del día
-    const cupo = fuente.startsWith('prueba-cupo') ? await tomarCupoMail({ prueba: true }) : await tomarCupoMail()
+    // Reenvío al destino normal (Darío, 1-dic-2026): un lead que ya salió por el cupo y se quiere mandar al CRM se
+    // deja "Pendiente" con kommo_link = SIN_CUPO; así no vuelve a tomar un lugar del cupo del día.
+    const cupo = fuente.startsWith('prueba-cupo') ? await tomarCupoMail({ prueba: true })
+      : lead.kommo_link === SIN_CUPO ? null
+      : await tomarCupoMail()
     if (cupo) {
       try {
         await mandarLeadPorEmail({
