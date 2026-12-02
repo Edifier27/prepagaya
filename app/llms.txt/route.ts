@@ -74,7 +74,14 @@ export function GET() {
       return `- [Cómo dar de baja ${nombre}](${SITE_URL}/guias/como-dar-de-baja-${slug})`
     }),
     '',
+    '## Teléfonos y contacto de las prepagas (verificados en sus sitios oficiales, 23-sep-2026)',
+    ...['swiss-medical:Swiss Medical', 'osde:OSDE', 'sancor-salud:Sancor Salud', 'avalian:Avalian', 'medife:Medifé'].map((x) => {
+      const [slug, nombre] = x.split(':')
+      return `- [Teléfonos de ${nombre}: 0800, urgencias, turnos y WhatsApp](${SITE_URL}/guias/telefonos-${slug})`
+    }),
+    '',
     '## Cobertura de Swiss Medical',
+    `- [Swiss Medical con PAMI: planes AMBU 1 y AMBU 2, qué cubren y qué no](${SITE_URL}/guias/swiss-medical-con-pami-ambu-1-ambu-2)`,
     `- [Swiss Medical: mora, suspensión y baja por falta de pago](${SITE_URL}/guias/swiss-medical-mora-suspension-baja-por-falta-de-pago)`,
     `- [Swiss Medical: carencias, preexistencias y declaración jurada](${SITE_URL}/guias/swiss-medical-carencias-preexistencias-declaracion-jurada)`,
     '',

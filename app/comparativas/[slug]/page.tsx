@@ -279,6 +279,7 @@ export default async function ComparativaPage({ params }: Props) {
           </div>
           <p className="text-xs text-gray-400 mt-3">
             * Nivel de precio relativo al resto del mercado, plan de entrada de cada prepaga · {PRECIO_ACTUALIZADO}. Cotizá tu precio exacto según tu edad.{' '}
+            <span className="block mt-1">Fuente de los precios: cuadros tarifarios que las prepagas declaran ante la Superintendencia de Servicios de Salud (SSSalud), período {PRECIO_ACTUALIZADO}. Si una prepaga no tiene cuadro oficial, mostramos su precio de referencia.</span>{' '}
             <Link href="/metodologia" className="text-[#E8002D] font-semibold hover:underline">Cómo calculamos la calidad de cartilla →</Link>
           </p>
         </div>
