@@ -2,7 +2,7 @@ import { topeCirugiaSmg50 } from '@/lib/data/topes-reintegro'
 import { escalaPorEdad, precioGrupo } from '@/lib/precios/motor'
 import { prepagas, PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
 import { formatPrecio } from '@/lib/utils'
-import { contactos } from '@/lib/data/contactos'
+import { contactos, CONTACTOS_VERIFICADOS } from '@/lib/data/contactos'
 import { SWISS_S1_COPAGOS, SWISS_COPAGOS_VIGENCIA } from '@/lib/data/coseguros-os'
 import { tarifaHijosSwiss, EDAD_MAX_FAMILIAR_A_CARGO, EDAD_MAX_HIJO_SWISS, EDAD_TARIFA_HIJO } from '@/lib/data/swiss-grupo-familiar'
 
@@ -33,6 +33,9 @@ const hijoSwiss = (plan: string, cual: 'primero' | 'siguientes') => {
   const t = tarifaHijosSwiss(plan)
   return t ? formatPrecio(t[cual]) : '—'
 }
+
+// Canal de Swiss Medical (lib/data/contactos.ts) como texto: "0800-555-7000". Para las guías de teléfonos.
+const canalSwiss = (tipo: string) => contactos['swiss-medical']?.canales.find((c) => c.tipo === tipo)?.valor ?? '—'
 
 export interface GuiaEnlace {
   texto: string
@@ -4009,6 +4012,126 @@ export const guiasPreguntas: GuiaData[] = [
       { texto: 'ARCA — Obra social en el monotributo', url: 'https://www.afip.gob.ar/monotributo/ayuda/obra-social.asp' },
       { texto: 'ARCA — Baja del monotributo', url: 'https://www.afip.gob.ar/monotributo/ayuda/baja.asp' },
     ],
+  },
+  // ───────── Swiss Medical: teléfonos y planes parciales con PAMI (2-dic-2026) ─────────
+  // Auditoría docs/seo/swiss-medical-auditoria-2026-12-02.md, puntos 1 y 6. Los teléfonos salen de lib/data/contactos.ts
+  // (web oficial de Swiss), así que la guía y la ficha dicen siempre lo mismo.
+  {
+    slug: 'telefonos-swiss-medical',
+    // Sin tituloCorto a propósito: con él la ficha de Swiss (control de la prueba de títulos hasta el 21-dic-2026) mostraría
+    // el enlace. Después del 21-dic: tituloCorto 'Teléfonos y contacto'.
+    titulo: 'Teléfonos de Swiss Medical: 0800, urgencias, turnos y WhatsApp (2026)',
+    metaDescripcion: 'Los teléfonos oficiales de Swiss Medical: información general, urgencias y emergencias, turnos, ventas y WhatsApp (Swity). Copiados de su web oficial, con fecha de verificación.',
+    tiempoLectura: 3,
+    categoria: 'Trámites',
+    fechaActualizacion: '2026-12-02',
+    contenido: {
+      intro: `Para hablar con Swiss Medical: información general ${canalSwiss('socios')}, urgencias y emergencias médicas ${canalSwiss('emergencias')}, turnos ${canalSwiss('turnos')}, ventas ${canalSwiss('ventas')} y WhatsApp (asistente Swity) ${canalSwiss('whatsapp')}. Son los canales que Swiss publica en su web oficial, verificados el ${CONTACTOS_VERIFICADOS}.`,
+      secciones: [
+        {
+          titulo: 'Cuál llamar según lo que necesites',
+          cuerpo: `Si es una urgencia o una emergencia médica, el número es ${canalSwiss('emergencias')}. Para pedir un turno, ${canalSwiss('turnos')}. Para consultas generales de tu plan, el de información general: ${canalSwiss('socios')}. Si todavía no sos socio y querés contratar, el de ventas: ${canalSwiss('ventas')}. Swiss también publica un número de programas de prevención (${canalSwiss('otro')}).`,
+          enlaces: [{ texto: 'Teléfonos en la web oficial de Swiss Medical', url: 'https://www.swissmedical.com.ar/prepagaclientes/telefonos' }],
+        },
+        {
+          titulo: 'WhatsApp de Swiss Medical (Swity)',
+          cuerpo: `Swiss Medical tiene un asistente en WhatsApp llamado Swity: ${canalSwiss('whatsapp')}. Para saber qué gestiones se pueden hacer por ahí, consultalo en la web oficial: Swiss va sumando funciones y no las damos por sentadas.`,
+        },
+        {
+          titulo: 'Si todavía no sos socio',
+          cuerpo: 'Podés llamar a ventas de Swiss o cotizar acá con un asesor oficial, sin costo: te mostramos los planes y precios oficiales por edad y zona y te acompañamos en el alta. Para ver cuál te conviene, empezá por el comparador.',
+          cta: { texto: '¿Todavía no sos socio? Cotizá Swiss Medical con un asesor oficial.', boton: 'Cotizar Swiss Medical', href: '/comparador' },
+        },
+        {
+          titulo: 'Otras gestiones de socios',
+          cuerpo: 'Para dar de baja, agregar a un familiar o entender las carencias y la declaración jurada de salud, tenemos guías paso a paso con los reglamentos oficiales (abajo, en "Guías relacionadas"). Si lo que necesitás es un médico a domicilio o una guardia, mirá también la guía de urgencias.',
+        },
+      ],
+      conclusion: `Guardá el número de urgencias de Swiss en el celular antes de necesitarlo. Los números pueden cambiar: si alguno no responde, confirmalo en la web oficial de Swiss Medical (verificados el ${CONTACTOS_VERIFICADOS}).`,
+    },
+    tabla: {
+      titulo: 'Teléfonos y canales oficiales de Swiss Medical',
+      columnas: ['Para qué', 'Teléfono o canal'],
+      filas: (contactos['swiss-medical']?.canales ?? []).map((c) => ({ celdas: [c.etiqueta, c.valor] })),
+      nota: `Fuente: web oficial de Swiss Medical (swissmedical.com.ar/prepagaclientes/telefonos), verificada el ${CONTACTOS_VERIFICADOS}.`,
+    },
+    faq: [
+      { q: '¿Cuál es el teléfono de Swiss Medical?', a: `El de información general es ${canalSwiss('socios')}. Además hay números de urgencias (${canalSwiss('emergencias')}), turnos (${canalSwiss('turnos')}) y ventas (${canalSwiss('ventas')}), según su web oficial.` },
+      { q: '¿Cuál es el teléfono de urgencias de Swiss Medical?', a: `Urgencias y emergencias médicas: ${canalSwiss('emergencias')}, según la web oficial de Swiss Medical.` },
+      { q: '¿Swiss Medical tiene WhatsApp?', a: `Sí: tiene un asistente llamado Swity, ${canalSwiss('whatsapp')}, según su web oficial.` },
+      { q: '¿Cómo pido un turno en Swiss Medical?', a: `El teléfono de turnos que publica Swiss Medical es ${canalSwiss('turnos')}.` },
+      { q: '¿Qué teléfono llamo para contratar un plan de Swiss Medical?', a: `El de ventas de Swiss Medical es ${canalSwiss('ventas')}. También podés cotizar en PrepagaYa con un asesor oficial, sin costo.` },
+    ],
+    keywords: ['swiss medical telefono', 'telefono swiss medical', 'swiss medical 0800', 'swiss medical whatsapp', 'swiss medical atencion al cliente', 'swiss medical urgencias telefono', 'swiss medical turnos telefono', 'swiss medical contacto', 'telefono swiss medical ventas'],
+    relacionadas: ['como-dar-de-baja-swiss-medical', 'como-agregar-un-familiar-a-swiss-medical', 'swiss-medical-carencias-preexistencias-declaracion-jurada', 'medico-a-domicilio-prepaga', 'urgencias-guardia-prepaga'],
+    prepagasRelacionadas: ['swiss-medical'],
+    fuentes: [{ texto: 'Teléfonos de Swiss Medical (web oficial)', url: 'https://www.swissmedical.com.ar/prepagaclientes/telefonos' }],
+  },
+  {
+    slug: 'swiss-medical-con-pami-ambu-1-ambu-2',
+    // Sin tituloCorto (ver la guía de teléfonos). Después del 21-dic: 'Con PAMI: planes AMBU'.
+    titulo: 'Swiss Medical con PAMI: planes AMBU 1 y AMBU 2, qué cubren y qué no',
+    metaDescripcion: 'Swiss Medical tiene planes parciales para quienes ya tienen obra social (como PAMI): qué cubren y qué excluyen el AMBU 1 y el AMBU 2 según su anexo oficial, y qué confirmar antes de contratar.',
+    tiempoLectura: 5,
+    categoria: 'Información',
+    fechaActualizacion: '2026-12-02',
+    contenido: {
+      intro: 'Sí: Swiss Medical tiene planes parciales, el AMBU 1 y el AMBU 2, pensados para quien ya tiene una obra social y quiere sumar solo la parte ambulatoria. Según su anexo oficial cubren consultas de consultorio, estudios de diagnóstico y un 40 % de descuento en medicamentos de venta bajo receta, con exclusiones. No cubren internación, guardia, odontología ni salud mental. El anexo es una comunicación de Swiss Medical de junio de 2019: precios, requisitos y si hoy se venden hay que confirmarlos con un asesor oficial.',
+      secciones: [
+        {
+          titulo: 'Qué son los planes parciales AMBU',
+          cuerpo: 'Son planes que cubren "exclusivamente" las prestaciones que el anexo enumera, para beneficiarios de obras sociales: lo demás sigue a cargo de la obra social de base. El anexo no nombra a PAMI: habla de "beneficiarios de obras sociales". PAMI es una obra social, y la lógica es la misma que explicamos en la guía sobre planes complementarios para mayores de 65 y en la nota sobre tener PAMI y una prepaga al mismo tiempo.',
+          enlaces: [{ texto: 'Anexo oficial de Swiss Medical: planes AMBU 1 y AMBU 2 (PDF, 2019)', url: 'https://www.swissmedical.com.ar/smgnewsite/images/tarjetones/comunicaciones_automaticas/2019/planes-parciales-prestadores/link-ambu1-ambu2.pdf' }],
+        },
+        {
+          titulo: 'AMBU 1: qué cubre',
+          cuerpo: 'Según el anexo: consultas médicas en consultorio de 27 especialidades (entre ellas clínica médica, cardiología, geriatría, oftalmología, traumatología, urología y dermatología); descuento del 40 % en medicamentos de venta bajo receta, con exclusiones; estudios y prácticas de diagnóstico de baja y alta complejidad (laboratorio, ecografías, electrocardiograma, tomografía, resonancia y PET, entre otros); una testificación de alergia por año; hasta 30 sesiones por año de kinesiología y fisiatría sin cargo, hasta 10 de reeducación postural global (que descuentan del tope de kinesiología) y hasta 30 de fonoaudiología.',
+        },
+        {
+          titulo: 'AMBU 2: qué cambia',
+          cuerpo: 'El AMBU 2 cubre las mismas consultas y estudios, pero "con cargo": se pagan copagos, que se verifican por un sistema de validación online. Mantiene el 40 % de descuento en medicamentos de venta bajo receta, y no incluye kinesiología, fisiatría ni fonoaudiología en consultorio, ni la testificación de alergia.',
+        },
+        {
+          titulo: 'Qué NO cubren (los dos)',
+          cuerpo: 'Según el anexo quedan fuera: la guardia médica y odontológica, la atención domiciliaria y las emergencias médicas a domicilio, los traslados, cualquier internación (clínica, quirúrgica, terapia intensiva y unidad coronaria), la odontología, la salud mental, la maternidad, los tratamientos oncológicos, los de diabetes, la mamografía digital, la endoscopía, los anteojos y las prótesis. También excluyen los medicamentos para patologías crónicas de uso permanente (Resolución 310/04), los oncológicos y los de internación. Eso sigue a cargo de la obra social de base, por ejemplo PAMI.',
+        },
+        {
+          titulo: 'Y el plan de internación INTER 1',
+          cuerpo: 'En las consultas que recibimos también aparece el INTER 1, un plan parcial de internación. No pudimos verificar su anexo oficial, así que no lo describimos: pedí el documento a un asesor antes de decidir.',
+        },
+        {
+          titulo: 'Qué confirmar antes de contratar',
+          cuerpo: 'Tres cosas que este anexo no responde: el precio actual, los requisitos de edad y de obra social, y si el plan se sigue vendiendo. Por eso no publicamos precios de estos planes. Un asesor oficial te lo confirma sin costo y te dice si te conviene un plan parcial o uno integral.',
+          cta: { texto: '¿Tenés PAMI y querés sumar cobertura privada? Un asesor oficial te cuenta qué planes hay hoy y cuánto cuestan.', boton: 'Hablar con un asesor', href: '/comparador' },
+        },
+      ],
+      conclusion: 'Los planes AMBU de Swiss Medical sirven para sumar consultas y estudios ágiles encima de PAMI, pero no reemplazan a la obra social: la internación, la guardia y los medicamentos crónicos siguen en PAMI. Confirmá siempre la vigencia y el precio actual antes de contratar.',
+    },
+    tabla: {
+      titulo: 'AMBU 1 y AMBU 2 de Swiss Medical, según el anexo oficial',
+      columnas: ['Prestación', 'AMBU 1', 'AMBU 2'],
+      filas: [
+        { celdas: ['Consultas en consultorio (27 especialidades)', 'Incluidas', 'Incluidas, con cargo (copago)'] },
+        { celdas: ['Estudios de diagnóstico', 'Incluidos', 'Incluidos, con cargo (copago)'] },
+        { celdas: ['Medicamentos de venta bajo receta', '40 % de descuento, con exclusiones', '40 % de descuento, con exclusiones'] },
+        { celdas: ['Kinesiología y fisiatría', 'Hasta 30 sesiones por año, sin cargo', 'No incluida en consultorio'] },
+        { celdas: ['Fonoaudiología', 'Hasta 30 sesiones por año, sin cargo', 'No incluida en consultorio'] },
+        { celdas: ['Guardia, atención domiciliaria e internación', 'No incluidas', 'No incluidas'] },
+        { celdas: ['Odontología y salud mental', 'No incluidas', 'No incluidas'] },
+      ],
+      nota: 'Fuente: anexo de los planes AMBU 1 y AMBU 2 publicado por Swiss Medical (comunicación de junio de 2019). Precios y vigencia: consultar con un asesor oficial.',
+    },
+    faq: [
+      { q: '¿Swiss Medical tiene planes para quienes tienen PAMI?', a: 'Swiss Medical tiene planes parciales, el AMBU 1 y el AMBU 2, para beneficiarios de obras sociales. El anexo oficial no nombra a PAMI, pero PAMI es una obra social. Confirmá con un asesor oficial la vigencia y los requisitos.' },
+      { q: '¿Qué cubre el plan AMBU 1 de Swiss Medical?', a: 'Según su anexo oficial: consultas en consultorio de 27 especialidades, 40 % de descuento en medicamentos de venta bajo receta, estudios de diagnóstico y hasta 30 sesiones por año de kinesiología y fisiatría y de fonoaudiología, sin cargo. No cubre internación, guardia, odontología ni salud mental.' },
+      { q: '¿El AMBU 2 cubre kinesiología?', a: 'No en consultorio: según el anexo, el AMBU 2 excluye kinesiología, fisiatría y fonoaudiología. Sí cubre consultas y estudios, con copago.' },
+      { q: '¿Estos planes cubren internación?', a: 'No. El AMBU 1 y el AMBU 2 excluyen cualquier tipo de internación y la guardia: eso sigue a cargo de tu obra social de base.' },
+      { q: '¿Cuánto cuestan el AMBU 1 y el AMBU 2?', a: 'No publicamos su precio: el anexo no lo trae y no hay un cuadro oficial a mano. Un asesor oficial te lo confirma sin costo.' },
+    ],
+    keywords: ['swiss medical pami', 'swiss medical para jubilados', 'swiss medical para mayores de 65 años', 'swiss medical ambu 1', 'swiss medical ambu 2', 'swiss medical plan parcial', 'swiss medical plan complementario pami', 'prepaga y pami al mismo tiempo swiss medical'],
+    relacionadas: ['edad-maxima-afiliarse-prepaga', 'telefonos-swiss-medical', 'como-contratar-prepaga-online', 'swiss-medical-carencias-preexistencias-declaracion-jurada'],
+    prepagasRelacionadas: ['swiss-medical'],
+    fuentes: [{ texto: 'Anexo oficial de Swiss Medical: AMBU 1 y AMBU 2 (PDF)', url: 'https://www.swissmedical.com.ar/smgnewsite/images/tarjetones/comunicaciones_automaticas/2019/planes-parciales-prestadores/link-ambu1-ambu2.pdf' }],
   },
 ]
 guias.push(...guiasPreguntas)
