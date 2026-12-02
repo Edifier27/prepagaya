@@ -37,6 +37,67 @@ const hijoSwiss = (plan: string, cual: 'primero' | 'siguientes') => {
 // Canal de Swiss Medical (lib/data/contactos.ts) como texto: "0800-555-7000". Para las guías de teléfonos.
 const canalSwiss = (tipo: string) => contactos['swiss-medical']?.canales.find((c) => c.tipo === tipo)?.valor ?? '—'
 
+// Guía "Teléfonos de [prepaga]" armada con lib/data/contactos.ts (web oficial de cada una): los números salen de ahí, así que
+// la guía y la ficha dicen siempre lo mismo. Auditoría del 2-dic-2026 (docs/seo/marcas-auditoria-2026-12-02.md).
+function guiaTelefonos(slug: string, nombre: string, titulo: string, extra: { fuenteUrl: string; relacionadas?: string[] }): GuiaData {
+  const canales = contactos[slug]?.canales ?? []
+  const conNumero = canales.filter((c) => /\d{3}/.test(c.valor))
+  const linea = (c: (typeof canales)[number]) => `${c.etiqueta.toLowerCase()}: ${c.valor}${c.detalle ? ` (${c.detalle.charAt(0).toLowerCase()}${c.detalle.slice(1)})` : ''}`
+  const por = (tipo: string) => canales.filter((c) => c.tipo === tipo)
+  const texto = (tipo: string) => por(tipo).map((c) => c.valor).join(' o ')
+  const socios = por('socios')[0]
+  const emerg = por('emergencias')
+  const wa = por('whatsapp')[0]
+  const ventas = por('ventas')[0]
+  const hayNumeroWa = wa && /\d{3}/.test(wa.valor)
+  return {
+    slug: `telefonos-${slug}`,
+    // Sin tituloCorto en Swiss (ficha en control de la prueba de títulos hasta el 21-dic-2026); en estas marcas sí: la ficha enlaza a la guía.
+    tituloCorto: 'Teléfonos y contacto',
+    titulo,
+    metaDescripcion: `Los teléfonos oficiales de ${nombre}: ${[socios && 'atención al socio', emerg.length && 'urgencias y emergencias', wa && 'WhatsApp', ventas && 'cómo asociarte'].filter(Boolean).join(', ')}. Copiados de su web oficial, con fecha de verificación.`,
+    tiempoLectura: 3,
+    categoria: 'Trámites',
+    fechaActualizacion: '2026-12-02',
+    contenido: {
+      intro: `${socios ? `El teléfono de atención de ${nombre} es ${socios.valor}${socios.detalle ? ` (${socios.detalle.charAt(0).toLowerCase()}${socios.detalle.slice(1)})` : ''}. ` : ''}${emerg.length ? `Para urgencias y emergencias: ${emerg.map(linea).join('; ')}. ` : ''}${wa ? `WhatsApp: ${wa.valor}${wa.detalle ? ` (${wa.detalle.charAt(0).toLowerCase()}${wa.detalle.slice(1)})` : ''}. ` : ''}${ventas ? `Para asociarte: ${ventas.valor}. ` : ''}Son los canales que ${nombre} publica en su web oficial, verificados el ${CONTACTOS_VERIFICADOS}.`,
+      secciones: [
+        {
+          titulo: 'Cuál llamar según lo que necesites',
+          cuerpo: `${conNumero.map((c) => `${c.etiqueta}: ${c.valor}${c.detalle ? ` (${c.detalle})` : ''}.`).join(' ')} Los números y horarios son los que ${nombre} publica en su web oficial; si alguno no responde, confirmalo ahí.`,
+          enlaces: [{ texto: `Contacto en la web oficial de ${nombre}`, url: extra.fuenteUrl }],
+        },
+        {
+          titulo: `Si todavía no sos socio de ${nombre}`,
+          cuerpo: `${ventas ? `${nombre} publica un teléfono para asociarse: ${ventas.valor}. ` : ''}También podés cotizar acá con un asesor oficial, sin costo: te mostramos los planes y precios oficiales por edad y zona y te acompañamos en el alta.`,
+          cta: { texto: `¿Todavía no sos socio? Cotizá ${nombre} con un asesor oficial.`, boton: `Cotizar ${nombre}`, href: '/comparador' },
+        },
+        {
+          titulo: 'Otras gestiones de socios',
+          cuerpo: `Para dar de baja tu plan de ${nombre} o pedir una autorización, tenemos guías paso a paso con la normativa y los reglamentos oficiales (abajo, en "Guías relacionadas"). Si lo que necesitás es un médico a domicilio o una guardia, mirá también la guía de urgencias.`,
+        },
+      ],
+      conclusion: `Guardá el número de urgencias de ${nombre} en el celular antes de necesitarlo. Los números pueden cambiar: confirmalos en la web oficial de ${nombre} (verificados el ${CONTACTOS_VERIFICADOS}).`,
+    },
+    tabla: {
+      titulo: `Teléfonos y canales oficiales de ${nombre}`,
+      columnas: ['Para qué', 'Teléfono o canal', 'Detalle'],
+      filas: canales.map((c) => ({ celdas: [c.etiqueta, c.valor, c.detalle ?? '—'] })),
+      nota: `Fuente: web oficial de ${nombre} (${extra.fuenteUrl.replace(/^https?:\/\//, '')}), verificada el ${CONTACTOS_VERIFICADOS}.`,
+    },
+    faq: [
+      ...(socios ? [{ q: `¿Cuál es el teléfono de ${nombre}?`, a: `El de atención al socio es ${socios.valor}${socios.detalle ? ` (${socios.detalle.charAt(0).toLowerCase()}${socios.detalle.slice(1)})` : ''}, según la web oficial de ${nombre}.` }] : []),
+      ...(emerg.length ? [{ q: `¿Cuál es el teléfono de urgencias de ${nombre}?`, a: `${emerg.map((c) => `${c.etiqueta}: ${c.valor}${c.detalle ? ` (${c.detalle})` : ''}`).join('. ')}, según la web oficial de ${nombre}.` }] : []),
+      ...(wa ? [{ q: `¿${nombre} tiene WhatsApp?`, a: hayNumeroWa ? `Sí: ${wa.valor}${wa.detalle ? ` (${wa.detalle.charAt(0).toLowerCase()}${wa.detalle.slice(1)})` : ''}, según la web oficial de ${nombre}.` : `Sí: según su web oficial, ${wa.valor.charAt(0).toLowerCase()}${wa.valor.slice(1)}${wa.detalle ? ` (${wa.detalle.charAt(0).toLowerCase()}${wa.detalle.slice(1)})` : ''}. Confirmá el número en su web oficial.` }] : []),
+      { q: `¿Qué teléfono llamo para contratar un plan de ${nombre}?`, a: `${ventas ? `${nombre} publica el ${ventas.valor} para asociarse. ` : ''}También podés cotizar en PrepagaYa con un asesor oficial, sin costo.` },
+    ],
+    keywords: [`${nombre.toLowerCase()} telefono`, `telefono ${nombre.toLowerCase()}`, `${nombre.toLowerCase()} 0800`, `${nombre.toLowerCase()} 0810`, `${nombre.toLowerCase()} whatsapp`, `${nombre.toLowerCase()} atencion al cliente`, `${nombre.toLowerCase()} urgencias telefono`, `${nombre.toLowerCase()} contacto`],
+    relacionadas: [`como-dar-de-baja-${slug}`, 'medico-a-domicilio-prepaga', 'urgencias-guardia-prepaga', 'como-pedir-autorizacion-prepaga', ...(extra.relacionadas ?? [])],
+    prepagasRelacionadas: [slug],
+    fuentes: [{ texto: `Contacto de ${nombre} (web oficial)`, url: extra.fuenteUrl }],
+  }
+}
+
 export interface GuiaEnlace {
   texto: string
   url: string
@@ -4013,6 +4074,11 @@ export const guiasPreguntas: GuiaData[] = [
       { texto: 'ARCA — Baja del monotributo', url: 'https://www.afip.gob.ar/monotributo/ayuda/baja.asp' },
     ],
   },
+  // ───────── Teléfonos de OSDE, Sancor Salud, Avalian y Medifé (2-dic-2026) ─────────
+  guiaTelefonos('osde', 'OSDE', 'Teléfonos de OSDE: 0810, 0800, urgencias y WhatsApp (2026)', { fuenteUrl: 'https://www.osde.com.ar/contacto' }),
+  guiaTelefonos('sancor-salud', 'Sancor Salud', 'Teléfonos de Sancor Salud: 0800, 0810, emergencias y WhatsApp (2026)', { fuenteUrl: 'https://sancorsalud.com.ar/contacto' }),
+  guiaTelefonos('avalian', 'Avalian', 'Teléfonos de Avalian: 0810, emergencias y atención telefónica (2026)', { fuenteUrl: 'https://avalian.com/contacto' }),
+  guiaTelefonos('medife', 'Medifé', 'Teléfonos de Medifé: 0800, urgencias, WhatsApp y cómo asociarte (2026)', { fuenteUrl: 'https://www.medife.com.ar/canales-de-contacto' }),
   // ───────── Swiss Medical: teléfonos y planes parciales con PAMI (2-dic-2026) ─────────
   // Auditoría docs/seo/swiss-medical-auditoria-2026-12-02.md, puntos 1 y 6. Los teléfonos salen de lib/data/contactos.ts
   // (web oficial de Swiss), así que la guía y la ficha dicen siempre lo mismo.
