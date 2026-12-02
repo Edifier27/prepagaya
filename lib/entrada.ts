@@ -24,6 +24,24 @@ const CANALES: [RegExp, string][] = [
   [/(^|\.)whatsapp\.com$|(^|\.)wa\.me$/, 'whatsapp'],
 ]
 
+/** Canales que son asistentes de IA (para medir cuánto traen). */
+export const CANALES_IA = ['chatgpt', 'gemini', 'copilot', 'perplexity', 'claude'] as const
+
+/**
+ * Canal de IA según el parámetro utm_source de la URL (2-dic-2026). ChatGPT
+ * marca sus enlaces con ?utm_source=chatgpt.com y a veces no manda referer:
+ * sin esto esas visitas quedaban como "directo". Devuelve null si el valor no
+ * es un asistente de IA (no se registra cualquier utm_source).
+ */
+export function canalIaDeUtm(valor: string | null | undefined): string | null {
+  const v = (valor ?? '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').slice(0, 60)
+  if (!v) return null
+  const alias: Record<string, string> = { chatgpt: 'chatgpt', openai: 'chatgpt', perplexity: 'perplexity', gemini: 'gemini', copilot: 'copilot', claude: 'claude' }
+  if (alias[v]) return alias[v]
+  const canal = canalDeHost(v)
+  return (CANALES_IA as readonly string[]).includes(canal) ? canal : null
+}
+
 /** true si el referer es del propio sitio (navegación interna). */
 export function esPropio(host: string): boolean {
   return PROPIOS.test(host)
