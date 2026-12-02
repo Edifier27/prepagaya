@@ -59,6 +59,10 @@ const faqs = [
     a: 'Sí. Los precios de esta página son para una persona de 30 años, y cada prepaga tiene su propia escala por edad: algunas suben cada cinco años y otras mantienen el precio a partir de cierta edad. Con la calculadora ves el precio para tu edad.',
   },
   {
+    q: '¿Por qué veo precios distintos en otras páginas?',
+    a: `Porque no todas muestran el mismo dato. Los precios de esta página son los del cuadro oficial de la Superintendencia de Servicios de Salud, período ${MES_ACTUAL.toLowerCase()}, para una persona de 30 años con contratación directa en CABA y GBA, con IVA incluido. Una cifra distinta suele corresponder a otra edad, otra zona, otro tipo de afiliación (por ejemplo con aportes derivados), otro plan o un mes anterior.`,
+  },
+  {
     q: '¿El precio incluye IVA?',
     a: 'Sí. El precio de contratación directa incluye el IVA del 10,5%. Si trabajás en relación de dependencia y derivás tus aportes, esa lista no lleva IVA y además se descuentan tus aportes de la cuota.',
   },
@@ -260,6 +264,41 @@ export default function PreciosPage(): React.ReactElement {
           <p className="text-xs text-gray-500 mt-3 max-w-3xl">
             Son precios de lista: el valor final depende de tu edad, tu zona y cómo pagás. Los cuadros tarifarios oficiales están en{' '}
             <a href={PRECIOS_FUENTE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-800">cuadrostarifarios.sssalud.gob.ar</a>.
+          </p>
+        </div>
+      </section>
+
+      {/* Por qué los precios difieren entre páginas (2-dic-2026): Google y las IA
+          muestran cifras contradictorias de terceros; esta tabla explica cuál es
+          el dato oficial y qué cambia entre una cifra y otra. */}
+      <section className="py-10 bg-white border-t border-gray-100">
+        <div className="container max-w-4xl mx-auto">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">¿Por qué los precios de las prepagas cambian de una página a otra?</h2>
+          <p className="text-gray-600 leading-relaxed mb-4">
+            Porque no todas muestran el mismo dato. Los precios de esta página son los del cuadro oficial de la SSSalud, período {MES_ACTUAL.toLowerCase()}, para una persona de 30 años con contratación directa en CABA y GBA, IVA incluido. Una cifra distinta casi siempre corresponde a otra edad, otra zona, otro tipo de afiliación, otro plan u otro mes.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-gray-200">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-gray-50 border-b border-gray-200 text-left text-xs uppercase tracking-wider text-gray-500">
+                  <th scope="col" className="px-4 py-3">Qué cambia</th>
+                  <th scope="col" className="px-4 py-3">Cómo afecta el precio</th>
+                  <th scope="col" className="px-4 py-3">Lo que usamos acá</th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-700">
+                <tr className="border-b border-gray-100"><td className="px-4 py-3 font-semibold">Edad</td><td className="px-4 py-3">Cada prepaga tiene su escala por edad: la cuota sube por franja.</td><td className="px-4 py-3">30 años</td></tr>
+                <tr className="border-b border-gray-100"><td className="px-4 py-3 font-semibold">Zona</td><td className="px-4 py-3">Algunas prepagas tienen precios distintos fuera de CABA y GBA.</td><td className="px-4 py-3">CABA y GBA</td></tr>
+                <tr className="border-b border-gray-100"><td className="px-4 py-3 font-semibold">Tipo de afiliación</td><td className="px-4 py-3">La contratación directa incluye el IVA del 10,5 %. Con aportes derivados la lista no lleva IVA y se descuentan los aportes.</td><td className="px-4 py-3">Contratación directa, IVA incluido</td></tr>
+                <tr className="border-b border-gray-100"><td className="px-4 py-3 font-semibold">Mes</td><td className="px-4 py-3">Las cuotas se actualizan todos los meses: una cifra de meses atrás ya no es la vigente.</td><td className="px-4 py-3">{MES_ACTUAL}</td></tr>
+                <tr className="border-b border-gray-100"><td className="px-4 py-3 font-semibold">Plan</td><td className="px-4 py-3">Cada plan tiene su precio: no es lo mismo el plan de entrada que uno con más cobertura.</td><td className="px-4 py-3">Plan por plan, con su nombre</td></tr>
+                <tr><td className="px-4 py-3 font-semibold">Descuentos</td><td className="px-4 py-3">Las promociones no forman parte del cuadro oficial: se informan aparte.</td><td className="px-4 py-3">Precio de lista, sin promociones</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-500 mt-3">
+            Si ves un precio muy por debajo de esta tabla, fijate a qué edad, plan y mes corresponde. Para el valor exacto de tu edad, usá la{' '}
+            <Link href="/calculadora" className="text-[#E8002D] font-semibold hover:underline">calculadora por edad</Link>.
           </p>
         </div>
       </section>
