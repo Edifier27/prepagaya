@@ -152,6 +152,9 @@ export default async function CambioPage({ params }: Props) {
           <p className="text-xs text-gray-400 text-center mt-4">
             Precios de lista {PRECIO_ACTUALIZADO}, persona de 30 años · {origen.nombre} {c.origenPlanNombre} vs {destino.nombre} {c.destinoPlanNombre}
           </p>
+          <p className="text-xs text-gray-400 text-center mt-1">
+            Fuente: cuadros tarifarios que las prepagas declaran ante la Superintendencia de Servicios de Salud (SSSalud), {PRECIO_ACTUALIZADO}. Si una prepaga no tiene cuadro oficial, mostramos su precio de referencia.
+          </p>
         </div>
       </section>
 
