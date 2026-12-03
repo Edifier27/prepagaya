@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { prepagas, PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
+import { prepagas, periodoTextoDe } from '@/lib/data/prepagas'
 import { getProvinciaSEO, provinciasSEO } from '@/lib/data/zonas'
 import { getPlanMenosCopago, getGrupoCartilla, ordenarPorCartilla } from '@/lib/data/cartilla-grupos'
 import { SITE_NAME, SITE_URL, formatPrecio, PRECIO_VALIDO_HASTA, PARTNERS_OFICIALES_SLUGS } from '@/lib/utils'
@@ -144,7 +144,7 @@ function contenidoPlan(prep: Prepaga, plan: Plan) {
     const edades = [40, 50, 60].filter((e) => precioEdad(e))
     faqs.push({
       q: `¿Cuánto cuesta el ${nombreLargo} según la edad?`,
-      a: `Según el cuadro tarifario que ${prep.nombre} declara ante la Superintendencia de Servicios de Salud (${PRECIO_ACTUALIZADO}, ${region}, contratación directa, IVA incluido): ${edades.map((e) => `${formatPrecio(precioEdad(e)!)} a los ${e} años`).join(', ')}. ${prep.nombre} ajusta el precio por rangos de edad; hasta los ${escala.rangos[0].hasta} años se paga ${formatPrecio(escala.rangos[0].precio)}.`,
+      a: `Según el cuadro tarifario que ${prep.nombre} declara ante la Superintendencia de Servicios de Salud (${periodoTextoDe(prep.slug)}, ${region}, contratación directa, IVA incluido): ${edades.map((e) => `${formatPrecio(precioEdad(e)!)} a los ${e} años`).join(', ')}. ${prep.nombre} ajusta el precio por rangos de edad; hasta los ${escala.rangos[0].hasta} años se paga ${formatPrecio(escala.rangos[0].precio)}.`,
     })
   }
   if (reintegros && !reintegros.sinDato) {
@@ -163,7 +163,7 @@ function contenidoPlan(prep: Prepaga, plan: Plan) {
     const cambios = diferencias.filas.filter((f) => !f.edad && f.a !== f.b).slice(0, 3).map((f) => `${f.label.toLowerCase()}: ${plano(f.a)} en el ${codigo} y ${plano(f.b)} en el ${cod2}`)
     faqs.push({
       q: `¿Qué diferencia hay entre el ${codigo} y el ${cod2} de ${prep.nombre}?`,
-      a: `${p30 ? `A los 30 años, en la lista oficial de ${PRECIO_ACTUALIZADO.toLowerCase()} (${region}), el ${codigo} sale ${p30.a} y el ${cod2} ${p30.b} por mes. ` : ''}${cambios.length ? `Cambia ${cambios.join('; ')}. ` : ''}${siguiente.descripcion}`,
+      a: `${p30 ? `A los 30 años, en la lista oficial de ${periodoTextoDe(prep.slug).toLowerCase()} (${region}), el ${codigo} sale ${p30.a} y el ${cod2} ${p30.b} por mes. ` : ''}${cambios.length ? `Cambia ${cambios.join('; ')}. ` : ''}${siguiente.descripcion}`,
     })
   }
   // Precio por grupo familiar (14-oct-2026, keyword research: "cuánto sale
@@ -187,14 +187,14 @@ function contenidoPlan(prep: Prepaga, plan: Plan) {
   if (fam4) {
     faqs.push({
       q: `¿Cuánto sale el ${nombreLargo} para una familia de 4?`,
-      a: `Para 2 adultos de 35 años y 2 hijos de 5 y 8, el ${nombreLargo} sale ${formatPrecio(fam4.total)} por mes de lista (${PRECIO_ACTUALIZADO}, ${region}, contratación directa, IVA incluido), ${conTarifaHijo ? 'con los adultos según el cuadro tarifario oficial y los hijos con la tarifa de hijo de Swiss Medical' : 'según el cuadro tarifario oficial'}. Si derivás aportes, el valor baja.`,
+      a: `Para 2 adultos de 35 años y 2 hijos de 5 y 8, el ${nombreLargo} sale ${formatPrecio(fam4.total)} por mes de lista (${periodoTextoDe(prep.slug)}, ${region}, contratación directa, IVA incluido), ${conTarifaHijo ? 'con los adultos según el cuadro tarifario oficial y los hijos con la tarifa de hijo de Swiss Medical' : 'según el cuadro tarifario oficial'}. Si derivás aportes, el valor baja.`,
     })
   }
   const may = familias.find((x) => x.edades[0] === 65)
   if (may) {
     faqs.push({
       q: `¿Cuánto cuesta el ${nombreLargo} para jubilados o mayores de 65?`,
-      a: `Para una persona de 65 años, el ${nombreLargo} sale ${formatPrecio(may.total / 2)} por mes de lista; una pareja de 65, ${formatPrecio(may.total)} (${PRECIO_ACTUALIZADO}, ${region}, cuadro tarifario oficial). Para afiliarte por primera vez tenés que tener 66 años o menos: las prepagas aceptan ingresos nuevos hasta los 66. Si ya sos afiliado, conservás tu plan.`,
+      a: `Para una persona de 65 años, el ${nombreLargo} sale ${formatPrecio(may.total / 2)} por mes de lista; una pareja de 65, ${formatPrecio(may.total)} (${periodoTextoDe(prep.slug)}, ${region}, cuadro tarifario oficial). Para afiliarte por primera vez tenés que tener 66 años o menos: las prepagas aceptan ingresos nuevos hasta los 66. Si ya sos afiliado, conservás tu plan.`,
     })
   }
   // "¿El OSDE 210 cubre anteojos?" y similares, desde las fichas oficiales
@@ -307,12 +307,12 @@ function comparativaAuto(slug: string, planSlug: string) {
     // H1 alineado con el título de Google (17-oct-2026)
     titulo: `${prep.nombre} ${cod1} vs ${cod2}: precio y qué suma el ${plan2.precio >= plan1.precio ? cod2 : cod1}`,
     descripcion: `Diferencias entre el ${cod1} y el ${cod2} de ${prep.nombre}: precio por edad según la lista oficial, copago, cartilla y coberturas.`,
-    respuestaCorta: `A los 30 años, el ${cod2} cuesta ${formatPrecio(Math.abs(d30))} ${d30 >= 0 ? 'más' : 'menos'} por mes que el ${cod1} (lista oficial de ${PRECIO_ACTUALIZADO.toLowerCase()}, ${region}).${textoCambios.length ? ` Lo que cambia: ${textoCambios.join('; ')}.` : ' Según los datos oficiales que relevamos, el resto de la cobertura es igual.'}`,
+    respuestaCorta: `A los 30 años, el ${cod2} cuesta ${formatPrecio(Math.abs(d30))} ${d30 >= 0 ? 'más' : 'menos'} por mes que el ${cod1} (lista oficial de ${periodoTextoDe(prep.slug).toLowerCase()}, ${region}).${textoCambios.length ? ` Lo que cambia: ${textoCambios.join('; ')}.` : ' Según los datos oficiales que relevamos, el resto de la cobertura es igual.'}`,
     veredicto: `Conviene el ${cod1} si buscás la cuota más baja de los dos${plan1.copago && !plan2.copago ? ' y vas poco al médico, porque tiene copago en consultas' : ''}. Conviene el ${cod2} si ${cambios.length ? `te importa lo que suma (${cambios.slice(0, 3).map((f) => f.label.toLowerCase()).join(', ')})` : 'preferís el plan superior'} y la diferencia de ${formatPrecio(Math.abs(d30))} por mes te cierra. Si trabajás en relación de dependencia, tus aportes pueden cubrir parte de la cuota o toda: cotizalo para ver tu número exacto.`,
     faqExtra: [
       {
         q: `¿Cuánto más sale el ${cod2} que el ${cod1}?`,
-        a: `Según el cuadro tarifario que ${prep.nombre} declara ante la Superintendencia de Servicios de Salud (${PRECIO_ACTUALIZADO}, ${region}, IVA incluido): ${[30, 45, 60].filter((e) => precio(e1, e) && precio(e2, e)).map((e) => `a los ${e} años, ${formatPrecio(precio(e1, e))} el ${cod1} y ${formatPrecio(precio(e2, e))} el ${cod2}`).join('; ')}.`,
+        a: `Según el cuadro tarifario que ${prep.nombre} declara ante la Superintendencia de Servicios de Salud (${periodoTextoDe(prep.slug)}, ${region}, IVA incluido): ${[30, 45, 60].filter((e) => precio(e1, e) && precio(e2, e)).map((e) => `a los ${e} años, ${formatPrecio(precio(e1, e))} el ${cod1} y ${formatPrecio(precio(e2, e))} el ${cod2}`).join('; ')}.`,
       },
       ...(textoCambios.length
         ? [{ q: `¿Qué cambia entre el ${cod1} y el ${cod2}?`, a: `${textoCambios.join('. ').replace(/^\S/, (ch) => ch.toUpperCase())}. Datos de las fichas oficiales y la cartilla de ${prep.nombre}.` }]
@@ -338,7 +338,7 @@ function buildPlanFAQs(plan: Plan, prep: Prepaga) {
       q: `¿Cuánto cuesta el ${plan.nombre} de ${prep.nombre}?`,
       a: !Number.isFinite(plan.precio)
         ? `${prep.nombre} no publica un precio de lista oficial del ${plan.nombre}: se cotiza según tu edad, tu zona y tu grupo familiar. Cotizá gratis en PrepagaYa y un asesor te pasa el valor exacto.`
-        : `El ${plan.nombre} de ${prep.nombre} cuesta ${formatPrecio(plan.precio)} por mes (precio de lista para una persona de 30 años, ${PRECIO_ACTUALIZADO.toLowerCase()}). El valor final varía según tu edad y tu provincia: a mayor edad, mayor es el costo mensual. Cotizá gratis en PrepagaYa para ver el precio exacto de tu perfil.`,
+        : `El ${plan.nombre} de ${prep.nombre} cuesta ${formatPrecio(plan.precio)} por mes (precio de lista para una persona de 30 años, ${periodoTextoDe(prep.slug).toLowerCase()}). El valor final varía según tu edad y tu provincia: a mayor edad, mayor es el costo mensual. Cotizá gratis en PrepagaYa para ver el precio exacto de tu perfil.`,
     },
     {
       q: `¿El ${plan.nombre} tiene copago en consultas?`,
@@ -415,28 +415,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : escalaMeta && precioA30Meta && PLANES_TITULO_PRECIO_A30.includes(clavePlan)
     // Prueba del 23-nov-2026: el precio a los 30 años (el de /precios y el que se compara), no el de los 27
     ? elegir([
-        `${prep.nombre} ${codigoPlan(plan)} precio ${PRECIO_ACTUALIZADO.toLowerCase()}: ${pesosTitulo(precioA30Meta)}/mes a los 30 años`,
+        `${prep.nombre} ${codigoPlan(plan)} precio ${periodoTextoDe(prep.slug).toLowerCase()}: ${pesosTitulo(precioA30Meta)}/mes a los 30 años`,
         `${prep.nombre} ${codigoPlan(plan)} precio: ${pesosTitulo(precioA30Meta)}/mes a los 30 años`,
       ])
     : escalaMeta && PLANES_TITULO_PRECIO.includes(clavePlan)
     // Ola 2 de CTR (29-oct-2026): "precio" pegado al plan, como se busca, y
     // "desde" porque el monto es el de la franja más joven
     ? elegir([
-        `${prep.nombre} ${codigoPlan(plan)} precio ${PRECIO_ACTUALIZADO.toLowerCase()}: desde ${pesosTitulo(escalaMeta.rangos[0].precio)}/mes y qué cubre`,
-        `${prep.nombre} ${codigoPlan(plan)} precio ${PRECIO_ACTUALIZADO.toLowerCase()}: desde ${pesosTitulo(escalaMeta.rangos[0].precio)}/mes`,
+        `${prep.nombre} ${codigoPlan(plan)} precio ${periodoTextoDe(prep.slug).toLowerCase()}: desde ${pesosTitulo(escalaMeta.rangos[0].precio)}/mes y qué cubre`,
+        `${prep.nombre} ${codigoPlan(plan)} precio ${periodoTextoDe(prep.slug).toLowerCase()}: desde ${pesosTitulo(escalaMeta.rangos[0].precio)}/mes`,
       ])
     : escalaMeta
     // Precio en el título (11-oct-2026): las búsquedas "smg20 precio 2026",
     // "osde 210 precio" tenían impresiones y 0 clics con el título sin monto
-    ? `${prep.nombre} ${codigoPlan(plan)}: ${formatPrecio(escalaMeta.rangos[0].precio)}/mes y qué cubre (${PRECIO_ACTUALIZADO.toLowerCase()})`
-    : `${prep.nombre} ${plan.nombre}: cuánto sale en ${PRECIO_ACTUALIZADO.toLowerCase()} y qué cubre`
+    ? `${prep.nombre} ${codigoPlan(plan)}: ${formatPrecio(escalaMeta.rangos[0].precio)}/mes y qué cubre (${periodoTextoDe(prep.slug).toLowerCase()})`
+    : `${prep.nombre} ${plan.nombre}: cuánto sale en ${periodoTextoDe(prep.slug).toLowerCase()} y qué cubre`
   const descripcion = escalaMeta && precioA30Meta && PLANES_TITULO_PRECIO_A30.includes(clavePlan)
     ? `Precio oficial del ${codigoPlan(plan)} de ${prep.nombre}: ${pesosTitulo(precioA30Meta)}/mes a los 30 años (desde ${pesosTitulo(escalaMeta.rangos[0].precio)} hasta los ${escalaMeta.rangos[0].hasta}). ${plan.copago ? 'Con copago' : 'Sin copago'}. Precio por edad, qué cubre y sanatorios.`
     : escalaMeta
     ? `Precio oficial del ${codigoPlan(plan)} de ${prep.nombre}: ${formatPrecio(escalaMeta.rangos[0].precio)}/mes hasta los ${escalaMeta.rangos[0].hasta} años. ${plan.copago ? 'Con copago' : 'Sin copago'}. Precio por edad, qué cubre y sanatorios.${prep.slug === 'swiss-medical' ? ' Cotizá con 15% OFF.' : ''}`
     : !Number.isFinite(plan.precio)
       ? `${prep.nombre} ${plan.nombre}: qué cubre, ${plan.copago ? 'con copago' : 'sin copago'}, red ${plan.redAbierta ? 'abierta' : 'cerrada'}. Sin lista de precios oficial: cotizalo gratis para tu edad y zona.`
-      : `${prep.nombre} ${plan.nombre} cuesta ${formatPrecio(plan.precio)}/mes (persona de 30 años, ${PRECIO_ACTUALIZADO.toLowerCase()}${plan.fuentePrecio === 'sssalud' ? ', lista oficial SSSalud' : ''}). ${plan.copago ? 'Con copago.' : 'Sin copago.'} Red ${plan.redAbierta ? 'abierta' : 'cerrada'}. Cotizá el precio exacto para tu edad gratis.`
+      : `${prep.nombre} ${plan.nombre} cuesta ${formatPrecio(plan.precio)}/mes (persona de 30 años, ${periodoTextoDe(prep.slug).toLowerCase()}${plan.fuentePrecio === 'sssalud' ? ', lista oficial SSSalud' : ''}). ${plan.copago ? 'Con copago.' : 'Sin copago.'} Red ${plan.redAbierta ? 'abierta' : 'cerrada'}. Cotizá el precio exacto para tu edad gratis.`
   // Título y descripción propios de un plan (27-nov-2026): "osde flux" (2.761
   // impresiones, pos. 8,7) y "osde flux precio" (1.414) en Search Console los
   // ganaba la comparación Flux vs 210; esta es la página dueña de "osde flux" y
@@ -653,7 +653,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
               <div>
                 <h2 id="precio-por-edad" className="text-xl font-bold text-gray-900 mb-1 scroll-mt-20">Precio del {seo.nombreLargo} por edad</h2>
                 <p className="text-xs text-gray-500 mb-3">
-                  Lista oficial de {PRECIO_ACTUALIZADO} declarada ante la Superintendencia de Servicios de Salud: {seo.region}, contratación directa, IVA incluido, por persona.{promo ? ' Cotizando online tenés 15% OFF sobre estos valores.' : ''}
+                  Lista oficial de {periodoTextoDe(prep.slug)} declarada ante la Superintendencia de Servicios de Salud: {seo.region}, contratación directa, IVA incluido, por persona.{promo ? ' Cotizando online tenés 15% OFF sobre estos valores.' : ''}
                 </p>
                 {/* Plegado (25-sep-2026) y vuelto a abrir (13-oct-2026, Clarity):
                     "Ver precio de lista por edad" era lo más tocado de la página
@@ -835,7 +835,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
               <p className="text-gray-800 leading-relaxed">
                 El {prep.nombre} {codigoPlan(plan)} cuesta <strong>desde {formatPrecio(escalaArriba.rangos[0].precio)} por mes</strong> (hasta los {escalaArriba.rangos[0].hasta} años)
                 {precioA30 ? <> y <strong>{formatPrecio(precioA30)}</strong> a los 30</>: null}, {plan.copago ? 'con copago' : 'sin copago'}.
-                {' '}Es la lista oficial de {PRECIO_ACTUALIZADO.toLowerCase()} que {prep.nombre} declara ante la Superintendencia de Servicios de Salud ({escalaArriba.region}, contratación directa, IVA incluido, por persona).
+                {' '}Es la lista oficial de {periodoTextoDe(prep.slug).toLowerCase()} que {prep.nombre} declara ante la Superintendencia de Servicios de Salud ({escalaArriba.region}, contratación directa, IVA incluido, por persona).
               </p>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
                 <a href="#precio-por-edad" className="text-[#E8002D] hover:underline">Precio del {codigoPlan(plan)} por edad ↓</a>
@@ -851,7 +851,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
           {!escalaArriba && seo?.escala && (
             <p className="mb-4 text-sm text-gray-700">
               Precio de lista: <strong className="text-gray-900">desde {formatPrecio(seo.escala.rangos[0].precio)} por mes</strong>{' '}
-              (hasta los {seo.escala.rangos[0].hasta} años, {PRECIO_ACTUALIZADO.toLowerCase()}) ·{' '}
+              (hasta los {seo.escala.rangos[0].hasta} años, {periodoTextoDe(prep.slug).toLowerCase()}) ·{' '}
               <a href="#precio-por-edad" className="font-semibold text-[#E8002D] hover:underline whitespace-nowrap">Ver precio por edad ↓</a>
             </p>
           )}
@@ -1161,7 +1161,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
         )}
         {seo?.escala && (
           <>
-            <h2 style={{ fontSize: 15, fontWeight: 700, margin: '12px 0 4px' }}>Precio de lista por edad ({PRECIO_ACTUALIZADO})</h2>
+            <h2 style={{ fontSize: 15, fontWeight: 700, margin: '12px 0 4px' }}>Precio de lista por edad ({periodoTextoDe(prep.slug)})</h2>
             <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
               <tbody>
                 {seo.escala.rangos.map((x) => (
@@ -1175,7 +1175,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
             <p style={{ fontSize: 10, color: '#6b7280', marginTop: 4 }}>Cuadro tarifario declarado ante la Superintendencia de Servicios de Salud: {seo.region}, contratación directa, IVA incluido, por persona. Con aportes de sueldo el precio final cambia.</p>
           </>
         )}
-        <p style={{ fontSize: 10, color: '#6b7280', marginTop: 12 }}>Fuentes: fichas oficiales de {prep.nombre} y cuadro tarifario de la Superintendencia de Servicios de Salud ({PRECIO_ACTUALIZADO}). Información orientativa: confirmá la cobertura con {prep.nombre} antes de usarla.</p>
+        <p style={{ fontSize: 10, color: '#6b7280', marginTop: 12 }}>Fuentes: fichas oficiales de {prep.nombre} y cuadro tarifario de la Superintendencia de Servicios de Salud ({periodoTextoDe(prep.slug)}). Información orientativa: confirmá la cobertura con {prep.nombre} antes de usarla.</p>
       </div>
 
       {/* CTA final */}

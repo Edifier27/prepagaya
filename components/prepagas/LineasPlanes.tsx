@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
+import { periodoTextoDe } from '@/lib/data/prepagas'
 import { formatPrecio } from '@/lib/utils'
 import { codigoCorto } from '@/lib/seo/titulos'
 import type { Prepaga } from '@/types'
@@ -144,8 +144,8 @@ function resumen(prep: Prepaga, { lineas, extra, codigo }: Lineas) {
       : `${l.enTexto} (${lista(l.planes.map((pl) => codigo(pl.nombre)))}, ${precio})`
   }
   const cuantos = unPlanPorLinea
-    ? `${prep.nombre} tiene ${prep.planes.length} planes para particulares en ${PRECIO_ACTUALIZADO.toLowerCase()}: ${lista(lineas.map(tramo))}.`
-    : `${prep.nombre} tiene ${prep.planes.length} planes para particulares en ${PRECIO_ACTUALIZADO.toLowerCase()}, divididos en ${lineas.length} líneas: ${lista(lineas.map(tramo))}.`
+    ? `${prep.nombre} tiene ${prep.planes.length} planes para particulares en ${periodoTextoDe(prep.slug).toLowerCase()}: ${lista(lineas.map(tramo))}.`
+    : `${prep.nombre} tiene ${prep.planes.length} planes para particulares en ${periodoTextoDe(prep.slug).toLowerCase()}, divididos en ${lineas.length} líneas: ${lista(lineas.map(tramo))}.`
   return `${cuantos} Son precios de lista por mes para una persona de 30 años según el cuadro oficial de la SSSalud.${extra ? ` ${extra.enResumen}` : ''}`
 }
 

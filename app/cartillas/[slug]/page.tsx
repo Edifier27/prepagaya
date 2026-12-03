@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cartillasInfo } from '@/lib/data/cartillas'
-import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio } from '@/lib/data/prepagas'
+import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio, periodoTextoDe } from '@/lib/data/prepagas'
 import { sanatorios } from '@/lib/data/sanatorios'
 import { SITE_NAME, SITE_URL, formatPrecio } from '@/lib/utils'
 import { PrepagaLogo } from '@/components/ui/PrepagaLogo'
@@ -391,7 +391,7 @@ export default async function CartillaPrepagaPage({ params, searchParams }: Prop
       {/* Planes */}
       <section className="py-10 bg-white border-t border-gray-100">
         <div className="container max-w-4xl mx-auto">
-          <h2 className="text-xl font-bold text-gray-900 mb-5">Planes de {prep.nombre} — {PRECIO_ACTUALIZADO}</h2>
+          <h2 className="text-xl font-bold text-gray-900 mb-5">Planes de {prep.nombre} — {periodoTextoDe(prep.slug)}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {planesOrdenados.map((plan) => (
               <Link
@@ -503,7 +503,7 @@ export default async function CartillaPrepagaPage({ params, searchParams }: Prop
         <div className="container max-w-xl mx-auto text-center">
           <h2 className="text-2xl font-bold mb-2">Compará {prep.nombre} con {slug === 'osde' ? 'Swiss Medical y ' : ''}otras prepagas</h2>
           <p className="text-white text-sm mb-6">
-            Precios reales de {PRECIO_ACTUALIZADO}, cartillas y coberturas. Gratis, sin DNI y sin compromiso.
+            Precios reales de {periodoTextoDe(prep.slug)}, cartillas y coberturas. Gratis, sin DNI y sin compromiso.
           </p>
           <Link
             href="/comparador"

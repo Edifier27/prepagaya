@@ -55,7 +55,7 @@ Patrón: las **comparaciones** rinden el mejor CTR de cada marca (2-2,6 %). Es d
 | 4 | Comparaciones Flux vs 310 y vs 410 | OSDE | Compra | Mismo armado que `flux-vs-210` (la que más clics trae) | Nada; **después del 21-dic** porque toca el silo de los planes en prueba |
 | 5 | Comparaciones entre planes de Sancor (1000 vs 1500, etc.) | Sancor | Compra | Comparativas automáticas como en Swiss y OSDE | El punto 2 |
 | 6 | Precio por edad en respuesta directa | Las cuatro | Compra | Bloque "¿Cuánto sale a los 30, 40, 50, 60?" con el período de la SSSalud | Después del 21-dic en OSDE; Avalian, Medifé y Sancor ya se pueden |
-| 7 | Párrafo de apertura de ficha de Avalian y Medifé | Avalian, Medifé | GEO y CTR | Reescribir el primer párrafo con respuesta directa: qué es, para quién, cuántos planes y desde qué precio (con fuente y período) | Nada |
+| 7 | ~~Párrafo de apertura de ficha de Avalian y Medifé~~ | Avalian, Medifé | GEO y CTR | **Corregido el 3-dic:** el barrido del HTML mostró que la ficha de Avalian ya abre con precio, edad, período y fuente. El problema real era la fecha (ver `auditoria-seo-aeo-marcas-2026-12-03.md`). Medifé sin verificar | — |
 | 8 | Jubilados y mayores | Las cuatro | Compra | Sección en la ficha con el precio a los 65 y la edad máxima de ingreso | Edad de ingreso de cada marca (fuente oficial) |
 | 9 | La Pampa y San Luis | Sancor, OSDE | Marca + ciudad | Sumarlas al silo local | Ver `keywords-osde-swiss-sancor-2026-11.md`, veta 10 |
 | 10 | Variantes de plan de Sancor (1000 B, 1000 R, GEN W…) | Sancor | Informativa | Pregunta por variante | Qué significa cada letra: **Darío o Sancor** |

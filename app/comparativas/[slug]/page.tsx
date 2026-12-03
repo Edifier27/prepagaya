@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { comparativas } from '@/lib/data/comparativas'
 import { cambiosRecomendados } from '@/lib/data/cambios'
-import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio } from '@/lib/data/prepagas'
+import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio, periodoAtrasado, periodoTextoDe } from '@/lib/data/prepagas'
 import { NIVEL_PRECIO_LABEL, SITE_NAME, SITE_URL, formatPrecio, CONTENT_UPDATE, OG_IMAGE, precioDesde } from '@/lib/utils'
 import { PrepagaLogo } from '@/components/ui/PrepagaLogo'
 import { NivelPrecioBadge } from '@/components/ui/NivelPrecioBadge'
@@ -279,7 +279,8 @@ export default async function ComparativaPage({ params }: Props) {
           </div>
           <p className="text-xs text-gray-400 mt-3">
             * Nivel de precio relativo al resto del mercado, plan de entrada de cada prepaga · {PRECIO_ACTUALIZADO}. Cotizá tu precio exacto según tu edad.{' '}
-            <span className="block mt-1">Fuente de los precios: cuadros tarifarios que las prepagas declaran ante la Superintendencia de Servicios de Salud (SSSalud), período {PRECIO_ACTUALIZADO}. Si una prepaga no tiene cuadro oficial, mostramos su precio de referencia.</span>{' '}
+            <span className="block mt-1">Fuente de los precios: cuadros tarifarios que las prepagas declaran ante la Superintendencia de Servicios de Salud (SSSalud), período {PRECIO_ACTUALIZADO}. Si una prepaga no tiene cuadro oficial, mostramos su precio de referencia.
+              {[p1, p2].filter((p) => periodoAtrasado(p.slug)).map((p) => ` Los precios de ${p.nombre} son del cuadro de ${periodoTextoDe(p.slug)}, el último que tenemos cargado.`)}</span>{' '}
             <Link href="/metodologia" className="text-[#E8002D] font-semibold hover:underline">Cómo calculamos la calidad de cartilla →</Link>
           </p>
         </div>
