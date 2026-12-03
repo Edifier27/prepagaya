@@ -107,13 +107,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Si también hay obras sociales con el sanatorio en su cartilla oficial, el
   // título lo dice: "qué obra social atiende el X" se busca mucho (1-oct-2026)
   const os = obrasSocialesEnSanatorio(slug)
+  // Descripción de hasta 160 caracteres: se nombran las primeras (Swiss Medical va primero) y el resto como "y N más"
+  const resumir = (xs: string[], n: number) => (xs.length > n ? `${xs.slice(0, n).join(', ')} y ${xs.length - n} más` : xs.join(', '))
   return {
     title: os.length
       ? `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}`
       : `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}: desde qué plan`,
     description: os.length
-      ? `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} (desde qué plan, para internación y guardia) y las obras sociales ${os.map((o) => o.osNombre).join(', ')}, según sus cartillas oficiales. Cotizá gratis.`
-      : `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${nombres.join(', ')}. Desde qué plan lo cubre cada una para internación y guardia, según sus cartillas oficiales. Cotizá gratis.`,
+      ? `${s.nombre}: lo tienen en cartilla ${resumir(nombres, 3)} y las obras sociales ${resumir(os.map((o) => o.osNombre), 1)}. Según cartillas oficiales.`
+      : `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${resumir(nombres, 4)}. Desde qué plan lo cubre cada una, según sus cartillas oficiales. Cotizá gratis.`,
     alternates: { canonical: `${SITE_URL}/sanatorios/${slug}` },
     keywords: [
       `prepagas ${s.nombre.toLowerCase()}`,
