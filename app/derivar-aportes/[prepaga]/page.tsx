@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CopiarCodigo } from '@/components/ui/CopiarCodigo'
 import { notFound } from 'next/navigation'
-import { prepagas, PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
+import { prepagas, PRECIO_ACTUALIZADO, periodoTextoDe } from '@/lib/data/prepagas'
 import { getConvenios, PREPAGAS_DERIVAR } from '@/lib/data/convenios'
 import { APORTE_DERIVABLE, SITE_URL, TIEMPO_RESPUESTA, formatPrecio, precioDeriva } from '@/lib/utils'
 import { ContratarPlanButton } from '@/components/prepagas/ContratarPlanButton'
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!d) return {}
   const c = d.codigo.codigos[0].codigo
   return {
-    title: `Derivar aportes a ${d.prep.nombre}: código ${c} y cuánto pagás (${PRECIO_ACTUALIZADO.toLowerCase()})`,
+    title: `Derivar aportes a ${d.prep.nombre}: código ${c} y cuánto pagás (${periodoTextoDe(d.prep.slug).toLowerCase()})`,
     description: `Cómo derivar tus aportes a ${d.prep.nombre}: código ${c} del registro de la SSSalud, el trámite online paso a paso y cuánto pagás con aportes en cada plan según la lista oficial.`,
     alternates: { canonical: `${SITE_URL}/derivar-aportes/${prepaga}` },
   }
@@ -71,7 +71,7 @@ export default async function DerivarAportesPage({ params }: Props) {
     {
       q: `¿Cuánto pago por ${prep.nombre} si derivo mis aportes?`,
       a: masBarato
-        ? `Con aportes se cotiza la lista sin IVA y se descuenta lo que aportás. El ${masBarato.pl.nombre} sale ${formatPrecio(masBarato.conAportes)} por mes sin IVA para una persona de 30 años (${PRECIO_ACTUALIZADO.toLowerCase()}): con un sueldo bruto de alrededor de ${formatPrecio(masBarato.sueldo)} el aporte lo cubre. Con menos sueldo pagás la diferencia.`
+        ? `Con aportes se cotiza la lista sin IVA y se descuenta lo que aportás. El ${masBarato.pl.nombre} sale ${formatPrecio(masBarato.conAportes)} por mes sin IVA para una persona de 30 años (${periodoTextoDe(d.prep.slug).toLowerCase()}): con un sueldo bruto de alrededor de ${formatPrecio(masBarato.sueldo)} el aporte lo cubre. Con menos sueldo pagás la diferencia.`
         : `Depende del plan y de tu sueldo: con aportes se cotiza la lista sin IVA y se descuenta lo que aportás.`,
     },
     {
@@ -171,7 +171,7 @@ export default async function DerivarAportesPage({ params }: Props) {
         <section id="cotizar" className="py-8 bg-gray-50 border-y border-gray-100 scroll-mt-20">
           <div className="container max-w-3xl mx-auto">
             <h2 className="text-xl font-bold text-gray-900 mb-1">Cuánto pagás por {prep.nombre} con aportes</h2>
-            <p className="text-sm text-gray-600 mb-4">Lista oficial ({PRECIO_ACTUALIZADO.toLowerCase()}, 30 años). Con aportes se cotiza sin IVA y se descuenta lo que aportás.</p>
+            <p className="text-sm text-gray-600 mb-4">Lista oficial ({periodoTextoDe(d.prep.slug).toLowerCase()}, 30 años). Con aportes se cotiza sin IVA y se descuenta lo que aportás.</p>
             <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
               <table className="w-full text-sm">
                 <thead className="bg-gray-50 text-gray-500 text-xs uppercase">
