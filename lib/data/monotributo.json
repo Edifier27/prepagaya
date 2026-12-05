@@ -10,8 +10,8 @@
     "Alquileres devengados anualmente",
     "Precio unitario máximo para venta de cosas muebles",
     "Impuesto integrado (*)",
-    "Aportes al SIPA (***)",
-    "Aportes obra social (***) (****)",
+    "Aportes al SIPA (***) (****)",
+    "Aportes Obra Social (***)",
     "Total"
    ],
    [
@@ -185,15 +185,15 @@
   "notas": [
    "(**) Energía eléctrica consumida anualmente Alquileres devengados anualmente Precio unitario máximo para venta de cosas muebles Impuesto integrado",
    "(*) Aportes al SIPA",
-   "(***) Aportes obra social",
-   "(****) Total Locaciones y prestaciones de servicios Venta de cosas muebles Locaciones y prestaciones de servicios Venta de cosas muebles A $12.009.410,45 No excluida --> Hasta 30 m² Hasta 3330 kWh $2.792.886,15 $716.840,77 $5.585,77 $5.585,77 $18.246,86 $25.694,55 $49.527,18 $49.527,18 B $17.595.182,74 No excluida --> Hasta 45 m² Hasta 5000 kWh $2.792.886,15 $716.840,77 $10.612,98 $10.612,98 $20.071,55 $25.694,55 $56.379,08 $56.379,08 C $24.670.494,31 No excluida --> Hasta 60 m² Hasta 6700 kWh $3.816.944,41 $716.840,77 $18.246,86 $16.757,32 $22.078,71 $25.694,55 $66.020,12 $64.530,58 D $30.628.651,43 No excluida --> Hasta 85 m² Hasta 10000 kWh $3.816.944,41 $716.840,77 $29.790,79 $27.742,67 $24.28",
+   "(****) Aportes Obra Social",
+   "(***) Total Locaciones y prestaciones de servicios Venta de cosas muebles Locaciones y prestaciones de servicios Venta de cosas muebles A $12.009.410,45 No excluida --> Hasta 30 m² Hasta 3330 kWh $2.792.886,15 $716.840,77 $5.585,77 $5.585,77 $18.246,86 $25.694,55 $49.527,18 $49.527,18 B $17.595.182,74 No excluida --> Hasta 45 m² Hasta 5000 kWh $2.792.886,15 $716.840,77 $10.612,98 $10.612,98 $20.071,55 $25.694,55 $56.379,08 $56.379,08 C $24.670.494,31 No excluida --> Hasta 60 m² Hasta 6700 kWh $3.816.944,41 $716.840,77 $18.246,86 $16.757,32 $22.078,71 $25.694,55 $66.020,12 $64.530,58 D $30.628.651,43 No excluida --> Hasta 85 m² Hasta 10000 kWh $3.816.944,41 $716.840,77 $29.790,79 $27.742,67 $24.28",
    "(*) No ingresarán el impuesto integrado: Los trabajadores independientes promovidos. Los asociados a cooperativas cuando sus ingresos brutos no superen la suma máxima establecida para la categoría A. Los sujetos que adhieran, exclusivamente en su condición de locadores de bienes inmuebles -cualquiera sea su destino-, siempre que la cantidad de inmuebles que mantengan en locación -incluyendo los que integren condominios por los que se haya adherido en forma individual- no exceda de 2. Los inscriptos en el Registro Nacional de Efectores cuando sus ingresos brutos no superen la suma máxima establecida para la categoría A. Quienes desarrollen exclusivamente actividades primarias siendo su actividad",
    "(**) Este parámetro no deberá considerarse en ciudades o poblaciones de hasta 40.000 habitantes, salvo en las zonas, regiones o actividades que determine ARCA .",
    "(***) Quedan exceptuados de ingresar cotizaciones al régimen de la seguridad social y a obras sociales, los siguientes sujetos: Quienes se encuentran obligados por otros regímenes previsionales. Los menores de 18 años. Los contribuyentes que adhirieron al monotributo por locación de bienes muebles y/o inmuebles. Las sucesiones indivisas continuadoras de los sujetos adheridos al régimen que opten por la permanencia en el mismo. Quienes se jubilaron por leyes anteriores al 07/1994",
    "(****) Afiliación individual a obra social, sin adherentes. Por cada adherente, además, deberá ingresarse ese mismo importe. footer a { text-decoration: none !important; } #logoAFIPFooter { height: 72px; margin-top: -15px; } #logoAFIPFooter a { padding: 0 !important; float: none !important; margin: 0 !important; } #logosFooter { overflow: hidden; margin-bottom: 25px !important; } #logosFooter a { display: block; float: left; background-position: center center; width: 28px; height: 28px; background-size: contain; background-repeat: no-repeat; margin-right: 3px; } #logosFooter a.footer-logo-facebook { background-image: url"
   ]
  },
- "generado": "2026-11-05",
+ "generado": "2026-12-05",
  "obrasSociales": [
   {
    "codigo": "0-0150-8",
