@@ -107,13 +107,38 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Si también hay obras sociales con el sanatorio en su cartilla oficial, el
   // título lo dice: "qué obra social atiende el X" se busca mucho (1-oct-2026)
   const os = obrasSocialesEnSanatorio(slug)
+  // Título ≤65 y descripción ≤160 (control de calidad 7-dic-2026): se usa la
+  // versión completa y, si se pasa, una más corta con el mismo sentido.
+  const primero = (cands: string[], max: number) => cands.find((c) => c.length <= max) ?? cands[cands.length - 1]
+  const cotiza = 'Cotizá gratis.'
+  const title = primero(
+    os.length
+      ? [
+          `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}`,
+          `Prepagas y obras sociales en ${art(s.nombre)} ${s.nombre}`,
+          `Prepagas y obras sociales en ${s.nombre}`,
+          `Prepagas en ${s.nombre}`,
+        ]
+      : [
+          `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}: desde qué plan`,
+          `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}`,
+          `Prepagas en ${s.nombre}`,
+        ],
+    65,
+  )
+  const description = primero(
+    [
+      ...(os.length
+        ? [`${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} (desde qué plan, para internación y guardia) y las obras sociales ${os.map((o) => o.osNombre).join(', ')}, según sus cartillas oficiales. ${cotiza}`]
+        : [`Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${nombres.join(', ')}. Desde qué plan lo cubre cada una para internación y guardia, según sus cartillas oficiales. ${cotiza}`]),
+      `${s.nombre}: cartilla de ${nombres.join(', ')}${os.length ? ' y obras sociales' : ''}, desde qué plan y para internación o guardia. ${cotiza}`,
+      `${s.nombre}: qué prepagas${os.length ? ' y obras sociales' : ''} lo tienen en cartilla y desde qué plan. ${cotiza}`,
+    ],
+    160,
+  )
   return {
-    title: os.length
-      ? `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}`
-      : `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}: desde qué plan`,
-    description: os.length
-      ? `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} (desde qué plan, para internación y guardia) y las obras sociales ${os.map((o) => o.osNombre).join(', ')}, según sus cartillas oficiales. Cotizá gratis.`
-      : `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${nombres.join(', ')}. Desde qué plan lo cubre cada una para internación y guardia, según sus cartillas oficiales. Cotizá gratis.`,
+    title,
+    description,
     alternates: { canonical: `${SITE_URL}/sanatorios/${slug}` },
     keywords: [
       `prepagas ${s.nombre.toLowerCase()}`,
