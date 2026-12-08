@@ -8,6 +8,10 @@
 # 15% o desaparezca, compila el sitio y, si todo está bien, commitea a main
 # (Vercel publica solo). Si algo falla, no publica y avisa por Telegram.
 #
+# Prepagas con un cuadro dudoso se pueden retener en su último cuadro confirmado sin frenar a
+# las demás: scripts/cuadros-sssalud/retener.json (ver generar.py). Si el control frena, los
+# datos bajados quedan como artefacto de la corrida durante 30 días.
+#
 # Secrets necesarios en GitHub (Settings → Secrets and variables → Actions):
 #   TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_IDS — los mismos valores que en Vercel.
 name: Cuadros SSSalud
@@ -93,6 +97,23 @@ jobs:
         run: |
           sleep 300
           node scripts/indexnow.mjs
+
+      # 8-dic-2026: si el control frena (o cualquier paso posterior falla), los cuadros bajados y lo
+      # generado se pierden con el runner y no hay cómo ver QUÉ declaró la SSSalud (el 2-dic frenó
+      # por un +18% de Avalian y no se pudo mirar la fuente). Se guardan 30 días como artefacto.
+      - name: Guardar los datos bajados si algo falló
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cuadros-sssalud-${{ github.run_id }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            data/sssalud
+            lib/data/precios-oficiales.json
+            lib/data/tarifas-oficiales.json
+            lib/data/aumentos-oficiales.json
+            lib/data/historial-precios.json
 
       - name: Avisar por Telegram
         if: always()
