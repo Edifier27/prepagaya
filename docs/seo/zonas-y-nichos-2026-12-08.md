@@ -105,15 +105,17 @@ Google penaliza páginas casi idénticas que solo cambian la ciudad. **Una pági
 - Las páginas nuevas arrancan con el patrón de título que gane esa prueba.
 - Sancor: página de ciudad con teléfono y planes, sin sucursal (no hay dato); no prometer dirección.
 
-## 5. Propuesta de despliegue
+## 5. Propuesta de despliegue (reordenada con el Planificador, 8-dic)
 
-| Tanda | Provincias y ciudades | Páginas nuevas (aprox.) | Impresiones visibles en juego |
-|---|---|---|---|
-| **1** | Chubut (Comodoro, Madryn, Trelew, Esquel), La Pampa (Santa Rosa, General Pico), Río Negro (Bariloche, General Roca, Viedma), Jujuy, Santiago del Estero | 5 provincias, ~12 ciudades, y las páginas marca × ciudad de **Swiss y OSDE** con sucursal (~22) | ~7.400 |
-| **2** | San Juan, Tierra del Fuego, La Rioja, San Luis, Santa Cruz, Catamarca | 6 provincias, ~9 ciudades, marca × ciudad de Swiss y OSDE | ~2.900 |
-| **3** | Dentro de Buenos Aires: Luján, Campana, Pergamino, San Nicolás, Junín, Pinamar, Olavarría, Trenque Lauquen | 8 ciudades | ~1.700 |
+Orden por provincia, porque cada una necesita su página propia. Mezcla el rango del Planificador (suma de las 6 frases del lugar) con las impresiones de Search Console, que corrigen a los lugares con tilde que el Planificador subestima (ver sección 7).
 
-**Esfuerzo real:** cada provincia necesita su ficha editorial (`ProvinciaSEO`: descripción, qué prepagas operan, obra social provincial, preguntas frecuentes, fecha de verificación). Eso hay que investigarlo con fuente por provincia: es lo que lleva tiempo, no el código.
+| Tanda | Provincia y ciudades (rango mensual del Planificador) | Swiss tiene demanda y sucursal |
+|---|---|---|
+| **1** | **Chubut**: Comodoro Rivadavia 410–4.100, Puerto Madryn 320–3.200, Trelew 230–2.300, Esquel 110–1.100 · **Jujuy** 410–4.100 · **San Juan** 410–4.100 · **San Luis** 410–4.100 + Villa Mercedes 120–1.200 · **Río Negro**: Bariloche 310–3.100, General Roca 230–2.300, Viedma 30–300 | Comodoro, Madryn, Jujuy, San Juan, San Luis |
+| **2** | **Catamarca** 320–3.200 · **Tierra del Fuego**: Ushuaia 310–3.100, Río Grande (subestimado: 562 impresiones en Search Console) · **La Pampa**: Santa Rosa 210–2.100, General Pico 120–1.200 · **Santiago del Estero** 230–2.300 · **La Rioja** 220–2.200 · **Santa Cruz**: Río Gallegos y Caleta Olivia (subestimados: 432 en Search Console) | Ushuaia |
+| **3** | **Buenos Aires**: Campana 320–3.200, Moreno 320–3.200, Pergamino 210–2.100, Pinamar 110–1.100. Luján, San Nicolás, Junín y Olavarría quedan a medir sin tildes. Hurlingham, José C. Paz, Zárate y Ezeiza dan 10–200: **no justifican página** | Campana, Moreno, Pergamino |
+
+**Esfuerzo real:** cada provincia necesita su ficha editorial (`ProvinciaSEO`: descripción, qué prepagas operan, obra social provincial, preguntas frecuentes, fecha de verificación). Hay que investigarla con fuente por provincia: es lo que lleva tiempo, no el código.
 
 ## 6. El otro eje: nichos por perfil
 
@@ -132,17 +134,48 @@ Son 6 páginas, 609 clics, CTR 3,3 %: más del doble que las páginas de ciudad.
 
 **Perfiles que no cubrimos y se buscan:** discapacidad (hoy solo una condición), empleadas de casas particulares, fuerzas de seguridad, bancarios, docentes, autónomos, estudiantes. El cruce **perfil × marca** ("osde para monotributistas", "swiss medical para jubilados") ya está identificado en `keywords-osde-swiss-sancor-2026-11.md` (vetas 5 y 6).
 
-## 7. Qué falta para decidir (Planificador)
+## 7. Resultado del Planificador (8-dic, 195 frases)
 
-Los números de arriba son un piso. Para ordenar las tandas por volumen real hay que medir las frases (prompt al final del chat), por lugar:
-- `prepagas en [lugar]` · `mejores prepagas [lugar]` · `obra social [lugar]`
-- `swiss medical [lugar]` · `osde [lugar]` · `sancor salud [lugar]` · `[marca] [lugar] teléfono`
+Pasaron 31 lugares por 6 frases cada uno, más 9 perfiles. **Google dio solo rangos** ("10–100", "100–1 mil"), porque la cuenta casi no gasta; con rangos no se puede armar un top ni sumar con precisión, solo ordenar por rangos sumados.
 
-Lugares: los de las tandas 1 a 3, más candidatos de AMBA que podrían faltar (Hurlingham, José C. Paz, Moreno, Ezeiza, Zárate, Cañuelas, General Rodríguez, Villa Ballester).
+**Lo que dice el dato:**
+
+1. **Todo el volumen está en las frases con marca.** 52 frases llegaron al rango más alto (100–1.000): Sancor 20, OSDE 18, Swiss 8, "obra social" 6. Las genéricas dan 10–100 o nada.
+2. **"Mejores prepagas [lugar]" dio "Sin datos" en los 31 lugares.** No se justifica ninguna página con ese enfoque; confirma lo que ya mostraba Search Console. Se resuelve con la sección de ranking dentro de la página del lugar.
+3. **"Prepagas en [lugar]" da 10–100 o nada.** Es un complemento de la página del lugar, no un frente propio.
+4. **Sancor es la marca con más búsquedas locales** (20 de las 52) y a la vez es la que menos podemos ofrecer: sin datos de sucursales y sin páginas de cobertura. Con la regla anti-páginas-puerta, una página de ciudad de Sancor necesita al menos tres elementos únicos de esa ciudad. Hoy no los tenemos, salvo que aparezca una fuente oficial de oficinas o delegaciones.
+5. **Swiss tiene demanda de 100–1.000 en 8 lugares** (Comodoro Rivadavia, Puerto Madryn, Jujuy, San Juan, Ushuaia, San Luis, Campana, Moreno) y **en los 8 tiene sucursal oficial cargada**.
+
+**Rangos sumados por lugar** (las 6 frases; "Sin datos" cuenta 0):
+
+| Rango | Lugares |
+|---|---|
+| 410–4.100 | Comodoro Rivadavia, Jujuy, San Juan, San Luis |
+| 320–3.200 | Campana, Catamarca, Moreno, Puerto Madryn |
+| 310–3.100 | Bariloche, Ushuaia |
+| 230–2.300 | General Roca, Santiago del Estero, Trelew |
+| 210–2.200 | La Rioja, Pergamino, Santa Rosa |
+| 100–1.200 | General Pico, Villa Mercedes, Esquel, Pinamar, Luján, San Nicolás |
+| Menos de 100–300 | Viedma, José C. Paz, Río Gallegos, Zárate, Ezeiza, Hurlingham, Olavarría, Río Grande, Junín |
+
+**Cuidado: el Planificador subestima los nombres con tilde.** Dio "Sin datos" para frases que en Search Console tienen demanda: "osde río grande" 289 impresiones, "swiss medical río gallegos" 296, "osde luján" 288, "osde junín" 185, "swiss medical olavarría" 120. Probablemente agrupa las variantes bajo la versión sin tilde. Hay que repetir esas frases sin tildes.
+
+**Tamaño del premio, con honestidad.** La suma de los rangos mínimos de los 31 lugares es de unas 5.700 búsquedas mensuales y la de los máximos de unas 56.000: demasiado ancho para fiarse. Search Console muestra unas 3.500 impresiones mensuales en las 12 provincias sin cobertura, lo que apunta al lado bajo del rango. Si se captura una parte razonable con buen puesto, el orden de magnitud es de **cientos de clics por mes, no miles**: significativo frente a los 70 clics de 3 meses que hoy tenemos en esas provincias, pero modesto frente al total de Google (~14.000 visitantes en noviembre). Es un programa incremental, no el que cambia la escala del sitio.
+
+**Perfiles** (las frases "prepaga para…" dieron "Sin datos" casi todas):
+
+| Frase | Rango mensual |
+|---|---|
+| obra social discapacidad | 100–1.000 (tendencia -90 %) |
+| obra social casas particulares | 100–1.000 |
+| prepaga para discapacidad, empleada doméstica, fuerzas de seguridad, bancarios, docentes, autónomos, estudiantes | Sin datos |
+
+**El nicho por perfil se busca como "obra social", no como "prepaga".** Habría que repetir esos perfiles con ese enfoque.
 
 ## 8. Próximos pasos
 
-1. **Volúmenes** de las frases de la sección 7.
+1. **Repetir en el Planificador sin tildes** los lugares afectados (Junín, Luján, Olavarría, San Nicolás, Río Gallegos, Río Grande, Zárate, José C. Paz) y los perfiles con "obra social" en vez de "prepaga" (prompt en el chat).
 2. **Leer la prueba del 11-dic** (títulos marca × ciudad) antes de definir el patrón de las páginas nuevas.
-3. **Elegir la tanda 1** y armar la ficha editorial de cada provincia con fuentes (qué prepagas operan, obra social provincial).
-4. **Perfiles:** medir volumen de discapacidad, casas particulares, fuerzas de seguridad y bancarios, y armar los que lo justifiquen.
+3. **Tanda 1** (Chubut, Jujuy, San Juan, San Luis, Río Negro): armar la ficha editorial de cada provincia con fuentes, empezando por las páginas de Swiss y OSDE, que tienen sucursal oficial.
+4. **Sancor:** buscar una fuente oficial de oficinas o delegaciones por ciudad. Sin eso no se justifica página local (riesgo de páginas puerta).
+5. **Descartar** páginas de "mejores prepagas en [lugar]" y las localidades de AMBA con menos de 100 búsquedas.
