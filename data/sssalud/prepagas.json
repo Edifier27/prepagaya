@@ -200,6 +200,11 @@
 "descripcion": "BRAMED S.R.L."
 },
 {
+"rnemp": 110510,
+"nombre_comercial": "BRISTOL MEDICINE",
+"descripcion": "BRISTOL MEDICINE"
+},
+{
 "rnemp": 110640,
 "nombre_comercial": "BRITANICA SALUD",
 "descripcion": "SALUD ROSARIO S.A."
@@ -1023,11 +1028,6 @@
 "rnemp": 118538,
 "nombre_comercial": null,
 "descripcion": "BONMED S.A.                                                                                                                                                                                                                                               "
-},
-{
-"rnemp": 120771,
-"nombre_comercial": null,
-"descripcion": "CARE SALUD S.A.                                                                                                                                                                                                                                           "
 },
 {
 "rnemp": 118521,

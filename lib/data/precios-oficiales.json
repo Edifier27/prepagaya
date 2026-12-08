@@ -2,41 +2,41 @@
   "fuente": "Superintendencia de Servicios de Salud — cuadros tarifarios (Res. 645/2025)",
   "fuenteUrl": "https://cuadrostarifarios.sssalud.gob.ar/",
   "referencia": "30 años, contratación individual directa, CABA/AMBA, IVA 10,5% incluido",
-  "periodo": 202611,
-  "periodoTexto": "Noviembre 2026",
+  "periodo": 202612,
+  "periodoTexto": "Diciembre 2026",
   "periodoPorPrepaga": {
-    "swiss-medical": 202611,
-    "osde": 202611,
+    "swiss-medical": 202612,
+    "osde": 202612,
     "premedic": 202609,
-    "medife": 202610,
-    "sancor-salud": 202611,
-    "prevencion-salud": 202611,
+    "medife": 202612,
+    "sancor-salud": 202612,
+    "prevencion-salud": 202612,
     "avalian": 202609,
     "galeno": 202611,
-    "luis-pasteur": 202611,
-    "hospital-italiano": 202611
+    "luis-pasteur": 202612,
+    "hospital-italiano": 202612
   },
-  "generado": "2026-11-01",
+  "generado": "2026-12-08",
   "precios": {
     "swiss-medical": {
-      "smg02": 289620,
-      "s1": 205108,
-      "s2": 257499,
-      "sport-s": 319926,
-      "smg20": 361459,
-      "smg30": 415228,
-      "sport": 422907,
-      "smg40": 433990,
-      "sport-plus": 494748,
-      "smg50": 542283,
-      "smg60": 763590,
-      "smg70": 929241
+      "smg02": 296862,
+      "s1": 209620,
+      "s2": 263165,
+      "sport-s": 326964,
+      "smg20": 370495,
+      "smg30": 425608,
+      "sport": 433479,
+      "smg40": 444840,
+      "sport-plus": 507118,
+      "smg50": 555840,
+      "smg60": 782680,
+      "smg70": 952472
     },
     "osde": {
-      "210": 327964,
-      "310": 423760,
-      "410": 563585,
-      "510": 1398257
+      "210": 335835,
+      "310": 433929,
+      "410": 577111,
+      "510": 1431815
     },
     "premedic": {
       "plan-c100": 90938,
@@ -46,40 +46,40 @@
       "plan-500": 296221
     },
     "medife": {
-      "medife-plus": 197039,
-      "bronce": 272737,
-      "plata": 337742,
-      "oro": 474191,
-      "platinum": 616450
+      "medife-plus": 206610,
+      "bronce": 285985,
+      "plata": 354147,
+      "oro": 497225,
+      "platinum": 646393
     },
     "sancor-salud": {
-      "f700": 244396,
-      "f800": 298213,
-      "f800-digital-flex": 264824,
-      "plan-1000-digital-flex": 349516,
-      "plan-1000": 381123,
-      "plan-1000-cc": 374751,
-      "plan-1500": 442562,
-      "plan-1500-cc": 435166,
-      "plan-3000": 475048,
-      "plan-3500": 520284,
-      "plan-4000": 576485,
-      "plan-4500": 623826,
-      "plan-5000": 933470,
-      "plan-6000": 1213140,
-      "plan-1000-gen": 548673,
-      "plan-1500-gen": 591769,
-      "plan-3000-gen": 637730,
-      "plan-3500-gen": 732361,
-      "plan-4000-gen": 819841,
-      "plan-4500-gen": 905833
+      "f700": 250995,
+      "f800": 306265,
+      "f800-digital-flex": 271975,
+      "plan-1000-digital-flex": 358953,
+      "plan-1000": 391414,
+      "plan-1000-cc": 384869,
+      "plan-1500": 454512,
+      "plan-1500-cc": 446915,
+      "plan-3000": 487875,
+      "plan-3500": 534332,
+      "plan-4000": 592050,
+      "plan-4500": 640669,
+      "plan-5000": 958674,
+      "plan-6000": 1245894,
+      "plan-1000-gen": 563487,
+      "plan-1500-gen": 607748,
+      "plan-3000-gen": 654949,
+      "plan-3500-gen": 752135,
+      "plan-4000-gen": 841977,
+      "plan-4500-gen": 930290
     },
     "prevencion-salud": {
-      "on-demand": 427849,
-      "a1": 790766,
-      "a2": 943195,
-      "a4": 1188466,
-      "a5": 1694441
+      "on-demand": 437261,
+      "a1": 811325,
+      "a2": 967718,
+      "a4": 1219367,
+      "a5": 1738496
     },
     "avalian": {
       "as100": 288674,
@@ -100,15 +100,15 @@
       "oro-550": 844171
     },
     "luis-pasteur": {
-      "novo": 349676,
-      "n": 411429,
-      "p": 506614,
-      "s": 658515,
-      "v": 1244562
+      "novo": 357369,
+      "n": 420481,
+      "p": 517760,
+      "s": 673002,
+      "v": 1271941
     },
     "hospital-italiano": {
-      "vita": 194444,
-      "magna": 272066
+      "vita": 199499,
+      "magna": 279141
     }
   }
 }
