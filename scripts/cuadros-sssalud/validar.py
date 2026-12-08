@@ -11,7 +11,7 @@ distinta) no llega a la web sin que Darío lo revise.
 
 Escribe un resumen en data/sssalud/ultimo-control.txt (se manda por Telegram).
 """
-import json, os, subprocess, sys
+import json, os, subprocess, sys, time
 
 UMBRAL = 15.0
 RAIZ = os.path.join(os.path.dirname(__file__), '..', '..')
@@ -44,6 +44,15 @@ def main():
         lineas.append(f'{len(cambios)} planes cambiaron de precio, entre {min(cambios):+.2f}% y {max(cambios):+.2f}%.')
     else:
         lineas.append('Sin cambios de precio.')
+    # Prepagas retenidas en su último cuadro confirmado (retener.json): que se vea en el resumen y no se olvide
+    try:
+        retenidas = json.load(open(os.path.join(os.path.dirname(__file__), 'retener.json'), encoding='utf-8'))
+    except FileNotFoundError:
+        retenidas = {}
+    hoy = time.strftime('%Y-%m-%d')
+    for slug, r in retenidas.items():
+        vencida = r.get('revisar_antes_de') and hoy > r['revisar_antes_de']
+        lineas.append(f"⏸ {slug} retenida en el cuadro {r['hasta']} (desde {r.get('desde', '?')}){' — VENCIDA, revisar' if vencida else ''}: {r.get('motivo', '')[:140]}")
     if problemas:
         lineas.append(f'⚠ {len(problemas)} planes para revisar (no se publicó):')
         lineas += [f'  • {p}' for p in problemas[:25]]

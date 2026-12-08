@@ -15,6 +15,13 @@ lib/data/prepagas.ts hasta que se confirme a qué plan oficial corresponden.
 Por prepaga se usa el último período publicado que no sea posterior al mes
 en curso (la SSSalud publica el mes siguiente por adelantado).
 
+Retenciones (8-dic-2026): scripts/cuadros-sssalud/retener.json fija, por prepaga,
+el último período que se puede usar ("hasta"). Sirve cuando una prepaga trae un
+cuadro dudoso (ej.: +18% de golpe) y no se quiere frenar la actualización de
+todas las demás mientras se verifica. Mientras esté retenida se sigue mostrando
+su último cuadro confirmado, con su mes. Hay que sacarla de ese archivo cuando se
+verifica.
+
 Uso: python scripts/cuadros-sssalud/generar.py [--periodo 202609]
 """
 import glob, json, os, re, sys, time
@@ -77,6 +84,17 @@ MAPEO = {
 MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
 
 
+RETENER = os.path.join(os.path.dirname(__file__), 'retener.json')
+
+
+def cargar_retenciones():
+    """{slug: {"hasta": AAAAMM, "motivo": ..., ...}} de retener.json ({} si no existe)."""
+    try:
+        return json.load(open(RETENER, encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+
+
 def periodos_disponibles():
     return sorted(int(re.search(r'(\d{6})', p).group(1)) for p in glob.glob(os.path.join(DATOS, 'cuadros-*.json')))
 
@@ -87,10 +105,15 @@ def main():
     periodos = [p for p in periodos_disponibles() if p <= tope]
     cache = {p: json.load(open(os.path.join(DATOS, f'cuadros-{p}.json'), encoding='utf-8'))['filas'] for p in periodos}
 
+    retenidas = cargar_retenciones()
+    for slug, r in retenidas.items():
+        print(f"  retenida: {slug} hasta {r['hasta']} ({r.get('motivo', 'sin motivo')[:90]})")
+
     precios, periodo_por_prepaga, faltantes = {}, {}, []
     for slug, m in MAPEO.items():
-        # último período en que esta prepaga declaró filas
-        periodo = next((p for p in reversed(periodos) if any(f['rnemp'] == m['rnemp'] for f in cache[p])), None)
+        # último período en que esta prepaga declaró filas (sin pasar del "hasta" si está retenida)
+        tope_marca = retenidas.get(slug, {}).get('hasta', tope)
+        periodo = next((p for p in reversed(periodos) if p <= tope_marca and any(f['rnemp'] == m['rnemp'] for f in cache[p])), None)
         if periodo is None:
             faltantes.append(f'{slug}: sin datos')
             continue
