@@ -44,7 +44,7 @@ Cada página de cobertura de procedimiento tiene la misma estructura, para que s
 
 Regla actual del código (`lib/data/sanatorios-seo.ts`): la especialidad se marca "solo si es su especialidad institucional: lo dice su nombre o es un instituto monotemático". Ir más allá es una afirmación editorial y **necesita fuente**.
 
-Las 8 clínicas propias de Swiss que tiene el repo (`SANATORIOS_PROPIOS`): Suizo Argentina, Los Arcos, Agote, Zabala, Olivos, San Lucas, Las Lomas y Altos de Salta. La ficha de Swiss dice 11 sanatorios propios: **faltan 3 por identificar**.
+Las 8 clínicas propias de Swiss que tiene el repo (`SANATORIOS_PROPIOS`): Suizo Argentina, Los Arcos, Agote, Zabala, Olivos, San Lucas, Las Lomas y Altos de Salta. **Darío confirmó el 8-dic que las 8 son de Swiss Medical** (la búsqueda web no lo pudo confirmar para Zabala; cuando se publique, citar la fuente oficial de Swiss). La ficha de Swiss dice 11 sanatorios propios: **faltan 3 por identificar**.
 
 ### Evidencia reunida hoy sobre Los Arcos
 
@@ -56,7 +56,7 @@ Las 8 clínicas propias de Swiss que tiene el repo (`SANATORIOS_PROPIOS`): Suizo
 | Red de centros de ACV | Listado de Angels Initiative (tercero) | Sin verificar |
 | **Traumatología en Los Arcos** | **No encontré fuente.** Hay traumatólogos de Swiss en Olivos, pero no ligados a Los Arcos | **Sin respaldo hoy** |
 | Suizo Argentina: referente en maternidad y cirugías | Guía de un comparador (tercero) | Sin verificar |
-| Agote, Zabala, Olivos, San Lucas, Las Lomas, Altos de Salta | Nada oficial. De Zabala no pude ni confirmar que sea propia de Swiss | Sin respaldo |
+| Agote, Zabala, Olivos, San Lucas, Las Lomas, Altos de Salta | Son propias de Swiss (lo confirmó Darío). **Especialidades: nada oficial encontrado** | Propiedad confirmada; especialidades sin respaldo |
 
 **Sobre "tiene médicos que trabajaron en instituciones prestigiosas":** es un argumento válido, pero hay que usarlo con cuidado. Solo con trayectoria publicada por la propia clínica, con fechas, y revisando que el profesional siga en el servicio. Nunca "ex FLENI" a secas. No publicar nombres ni matrículas sin que la clínica los publique, y mejor hablar del servicio que de una persona.
 
