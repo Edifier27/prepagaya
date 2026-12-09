@@ -2,7 +2,7 @@
   "fuente": "Superintendencia de Servicios de Salud — cuadros tarifarios (Res. 645/2025)",
   "fuenteUrl": "https://cuadrostarifarios.sssalud.gob.ar/",
   "metodo": "Aumento de cada fila (plan, región, rango de edad y modalidad) entre dos períodos consecutivos; por prepaga se informa la mediana, el mínimo y el máximo. El promedio del mes es el promedio simple de las medianas de las prepagas que declararon.",
-  "generado": "2026-12-08",
+  "generado": "2026-12-09",
   "meses": {
     "202509": {
       "label": "Septiembre 2025",
