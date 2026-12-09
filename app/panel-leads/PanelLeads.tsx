@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { esLeadMayor, ESTADO_MAYOR_66 } from '@/lib/edad-lead'
 import { logout } from './actions'
 import PanelResenas from './PanelResenas'
+import GraficoHorarios from './GraficoHorarios'
 import type { LeadRow, EstadoLead } from '@/lib/db'
 import { whatsappLinkParaLead } from '@/lib/utils'
 
@@ -182,6 +183,8 @@ export default function PanelLeads({ leadsIniciales }: { leadsIniciales: LeadRow
     () => (vista === 'anterior' ? (leadsAnteriores ?? []) : leads.filter((l) => (vista === 'mayores') === esMayor(l))),
     [leads, vista, leadsAnteriores],
   )
+  // Fechas de los leads de la vista actual, para el gráfico de horarios
+  const fechasVista = useMemo(() => leadsVista.map((l) => l.creado_en), [leadsVista])
   const [resenasPendientes, setResenasPendientes] = useState<number | null>(null)
   useEffect(() => {
     fetch('/api/panel/resenas?estado=pendiente')
@@ -696,6 +699,7 @@ Los leads de prueba se llaman "PRUEBA PrepagaYa": borralos del CRM.`)
         )}
         <StatsPanel
           stats={stats}
+          fechas={fechasVista}
           filtros={filtros}
           onAlternar={alternar}
           onHoy={() => setFiltros((f) => ({ ...f, soloHoy: !f.soloHoy }))}
@@ -797,8 +801,9 @@ function ChipActivo({ children, onQuitar }: { children: React.ReactNode; onQuita
   )
 }
 
-function StatsPanel({ stats, filtros, onAlternar, onHoy, onEstado }: {
+function StatsPanel({ stats, fechas, filtros, onAlternar, onHoy, onEstado }: {
   stats: Stats
+  fechas: string[]
   filtros: Filtros
   onAlternar: (clave: FiltroChip, valor: string) => void
   onHoy: () => void
@@ -847,6 +852,9 @@ function StatsPanel({ stats, filtros, onAlternar, onHoy, onEstado }: {
           </div>
         </div>
       )}
+
+      {/* A qué hora entran los datos (9-dic-2026): picos del día, en hora de Argentina */}
+      <GraficoHorarios fechas={fechas} />
 
       {/* Embudo comercial: tocá un estado para filtrar */}
       <div className="mb-4">
