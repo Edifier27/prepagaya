@@ -84,22 +84,43 @@ export function imagenPrepaga(prepSlug: string): ImageResponse | null {
 // ninguna y heredaban la banda roja genérica del sitio, que no dice "cartilla" ni nombra a la prepaga: en los
 // resultados de Google con IA, "cartilla osde" mostraba esa banda al lado de una imagen que decía "Cartilla Médica de
 // OSDE". Las cifras salen de la cartilla oficial cargada (zonas y planes); si no hay, no se inventan.
-function TarjetaCartilla({ color, marca, nota, pastillas }: { color: string; marca: string; nota: string; pastillas: string[] }) {
-  // Todo centrado y dentro de ~640 px: Google recorta muchas miniaturas a un cuadrado centrado y el texto pegado a la
-  // izquierda quedaba cortado.
+// Mezcla un color #RRGGBB con negro (f = 0 deja el color, 1 lo vuelve negro): el fondo va del color de marca a una
+// versión más oscura, para que el texto blanco contraste bien aun con los colores más claros (Avalian, Medifé).
+function oscurecer(hex: string, f: number): string {
+  const c = [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - f)))
+  return `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`
+}
+
+function TarjetaCartilla({ color, marca, pastillas }: { color: string; marca: string; pastillas: string[] }) {
+  // Todo en la franja central (~640 px): Google recorta muchas miniaturas a un cuadrado centrado. Fondo de marca a
+  // pantalla completa, nombre grande y una barra de búsqueda que muestra qué hace la cartilla.
+  const tamanoMarca = marca.length <= 6 ? 168 : marca.length <= 10 ? 124 : marca.length <= 16 ? 100 : 72
   return (
-    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', background: 'white', fontFamily: 'sans-serif' }}>
-      <div style={{ display: 'flex', width: '100%', height: '18px', background: color }} />
-      <div style={{ display: 'flex', fontSize: '68px', fontWeight: 800, color, marginTop: '46px' }}>{marca}</div>
-      <div style={{ display: 'flex', fontSize: '92px', fontWeight: 800, color: '#111827', lineHeight: 1.04, marginTop: '8px' }}>Cartilla médica</div>
-      <div style={{ display: 'flex', fontSize: '92px', fontWeight: 800, color: '#111827', lineHeight: 1.04 }}>2026</div>
-      <div style={{ display: 'flex', fontSize: '34px', color: '#374151', marginTop: '22px' }}>{nota}</div>
-      <div style={{ display: 'flex', gap: '14px', marginTop: '30px' }}>
-        {pastillas.map((p) => (
-          <div key={p} style={{ display: 'flex', fontSize: '26px', fontWeight: 700, color: '#374151', background: '#F3F4F6', borderRadius: '999px', padding: '10px 24px' }}>{p}</div>
-        ))}
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', background: `linear-gradient(135deg, ${oscurecer(color, 0.45)} 0%, ${color} 100%)`, fontFamily: 'sans-serif', color: 'white' }}>
+      <div style={{ display: 'flex', position: 'absolute', top: '-210px', right: '-150px', width: '560px', height: '560px', borderRadius: '50%', background: 'rgba(255,255,255,0.07)' }} />
+      <div style={{ display: 'flex', position: 'absolute', bottom: '-230px', left: '-120px', width: '480px', height: '480px', borderRadius: '50%', background: 'rgba(255,255,255,0.06)' }} />
+
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, paddingBottom: '36px' }}>
+        <div style={{ display: 'flex', fontSize: '24px', fontWeight: 700, letterSpacing: '4px', background: 'rgba(255,255,255,0.16)', border: '1.5px solid rgba(255,255,255,0.4)', borderRadius: '999px', padding: '10px 28px' }}>CARTILLA MÉDICA 2026</div>
+        <div style={{ display: 'flex', maxWidth: '600px', textAlign: 'center', justifyContent: 'center', fontSize: `${tamanoMarca}px`, fontWeight: 800, lineHeight: 1.02, marginTop: '26px' }}>{marca}</div>
+        <div style={{ display: 'flex', alignItems: 'center', width: '600px', height: '84px', background: 'white', borderRadius: '999px', padding: '0 34px', marginTop: '34px', boxShadow: '0 14px 34px rgba(0,0,0,0.28)' }}>
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20.5 20.5l-4.2-4.2" />
+          </svg>
+          <div style={{ display: 'flex', fontSize: '31px', fontWeight: 600, color: '#4B5563', marginLeft: '18px' }}>Buscá tu sanatorio o guardia</div>
+        </div>
+        <div style={{ display: 'flex', gap: '14px', marginTop: '28px' }}>
+          {pastillas.map((p) => (
+            <div key={p} style={{ display: 'flex', fontSize: '25px', fontWeight: 700, background: 'rgba(255,255,255,0.18)', borderRadius: '999px', padding: '9px 24px' }}>{p}</div>
+          ))}
+        </div>
       </div>
-      <div style={{ display: 'flex', fontSize: '34px', fontWeight: 800, color: '#E8002D', marginTop: 'auto', marginBottom: '34px' }}>PrepagaYa</div>
+
+      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '30px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '42px', height: '42px', borderRadius: '50%', background: 'white', color: '#E8002D', fontSize: '28px', fontWeight: 800 }}>P</div>
+        <div style={{ display: 'flex', fontSize: '32px', fontWeight: 700, marginLeft: '12px' }}>PrepagaYa</div>
+      </div>
     </div>
   )
 }
@@ -112,7 +133,6 @@ export function imagenCartilla(prepSlug: string): ImageResponse | null {
     <TarjetaCartilla
       color={prep.colorPrimario}
       marca={prep.nombre}
-      nota={c ? 'Por zona y por plan' : 'Qué plan necesitás'}
       pastillas={c
         ? [`${c.zonas.length} zonas`, `${c.planes.length} planes`, 'Cartilla oficial']
         : ['Cómo consultarla online', 'Por plan']}
