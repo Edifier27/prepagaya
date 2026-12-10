@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { SITE_URL } from '@/lib/utils'
+import { conVistaPreviaCartilla } from '@/lib/og/datos'
 import {
   CARTILLAS,
   combinacionesPlanZona,
@@ -35,7 +36,13 @@ function resolver(slug: string, planSlug: string, zonaSlug: string) {
   return { c, p, z }
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+// Vista previa propia (10-dic-2026): imagen y etiquetas sociales de la cartilla, ver lib/og/datos.ts
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { slug } = await props.params
+  return conVistaPreviaCartilla(await metadataCartilla(props), slug)
+}
+
+async function metadataCartilla({ params }: Props): Promise<Metadata> {
   const { slug, zona, sub } = await params
   const r = resolver(slug, zona, sub)
   if (!r) return {}
