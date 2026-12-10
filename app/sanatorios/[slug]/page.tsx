@@ -13,6 +13,7 @@ import { ContratarPlanButton } from '@/components/prepagas/ContratarPlanButton'
 import { BarraCotizar } from '@/components/prepagas/BarraCotizar'
 import { ldJson } from '@/lib/jsonld'
 import { operacionesDeSanatorio, prepagaDuena } from '@/lib/data/operaciones-clinicas'
+import { elegir } from '@/lib/seo/titulos'
 
 // "¿Qué prepagas atienden en el Hospital X?" (23-sep-2026): búsqueda que la
 // competencia cubre con notas escritas a mano. Acá todo sale de las cartillas
@@ -108,12 +109,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // título lo dice: "qué obra social atiende el X" se busca mucho (1-oct-2026)
   const os = obrasSocialesEnSanatorio(slug)
   return {
-    title: os.length
-      ? `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}`
-      : `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}: desde qué plan`,
-    description: os.length
-      ? `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} (desde qué plan, para internación y guardia) y las obras sociales ${os.map((o) => o.osNombre).join(', ')}, según sus cartillas oficiales. Cotizá gratis.`
-      : `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${nombres.join(', ')}. Desde qué plan lo cubre cada una para internación y guardia, según sus cartillas oficiales. Cotizá gratis.`,
+    title: elegir(os.length
+      ? [
+          `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}`,
+          `Prepagas y obras sociales en ${art(s.nombre)} ${s.nombre}`,
+          `Prepagas y obras sociales: ${s.nombre}`,
+        ]
+      : [
+          `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}: desde qué plan`,
+          `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}`,
+          `Prepagas en ${art(s.nombre)} ${s.nombre}`,
+        ], 65),
+    description: elegir(os.length
+      ? [
+          `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} (desde qué plan, para internación y guardia) y las obras sociales ${os.map((o) => o.osNombre).join(', ')}, según sus cartillas oficiales. Cotizá gratis.`,
+          `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} y obras sociales, según sus cartillas oficiales. Cotizá gratis.`,
+          `${s.nombre}: qué prepagas y obras sociales lo tienen en cartilla oficial, y desde qué plan. Cotizá gratis.`,
+        ]
+      : [
+          `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${nombres.join(', ')}. Desde qué plan lo cubre cada una para internación y guardia, según sus cartillas oficiales. Cotizá gratis.`,
+          `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${nombres.join(', ')}. Desde qué plan lo cubre cada una. Cotizá gratis.`,
+          `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla oficial y desde qué plan lo cubre cada una. Cotizá gratis.`,
+        ], 160),
     alternates: { canonical: `${SITE_URL}/sanatorios/${slug}` },
     keywords: [
       `prepagas ${s.nombre.toLowerCase()}`,
