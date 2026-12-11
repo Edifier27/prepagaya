@@ -56,6 +56,9 @@ export const SANATORIOS_SEO: SanatorioSEO[] = [
   { slug: 'instituto-cardiovascular-de-buenos-aires', nombre: 'ICBA Instituto Cardiovascular de Buenos Aires', claves: ['cardiovascular'], especialidad: 'Cardiología' },
   { slug: 'instituto-dupuytren', nombre: 'Instituto Dupuytren', claves: ['dupuytren'], especialidad: 'Traumatología' },
   { slug: 'sanatorio-san-lucas', nombre: 'Sanatorio San Lucas', claves: ['san', 'lucas'] },
+  // 11-dic-2026: propio de Swiss (confirmado por Darío). Figura en Swiss ("Sanatorio Nordelta") y OSDE
+  // ("Sanatorio Swiss Medical Nordelta"), Av. de los Lagos 2485. El "Centro Medico Nordelta" de Avalian es otro lugar.
+  { slug: 'sanatorio-nordelta', nombre: 'Sanatorio Nordelta', claves: ['nordelta'], excluir: ['centro'] },
   { slug: 'clinica-santa-isabel', nombre: 'Clínica Santa Isabel', claves: ['santa', 'isabel'] },
   { slug: 'sanatorio-de-la-providencia', nombre: 'Sanatorio de la Providencia', claves: ['providencia'] },
   { slug: 'clinica-la-sagrada-familia', nombre: 'Clínica La Sagrada Familia', claves: ['sagrada', 'familia'] },
