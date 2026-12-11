@@ -53,7 +53,7 @@ const SEDES_META: { slug: string; nombreCartilla: string[]; lugar: string; alias
   { slug: 'lomas-de-zamora', nombreCartilla: ['Centro Médico LOMAS'], lugar: 'Lomas de Zamora', alias: ['Lomas'] },
   { slug: 'dot', nombreCartilla: ['Centro Médico DOT Baires'], lugar: 'DOT Baires', alias: ['Saavedra', 'DOT'] },
   { slug: 'los-arcos', nombreCartilla: ['Centro Médico los ARCOS'], lugar: 'Los Arcos', alias: ['Guatemala', 'Palermo'],
-    sanatorioCercano: { slug: 'sanatorio-los-arcos', nombre: 'Sanatorio Los Arcos', nota: 'es otro lugar: Av. Juan B. Justo 909, donde está la internación' } },
+    sanatorioCercano: { slug: 'sanatorio-los-arcos', nombre: 'Sanatorio Los Arcos', nota: 'Av. Juan B. Justo 909' } },
   { slug: 'almagro', nombreCartilla: ['Centro Médico Almagro'], lugar: 'Almagro', alias: ['Pringles'] },
   { slug: 'microcentro', nombreCartilla: ['Centro Médico Microcentro SEDE 25 de MAYO', 'Centro Médico Microcentro SEDE Sarmiento'], lugar: 'Microcentro', alias: ['25 de Mayo', 'Sarmiento'] },
   { slug: 'campana', nombreCartilla: ['Centro Médico Campana'], lugar: 'Campana', alias: [] },

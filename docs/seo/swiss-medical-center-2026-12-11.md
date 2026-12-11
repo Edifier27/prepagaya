@@ -144,3 +144,8 @@ Cuando vuelva, se pega la respuesta en el chat y armo las páginas en el orden d
 4. Página `/sanatorios/sanatorio-nordelta` (Darío confirmó el 11-dic que es propio).
 5. Volúmenes, para decidir si vale la pena reforzar títulos.
 6. Medir en Search Console el 8-ene: impresiones de "swiss medical center *".
+
+## 8. Sanatorio Nordelta y cómo arma Swiss su red (11-dic)
+
+- **Página nueva `/sanatorios/sanatorio-nordelta`.** Figura en las cartillas de Swiss (desde SMG02/S1) y de OSDE (desde el 310). Está en `SANATORIOS_PROPIOS`.
+- **Dato de Darío como asesor oficial.** Al lado de cada sanatorio, Swiss arma un Swiss Medical Center y deriva ahí todo lo ambulatorio. Lo citamos así en el hub y en las páginas de los sanatorios propios de Swiss.
