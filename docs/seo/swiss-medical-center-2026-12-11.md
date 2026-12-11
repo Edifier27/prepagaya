@@ -111,7 +111,8 @@ Va con el criterio de "una intención = una URL": el hub responde a "qué centro
   - La Trinidad es de Galeno, según nuestro propio `estructura-prepagas.ts`.
   - El Swiss Medical Center no es una maternidad.
   - La maternidad propia de Swiss es la Clínica y Maternidad Suizo Argentina.
-- `lib/data/blog.ts`: dice que los planes S1 y S2 "solo usan los Swiss Medical Centers". **No tengo fuente para eso**, queda para que lo confirme Darío.
+- `lib/data/blog.ts`: decía que los planes S1 y S2 "solo usan los Swiss Medical Centers". Darío confirmó el 11-dic que atienden con cartilla abierta de prestadores de Swiss. Corregido.
+- Darío confirmó el 11-dic que SMG Center y Swiss Medical Center son lo mismo, y que el Sanatorio Nordelta es propio.
 
 ## 6. Prompt para Claude in Chrome
 
@@ -121,3 +122,25 @@ Está en `docs/seo/prompt-chrome-swiss-medical-center.md`. Pide dos cosas:
 2. La lista oficial de sedes con sus especialidades, sacada de swissmedical.com.ar.
 
 Cuando vuelva, se pega la respuesta en el chat y armo las páginas en el orden de volumen.
+
+## 7. Lo que se publicó el 11-dic
+
+- **`/swiss-medical-center`:** hub con la respuesta directa en el primer párrafo, la tabla sede × especialidad (cartilla oficial, 2-nov-2026), FAQ y la llamada a cotizar ("exclusivo para socios").
+- **14 páginas de sede `/swiss-medical-center/[sede]`:**
+  - Barrio Norte, Olivos, Recoleta, Lomas de Zamora, DOT, Los Arcos, Almagro, Microcentro, Campana, Salta, Alto Avellaneda, Barrio Parque, Berazategui, Tortuguitas.
+  - Microcentro junta las sedes de 25 de Mayo y Sarmiento en una sola URL.
+  - Cada página tiene dirección, teléfono, turno digital, especialidades, planes y el sanatorio relacionado.
+- **Datos:** `lib/data/swiss-medical-center.ts`, que sale todo de la cartilla oficial.
+- **Enlaces que entran:**
+  - el acceso rápido "Swiss Medical Center" en la ficha de Swiss;
+  - la página de clínicas y sanatorios de Swiss;
+  - las páginas de Suizo Argentina, Sanatorio Los Arcos, Clínica Olivos y Altos de Salta, cada una hacia el center relacionado;
+  - el sitemap y llms.txt.
+
+**Falta (cuando vuelva el prompt de Chrome):**
+1. La lista completa de especialidades por sede. Barrio Norte hoy figura solo con oftalmología.
+2. Guardias y horarios por sede.
+3. La página de odontología.
+4. Página `/sanatorios/sanatorio-nordelta` (Darío confirmó el 11-dic que es propio).
+5. Volúmenes, para decidir si vale la pena reforzar títulos.
+6. Medir en Search Console el 8-ene: impresiones de "swiss medical center *".

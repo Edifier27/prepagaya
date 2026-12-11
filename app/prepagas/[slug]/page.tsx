@@ -962,6 +962,8 @@ export default async function PrepagaSlugPage({ params }: Props) {
             {[
               { href: '#planes', label: 'Planes' },
               ...(getCartillaInfo(prep.slug) ? [{ href: `/cartillas/${prep.slug}`, label: 'Cartilla' }] : []),
+              // Swiss Medical Center: sedes y especialidades (11-dic-2026)
+              ...(prep.slug === 'swiss-medical' ? [{ href: '/swiss-medical-center', label: 'Swiss Medical Center' }] : []),
               ...(totalSucursales(prep.slug) ? [{ href: '#sucursales', label: 'Sucursales' }] : []),
               ...(contacto ? [{ href: '#telefonos', label: 'Teléfonos' }] : []),
               ...(conv?.codigoAfip?.codigos.length ? [{ href: '#convenios', label: 'Código AFIP' }] : []),
