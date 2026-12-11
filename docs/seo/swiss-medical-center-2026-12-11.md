@@ -149,3 +149,16 @@ Cuando vuelva, se pega la respuesta en el chat y armo las páginas en el orden d
 
 - **Página nueva `/sanatorios/sanatorio-nordelta`.** Figura en las cartillas de Swiss (desde SMG02/S1) y de OSDE (desde el 310). Está en `SANATORIOS_PROPIOS`.
 - **Dato de Darío como asesor oficial.** Al lado de cada sanatorio, Swiss arma un Swiss Medical Center y deriva ahí todo lo ambulatorio. Lo citamos así en el hub y en las páginas de los sanatorios propios de Swiss.
+
+## 9. Odontología (11-dic)
+
+- **Página nueva `/swiss-medical-center/odontologia`.** Tiene los 8 centros del menú "Centros odontológicos" de la web de Swiss: Charcas, Caballito, Recoleta (Junín 1191), Microcentro sede 25 de Mayo, Lomas de Zamora, Campana, Salta y Neuquén.
+  - Cada centro tiene un ancla (`#charcas`, `#caballito`…), así "swiss medical center charcas" y "… caballito" caen en una sola URL.
+  - La guardia figura en la página de cada centro: Charcas de lunes a domingo de 8 a 19:30, Caballito de lunes a viernes de 8 a 19 y sábados de 8 a 13. Salta y Neuquén dicen "12 horas", sin días ni horario.
+- **De dónde salen los datos.** Las páginas oficiales de cada centro, copiadas por Darío con Claude in Chrome. Desde el entorno de Claude Code la web de Swiss devolvía "Mantenimiento".
+- **Qué no se afirma.** Que la odontología sea solo para socios: ninguna página lo dice. Sí se cita que los turnos online son "exclusivos para asociados registrados" y que los asociados tienen valores preferenciales.
+- **Discrepancias de la web de Swiss**, aclaradas en la página:
+  - la página general de odontología dice 8 centros, pero no incluye Lomas y nombra "Implantes" sin dirección;
+  - la nota de guardia todavía habla de la pandemia;
+  - por eso la página pide confirmar al 0810-333-8876.
+- **Belgrano, Martínez, Quilmes y Mar del Plata** no figuran como centros odontológicos en ninguna página oficial. Aparecían en el autocompletado ("guardia odontológica swiss medical belgrano"), pero no se publican.

@@ -142,6 +142,14 @@ export default function SwissMedicalCenterPage() {
         </section>
 
         <section>
+          <h2 className="text-xl font-bold text-gray-900 mb-3">Odontología y guardia odontológica</h2>
+          <p className="text-gray-600 leading-relaxed">
+            Swiss Medical tiene centros odontológicos aparte, con guardia odontológica en Charcas, Caballito, Salta y Neuquén. Están en{' '}
+            <Link href="/swiss-medical-center/odontologia" className="text-[#E8002D] hover:underline">centros odontológicos y guardia odontológica de Swiss Medical</Link>.
+          </p>
+        </section>
+
+        <section>
           <h2 className="text-xl font-bold text-gray-900 mb-3">Centros médicos y sanatorios: no son lo mismo</h2>
           <p className="text-gray-600 leading-relaxed">
             Los Swiss Medical Center son ambulatorios: consultas, especialistas y estudios. Según nuestro asesor oficial de Swiss Medical, al lado de cada sanatorio Swiss arma un Swiss Medical Center y deriva ahí todo lo ambulatorio. La internación y las cirugías van a los{' '}
@@ -175,6 +183,7 @@ export default function SwissMedicalCenterPage() {
           <h2 className="text-lg font-bold text-gray-900 mb-2">Seguí leyendo</h2>
           <ul className="text-sm space-y-1.5">
             <li><Link href="/prepagas/swiss-medical" className="text-[#E8002D] hover:underline">Swiss Medical: planes y precios</Link></li>
+            <li><Link href="/swiss-medical-center/odontologia" className="text-[#E8002D] hover:underline">Centros odontológicos y guardia odontológica de Swiss Medical</Link></li>
             <li><Link href="/prepagas-con-sanatorios-propios/swiss-medical" className="text-[#E8002D] hover:underline">Clínicas y sanatorios de Swiss Medical</Link></li>
             <li><Link href="/cartillas/swiss-medical" className="text-[#E8002D] hover:underline">Cartilla de Swiss Medical por plan</Link></li>
             <li><Link href="/guardias-cerca" className="text-[#E8002D] hover:underline">Guardias cerca tuyo según tu prepaga</Link></li>
