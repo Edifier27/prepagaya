@@ -111,6 +111,26 @@ const ICONOS: { trazos: string[]; circulo?: [number, number, number]; titulo: st
   { trazos: ['M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6'], circulo: [12, 8, 3.5], titulo: 'Especialistas y consultorios' },
 ]
 
+// Color de cada prepaga tomado de su logo (11-dic-2026, a pedido de Darío). No es `colorPrimario` del sitio, que se usa en
+// otros lados (planes, fichas) y no siempre coincide con el logo: Medifé es naranja, Hospital Italiano y Avalian verdes.
+const COLOR_LOGO: Record<string, string> = {
+  'swiss-medical': '#E30613',
+  osde: '#003087',
+  cemic: '#2FA463',
+  'sancor-salud': '#1456B8',
+  premedic: '#007A5E',
+  medife: '#F26B21',
+  omint: '#12238F',
+  medicus: '#0B3C7D',
+  avalian: '#3AA535',
+  'prevencion-salud': '#2B3990',
+  'hospital-italiano': '#1F8A4C',
+  'federada-salud': '#D63F7C',
+  hominis: '#6A5CFF',
+  galeno: '#13599F',
+  'luis-pasteur': '#1B78D8',
+}
+
 function TarjetaCartilla({ color, marca, pastillas }: { color: string; marca: string; pastillas: string[] }) {
   // Diseño claro y editorial (11-dic-2026, segunda versión): fondo suave, nombre en tinta oscura, una tarjeta que
   // imita los resultados de la cartilla y una franja de marca. Todo en la franja central (~640 px): Google recorta
@@ -160,7 +180,7 @@ export async function imagenCartilla(prepSlug: string): Promise<ImageResponse | 
   const inter = await readFile(path.join(process.cwd(), 'lib/og/fonts/Inter-ExtraBold.otf'))
   return new ImageResponse(
     <TarjetaCartilla
-      color={prep.colorPrimario}
+      color={COLOR_LOGO[prep.slug] ?? prep.colorPrimario}
       marca={prep.nombre}
       pastillas={c
         ? [`${c.zonas.length} zonas`, `${c.planes.length} planes`, 'Cartilla oficial']
