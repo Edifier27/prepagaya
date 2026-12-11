@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Prepaga } from '@/types'
-import { PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
+import { periodoTextoDe } from '@/lib/data/prepagas'
 import { formatPrecio, precioDesde } from '@/lib/utils'
 import { codigoCorto } from '@/lib/seo/titulos'
 
@@ -39,7 +39,7 @@ export function ComparaPlanesHero({ prep }: { prep: Prepaga }) {
       </ul>
       <p className="mt-2 text-xs text-gray-500">
         {conPrecio
-          ? <>Precio de lista desde {formatPrecio(desde)} por mes (30 años, {PRECIO_ACTUALIZADO.toLowerCase()}, cuadro oficial SSSalud).</>
+          ? <>Precio de lista desde {formatPrecio(desde)} por mes (30 años, {periodoTextoDe(prep.slug).toLowerCase()}, cuadro oficial SSSalud).</>
           : <>{prep.nombre} no publica una lista de precios oficial: cada plan se cotiza según tu edad y zona.</>}
       </p>
       <Link href={`/comparador?prepaga=${prep.slug}&desde=ficha-hero`}

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cambiosRecomendados, getCambioBySlug, getCambiosPorDestino } from '@/lib/data/cambios'
-import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio } from '@/lib/data/prepagas'
+import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio, periodoAtrasado, periodoTextoDe } from '@/lib/data/prepagas'
 import { SITE_NAME, SITE_URL, formatPrecio, PRECIOS_UPDATE } from '@/lib/utils'
 import { PrepagaLogo } from '@/components/ui/PrepagaLogo'
 import { NivelPrecioBadge } from '@/components/ui/NivelPrecioBadge'
@@ -151,6 +151,10 @@ export default async function CambioPage({ params }: Props) {
           <p className="text-gray-500 text-base text-center max-w-2xl mx-auto">{c.razon}</p>
           <p className="text-xs text-gray-400 text-center mt-4">
             Precios de lista {PRECIO_ACTUALIZADO}, persona de 30 años · {origen.nombre} {c.origenPlanNombre} vs {destino.nombre} {c.destinoPlanNombre}
+          </p>
+          <p className="text-xs text-gray-400 text-center mt-1">
+            Fuente: cuadros tarifarios que las prepagas declaran ante la Superintendencia de Servicios de Salud (SSSalud), {PRECIO_ACTUALIZADO}. Si una prepaga no tiene cuadro oficial, mostramos su precio de referencia.
+            {[origen, destino].filter((p) => periodoAtrasado(p.slug)).map((p) => ` Los precios de ${p.nombre} son del cuadro de ${periodoTextoDe(p.slug)}, el último que tenemos cargado.`)}
           </p>
         </div>
       </section>

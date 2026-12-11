@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { detectarZona, COOKIE_ZONA_GEO, COOKIE_PAIS_IP } from '@/lib/geo-zonas'
-import { COOKIE_ENTRADA, canalDeHost, esPropio, escribirEntrada } from '@/lib/entrada'
+import { COOKIE_ENTRADA, canalDeHost, canalIaDeUtm, esPropio, escribirEntrada } from '@/lib/entrada'
 import { COOKIE_AB } from '@/lib/cotizador-v2'
 
 // Detecta la zona del visitante a partir de los headers de geolocalización
@@ -58,8 +58,11 @@ export function middleware(request: NextRequest) {
   let hostReferer = ''
   try { hostReferer = new URL(request.headers.get('referer') ?? '').hostname } catch { /* sin referer */ }
   const deAfuera = hostReferer !== '' && !esPropio(hostReferer)
-  if (deAfuera || (!hostReferer && !request.cookies.has(COOKIE_ENTRADA))) {
-    response.cookies.set(COOKIE_ENTRADA, escribirEntrada({ canal: canalDeHost(hostReferer), pagina: request.nextUrl.pathname }), {
+  // Enlaces de asistentes de IA con ?utm_source=chatgpt.com (2-dic-2026): a
+  // veces llegan sin referer y se contaban como "directo".
+  const canalUtm = canalIaDeUtm(request.nextUrl.searchParams.get('utm_source'))
+  if (deAfuera || canalUtm || (!hostReferer && !request.cookies.has(COOKIE_ENTRADA))) {
+    response.cookies.set(COOKIE_ENTRADA, escribirEntrada({ canal: canalUtm ?? canalDeHost(hostReferer), pagina: request.nextUrl.pathname }), {
       path: '/',
       sameSite: 'lax',
       httpOnly: true,

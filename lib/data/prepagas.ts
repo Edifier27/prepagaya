@@ -1525,6 +1525,19 @@ export const PRECIOS_FUENTE_URL = preciosOficiales.fuenteUrl
 export const PRECIO_ACTUALIZADO = preciosOficiales.periodoTexto
 export const PRECIO_REFERENCIA = '30 años, contratación individual'
 
+// Mes del cuadro oficial de CADA prepaga (3-dic-2026). No todas publican en el mismo mes: Avalian y Premedic están
+// en septiembre y Medifé en octubre mientras el resto está en noviembre, y rotular todo con el mes global ("Noviembre
+// 2026") le ponía una fecha equivocada a esos precios. Para las que están al día da lo mismo que PRECIO_ACTUALIZADO.
+const MESES_ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
+export function periodoTextoDe(slug: string): string {
+  const n = (preciosOficiales.periodoPorPrepaga as Record<string, number> | undefined)?.[slug]
+  if (!n) return PRECIO_ACTUALIZADO
+  const mes = MESES_ES[(n % 100) - 1]
+  return mes ? `${mes} ${Math.floor(n / 100)}` : PRECIO_ACTUALIZADO
+}
+/** true si el cuadro de esa prepaga es de un mes anterior al global (hay que aclararlo en comparaciones entre marcas). */
+export const periodoAtrasado = (slug: string) => periodoTextoDe(slug) !== PRECIO_ACTUALIZADO
+
 // Versión en inglés de PRECIO_ACTUALIZADO para el silo /en/* — se deriva del
 // mismo valor de arriba en vez de mantenerlo a mano aparte, así nunca queda
 // desincronizado cuando se actualiza el precio cada mes.

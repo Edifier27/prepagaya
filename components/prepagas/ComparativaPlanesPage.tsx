@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PLANES_PRECIO_ARRIBA, FICHAS_PRECIOS_PRIMERO } from '@/lib/seo/titulos'
-import { PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
+import { periodoTextoDe } from '@/lib/data/prepagas'
 import type { ComparativaPlanes } from '@/lib/data/comparativas-planes'
 import { SITE_NAME, SITE_URL, formatPrecio } from '@/lib/utils'
 import { PrepagaLogo } from '@/components/ui/PrepagaLogo'
@@ -28,7 +28,7 @@ export function comparativaPlanesMetadata(comp: ComparativaPlanes, prep: Prepaga
       return {
         title: elegir([`${marca} ${c1} vs ${c2}: precio y ${queSuma} (${mesCorto()})`, `${marca} ${c1} vs ${c2}: precio y ${queSuma}`, `${marca} ${c1} vs ${c2}: ${queSuma}`]),
         description: elegir([
-          `${c1} vs ${c2} de ${prep.nombre}${precios ? `: ${precios} (precio oficial, ${PRECIO_ACTUALIZADO.toLowerCase()})` : ''}. ${queSuma.replace(/^q/, 'Q')} en cobertura, copago y cartilla.`,
+          `${c1} vs ${c2} de ${prep.nombre}${precios ? `: ${precios} (precio oficial, ${periodoTextoDe(prep.slug).toLowerCase()})` : ''}. ${queSuma.replace(/^q/, 'Q')} en cobertura, copago y cartilla.`,
           `${c1} vs ${c2} de ${prep.nombre}${precios ? `: ${precios}` : ''}. ${queSuma.replace(/^q/, 'Q')} en cobertura, copago y cartilla.`,
           comp.descripcion,
         ], MAX_DESCRIPCION),
@@ -194,7 +194,7 @@ export function ComparativaPlanesPage({ comp, prep, plan1, plan2, filas }: {
             </table>
           </div>
           )}
-          <p className="text-xs text-gray-400 mt-3">{filas ? `Precios de la lista oficial que ${prep.nombre} declara ante la SSSalud (${PRECIO_ACTUALIZADO.toLowerCase()}, contratación directa, IVA incluido); coberturas según las fichas oficiales.` : <>✓ en “Copago en consultas” significa que NO tiene copago (mejor). Precios de lista para persona de 30 años, {PRECIO_ACTUALIZADO.toLowerCase()}.</>}</p>
+          <p className="text-xs text-gray-400 mt-3">{filas ? `Precios de la lista oficial que ${prep.nombre} declara ante la SSSalud (${periodoTextoDe(prep.slug).toLowerCase()}, contratación directa, IVA incluido); coberturas según las fichas oficiales.` : <>✓ en “Copago en consultas” significa que NO tiene copago (mejor). Precios de lista para persona de 30 años, {periodoTextoDe(prep.slug).toLowerCase()}.</>}</p>
 
           {/* Cobertura destacada de cada uno */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">

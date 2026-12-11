@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { prepagasEnSanatorio } from '@/lib/data/sanatorios-seo'
 import { BotonCotizarArriba } from '@/components/ui/BotonCotizarArriba'
 import { notFound } from 'next/navigation'
-import { prepagas, PRECIO_ACTUALIZADO, PRECIOS_FUENTE_URL, nivelPrecio } from '@/lib/data/prepagas'
+import { prepagas, periodoTextoDe, PRECIOS_FUENTE_URL, nivelPrecio } from '@/lib/data/prepagas'
 import { ciudadesDestacadas, getProvinciaSEO, provinciasSEO } from '@/lib/data/zonas'
 import { getCambiosPorOrigen, getCambiosPorDestino } from '@/lib/data/cambios'
 import { getComparativasByPrepaga } from '@/lib/data/comparativas'
@@ -114,7 +114,7 @@ const FAQ_EXTRA: Record<string, { q: string; a: string }[]> = {
   }, {
     // 6-nov-2026: sumar un familiar (guía /guias/como-agregar-un-familiar-a-swiss-medical)
     q: '¿Cómo sumo a un familiar a Swiss Medical?',
-    a: `El titular pide el alta online, con un asesor oficial. Podés sumar a tu pareja (casados o convivientes), a tus hijos solteros hasta los ${EDAD_MAX_HIJO_SWISS} y a tus padres o suegros a cargo hasta los ${EDAD_MAX_FAMILIAR_A_CARGO}. Los hijos menores de ${EDAD_TARIFA_HIJO} pagan tarifa de hijo: en el SMG20, ${formatPrecio(tarifaHijosSwiss('smg20')?.primero ?? NaN)} el primero y ${formatPrecio(tarifaHijosSwiss('smg20')?.siguientes ?? NaN)} desde el segundo (${PRECIO_ACTUALIZADO.toLowerCase()}, CABA y GBA). Paso a paso en la guía "Cómo agregar un familiar a Swiss Medical".`,
+    a: `El titular pide el alta online, con un asesor oficial. Podés sumar a tu pareja (casados o convivientes), a tus hijos solteros hasta los ${EDAD_MAX_HIJO_SWISS} y a tus padres o suegros a cargo hasta los ${EDAD_MAX_FAMILIAR_A_CARGO}. Los hijos menores de ${EDAD_TARIFA_HIJO} pagan tarifa de hijo: en el SMG20, ${formatPrecio(tarifaHijosSwiss('smg20')?.primero ?? NaN)} el primero y ${formatPrecio(tarifaHijosSwiss('smg20')?.siguientes ?? NaN)} desde el segundo (${periodoTextoDe('swiss-medical').toLowerCase()}, CABA y GBA). Paso a paso en la guía "Cómo agregar un familiar a Swiss Medical".`,
   }],
   'prevencion-salud': [{
     q: '¿Prevención Salud es lo mismo que Sancor Salud?',
@@ -185,7 +185,7 @@ function tituloFicha(prep: Prepaga) {
   // las páginas "en CABA" y "en Buenos Aires". La ficha es la dueña y lo dice.
   if (prep.slug === 'hospital-italiano') return `Plan de Salud Hospital Italiano: planes y precios ${y}`
   if (FICHAS_TITULO_PRECIO.includes(prep.slug) && Number.isFinite(precioDesde(prep))) {
-    const mes = PRECIO_ACTUALIZADO.toLowerCase()
+    const mes = periodoTextoDe(prep.slug).toLowerCase()
     const desde = pesosTitulo(precioDesde(prep))
     const plan = codigoCorto([...prep.planes].sort((a, b) => a.precio - b.precio)[0].nombre)
     return elegir([`${n} planes y precios ${mes}: el ${plan} desde ${desde}`, `${n} planes y precios ${mes}: desde ${desde}`, `${n} planes y precios ${y}: desde ${desde}`])
@@ -197,7 +197,7 @@ function tituloFicha(prep: Prepaga) {
 
 function descripcionFicha(prep: Prepaga, desde: number) {
   const N = prep.planes.length
-  const mes = PRECIO_ACTUALIZADO.toLowerCase()
+  const mes = periodoTextoDe(prep.slug).toLowerCase()
   // El 15% OFF solo en Swiss Medical (29-oct-2026: lo decía en todas)
   const cierre = prep.slug === 'swiss-medical' ? 'Tu precio con 15% OFF, sin DNI.' : 'Cotizá gratis para tu edad, sin DNI.'
   // Sancor (28-nov-2026): "sancor salud" 7.003 impresiones con CTR 0,13%; se
@@ -254,7 +254,7 @@ function buildFAQs(prep: Prepaga, precioMin: number, precioMax: number, planEstr
         a: `${prep.nombre} tiene ${prep.planes.length} planes: ${prep.planes.map((pl) => pl.nombre).join(', ')}. ${prep.nombre} no publica una lista de precios oficial, así que el valor se cotiza según tu edad, tu zona y tu grupo familiar.`,
       },
       {
-        q: `¿Cuánto cuesta ${prep.nombre} en ${PRECIO_ACTUALIZADO}?`,
+        q: `¿Cuánto cuesta ${prep.nombre} en ${periodoTextoDe(prep.slug)}?`,
         a: `${prep.nombre} no tiene un precio de lista público que podamos citar con fuente oficial. Te lo cotizamos gratis y sin DNI para tu edad y zona; un asesor te responde en ${TIEMPO_RESPUESTA}.`,
       },
       {
@@ -276,7 +276,7 @@ function buildFAQs(prep: Prepaga, precioMin: number, precioMax: number, planEstr
       q: `¿Cuántos planes tiene ${prep.nombre} y cuáles son?`,
       // Con el precio de cada plan (26-sep-2026): la lista sola no respondía
       // "planes de X y precios".
-      a: `${prep.nombre} tiene ${prep.planes.length} planes: ${comp.filas.map((f) => `${f.plan.nombre} (${formatPrecio(f.plan.precio)})`).join(', ')}. Son precios de lista por mes para una persona de 30 años (${PRECIO_ACTUALIZADO.toLowerCase()}); el valor exacto depende de tu edad y zona.`,
+      a: `${prep.nombre} tiene ${prep.planes.length} planes: ${comp.filas.map((f) => `${f.plan.nombre} (${formatPrecio(f.plan.precio)})`).join(', ')}. Son precios de lista por mes para una persona de 30 años (${periodoTextoDe(prep.slug).toLowerCase()}); el valor exacto depende de tu edad y zona.`,
     },
     ...(comp.filas.length > 1 ? [{
       q: `¿Qué diferencia hay entre los planes de ${prep.nombre}?`,
@@ -289,12 +289,12 @@ function buildFAQs(prep: Prepaga, precioMin: number, precioMax: number, planEstr
       ].filter(Boolean).join(', ') + '. En la tabla de esta página está cada plan con sus datos oficiales.',
     }] : []),
     {
-      q: `¿Cuánto cuesta ${prep.nombre} en ${PRECIO_ACTUALIZADO}?`,
+      q: `¿Cuánto cuesta ${prep.nombre} en ${periodoTextoDe(prep.slug)}?`,
       // Con números (26-sep-2026): "osde planes precios 2026" y "valores
       // planes 2026" rankean ~10; la respuesta tiene que dar el rango.
       a: planMasBarato.slug === planMasCaro.slug
-        ? `El precio de lista de ${planMasBarato.nombre} es ${formatPrecio(precioMin)} por mes para una persona de 30 años (${PRECIO_ACTUALIZADO.toLowerCase()}). El valor exacto depende de tu edad y zona; cotizando online tenés 15% OFF.`
-        : `Precio de lista para una persona de 30 años en ${PRECIO_ACTUALIZADO.toLowerCase()}: desde ${formatPrecio(precioMin)} por mes (${planMasBarato.nombre}) hasta ${formatPrecio(precioMax)} (${planMasCaro.nombre})${nivelMin !== nivelMax ? `, de nivel de precio ${nivelMin} a ${nivelMax}` : ''}. El valor exacto depende de tu edad y zona; cotizando online tenés 15% OFF.`,
+        ? `El precio de lista de ${planMasBarato.nombre} es ${formatPrecio(precioMin)} por mes para una persona de 30 años (${periodoTextoDe(prep.slug).toLowerCase()}). El valor exacto depende de tu edad y zona; cotizando online tenés 15% OFF.`
+        : `Precio de lista para una persona de 30 años en ${periodoTextoDe(prep.slug).toLowerCase()}: desde ${formatPrecio(precioMin)} por mes (${planMasBarato.nombre}) hasta ${formatPrecio(precioMax)} (${planMasCaro.nombre})${nivelMin !== nivelMax ? `, de nivel de precio ${nivelMin} a ${nivelMax}` : ''}. El valor exacto depende de tu edad y zona; cotizando online tenés 15% OFF.`,
     },
     {
       // "cotizar osde", "osde cotizador", "cotizacion osde": ~10 consultas
@@ -356,7 +356,7 @@ function buildFAQs(prep: Prepaga, precioMin: number, precioMax: number, planEstr
       const p65 = e?.rangos.find((x) => x.desde <= 65 && 65 <= x.hasta)?.precio
       return p65 ? [{
         q: `¿Cuánto cuesta ${prep.nombre} para jubilados o mayores de 65?`,
-        a: `El plan más económico de ${prep.nombre}, el ${comp.entrada.plan.nombre}, sale ${formatPrecio(p65)} por mes para una persona de 65 años según el cuadro tarifario oficial (${PRECIO_ACTUALIZADO.toLowerCase()}, contratación directa, IVA incluido). Para afiliarte por primera vez tenés que tener 66 años o menos: ${prep.nombre} acepta ingresos nuevos hasta los 66. Si ya sos afiliado y tenés 10 años de antigüedad continua, la ley no permite aumentarte por edad después de los 65.`,
+        a: `El plan más económico de ${prep.nombre}, el ${comp.entrada.plan.nombre}, sale ${formatPrecio(p65)} por mes para una persona de 65 años según el cuadro tarifario oficial (${periodoTextoDe(prep.slug).toLowerCase()}, contratación directa, IVA incluido). Para afiliarte por primera vez tenés que tener 66 años o menos: ${prep.nombre} acepta ingresos nuevos hasta los 66. Si ya sos afiliado y tenés 10 años de antigüedad continua, la ley no permite aumentarte por edad después de los 65.`,
       }] : []
     })(),
     // 17-oct-2026, keyword research de Darío (Swiss, OSDE, Sancor, Omint,
@@ -405,9 +405,9 @@ function getPerfilesIdeales(prep: Prepaga, precioMin: number): { titulo: string;
 
 // El segmento [slug] despacha dos tipos: prepaga (/prepagas/osde) y hub
 // provincial del silo SEO local (/prepagas/cordoba). Sin colisiones de slug.
-// Reseñas de usuarios: la ficha se regenera cada hora y al aprobar una reseña
+// Reseñas de usuarios: la ficha se regenera una vez por día (cada lectura despierta la base de Neon y gasta cupo) y al aprobar una reseña
 // en el panel (revalidatePath en /api/panel/resenas).
-export const revalidate = 3600
+export const revalidate = 86400
 
 export async function generateStaticParams() {
   return [
@@ -708,7 +708,7 @@ export default async function PrepagaSlugPage({ params }: Props) {
       <div>
         <div className="flex flex-wrap items-center gap-2 mb-1">
           <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full font-medium">
-            {PRECIO_ACTUALIZADO}
+            {periodoTextoDe(prep.slug)}
           </span>
           {isPartner && (
             <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
@@ -721,7 +721,7 @@ export default async function PrepagaSlugPage({ params }: Props) {
             "[prepaga] precios", la otra forma de la búsqueda. */}
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
           {Number.isFinite(precioMin)
-            ? `${prep.nombre}: planes y precios de ${PRECIO_ACTUALIZADO.toLowerCase()}`
+            ? `${prep.nombre}: planes y precios de ${periodoTextoDe(prep.slug).toLowerCase()}`
             : `${prep.nombre}: compará sus planes`}
         </h1>
       </div>
@@ -761,9 +761,9 @@ export default async function PrepagaSlugPage({ params }: Props) {
                 <p className="max-w-[62ch] text-[15.5px] leading-relaxed text-gray-600">
                   {prep.nombre} tiene <b className="text-gray-900">{prep.planes.length} planes</b>. El más accesible {zonaCaja}, el {masAccesible.nombre}, sale{' '}
                   {esSwiss ? (
-                    <><b className="text-gray-900">{formatPrecio(precioA30(masAccesible) * 0.85)} por mes con 15% OFF</b> cotizando online (lista {formatPrecio(precioA30(masAccesible))}, una persona de 30 años, cuadro oficial de {PRECIO_ACTUALIZADO.toLowerCase()}).</>
+                    <><b className="text-gray-900">{formatPrecio(precioA30(masAccesible) * 0.85)} por mes con 15% OFF</b> cotizando online (lista {formatPrecio(precioA30(masAccesible))}, una persona de 30 años, cuadro oficial de {periodoTextoDe(prep.slug).toLowerCase()}).</>
                   ) : (
-                    <><b className="text-gray-900">{formatPrecio(precioA30(masAccesible))} por mes</b> (precio de lista con IVA, una persona de 30 años, cuadro oficial de {PRECIO_ACTUALIZADO.toLowerCase()}).</>
+                    <><b className="text-gray-900">{formatPrecio(precioA30(masAccesible))} por mes</b> (precio de lista con IVA, una persona de 30 años, cuadro oficial de {periodoTextoDe(prep.slug).toLowerCase()}).</>
                   )}
                 </p>
               </div>
@@ -984,16 +984,16 @@ export default async function PrepagaSlugPage({ params }: Props) {
       <section id="planes" className="py-10 bg-white">
         <div className="container max-w-5xl mx-auto">
           <div className="flex items-end justify-between mb-5">
-            <h2 className="text-xl font-bold text-gray-900">Planes y precios de {prep.nombre} — {PRECIO_ACTUALIZADO.toLowerCase()}</h2>
+            <h2 className="text-xl font-bold text-gray-900">Planes y precios de {prep.nombre} — {periodoTextoDe(prep.slug).toLowerCase()}</h2>
           </div>
           <p className="text-xs text-gray-400 -mt-3 mb-5">
             {prep.planes.every((pl) => pl.fuentePrecio === 'sssalud') ? (
               <>Precios de lista oficiales declarados ante la{' '}
                 <a href={PRECIOS_FUENTE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">Superintendencia de Servicios de Salud</a>
-                {' '}({PRECIO_ACTUALIZADO}): 30 años, contratación directa, CABA/AMBA, IVA incluido.</>
+                {' '}({periodoTextoDe(prep.slug)}): 30 años, contratación directa, CABA/AMBA, IVA incluido.</>
             ) : (
               prep.planes.some((pl) => pl.fuentePrecio === 'sssalud') ? (
-                <>Precios de lista oficiales declarados ante la Superintendencia de Servicios de Salud ({PRECIO_ACTUALIZADO}), 30 años. Los planes que no figuran en la lista oficial se cotizan a pedido.</>
+                <>Precios de lista oficiales declarados ante la Superintendencia de Servicios de Salud ({periodoTextoDe(prep.slug)}), 30 años. Los planes que no figuran en la lista oficial se cotizan a pedido.</>
               ) : (
                 <>{prep.nombre} no publica una lista de precios oficial: cada plan se cotiza según tu edad, tu zona y tu grupo familiar.</>
               )

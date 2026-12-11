@@ -2,7 +2,7 @@
   "fuente": "Superintendencia de Servicios de Salud — cuadros tarifarios (Res. 645/2025)",
   "fuenteUrl": "https://cuadrostarifarios.sssalud.gob.ar/",
   "metodo": "Aumento de cada fila (plan, región, rango de edad y modalidad) entre dos períodos consecutivos; por prepaga se informa la mediana, el mínimo y el máximo. El promedio del mes es el promedio simple de las medianas de las prepagas que declararon.",
-  "generado": "2026-11-01",
+  "generado": "2026-12-09",
   "meses": {
     "202509": {
       "label": "Septiembre 2025",
@@ -2058,7 +2058,7 @@
     },
     "202611": {
       "label": "Noviembre 2026",
-      "promedio": 2.39,
+      "promedio": 2.38,
       "prepagas": {
         "luis-pasteur": {
           "nombre": "Luis Pasteur",
@@ -2091,6 +2091,16 @@
             2.3
           ],
           "filas": 868
+        },
+        "medife": {
+          "nombre": "Medifé",
+          "mediana": 2.3,
+          "minimo": 2.3,
+          "maximo": 2.3,
+          "declaradas": [
+            2.3
+          ],
+          "filas": 2484
         },
         "hospital-italiano": {
           "nombre": "Hospital Italiano",
@@ -2142,6 +2152,117 @@
             2.88
           ],
           "filas": 1928
+        }
+      }
+    },
+    "202612": {
+      "label": "Diciembre 2026",
+      "promedio": 3.67,
+      "prepagas": {
+        "luis-pasteur": {
+          "nombre": "Luis Pasteur",
+          "mediana": 2.2,
+          "minimo": 2.2,
+          "maximo": 2.2,
+          "declaradas": [
+            2.2
+          ],
+          "filas": 80
+        },
+        "osde": {
+          "nombre": "OSDE",
+          "mediana": 2.4,
+          "minimo": 2.2,
+          "maximo": 2.4,
+          "declaradas": [
+            2.2,
+            2.4
+          ],
+          "filas": 164
+        },
+        "swiss-medical": {
+          "nombre": "Swiss Medical",
+          "mediana": 2.5,
+          "minimo": 2.2,
+          "maximo": 2.5,
+          "declaradas": [
+            2.2,
+            2.5
+          ],
+          "filas": 868
+        },
+        "medife": {
+          "nombre": "Medifé",
+          "mediana": 2.5,
+          "minimo": 2.5,
+          "maximo": 2.5,
+          "declaradas": [
+            2.5
+          ],
+          "filas": 2484
+        },
+        "prevencion-salud": {
+          "nombre": "Prevención Salud",
+          "mediana": 2.6,
+          "minimo": 2.2,
+          "maximo": 2.6,
+          "declaradas": [
+            2.2,
+            2.6
+          ],
+          "filas": 270
+        },
+        "hospital-italiano": {
+          "nombre": "Hospital Italiano",
+          "mediana": 2.6,
+          "minimo": 2.6,
+          "maximo": 2.6,
+          "declaradas": [
+            2.6
+          ],
+          "filas": 10
+        },
+        "sancor-salud": {
+          "nombre": "Sancor Salud",
+          "mediana": 2.7,
+          "minimo": 2.7,
+          "maximo": 3.21,
+          "declaradas": [
+            2.7,
+            3.2
+          ],
+          "filas": 1928
+        },
+        "omint": {
+          "nombre": "Omint",
+          "mediana": 2.9,
+          "minimo": 2.9,
+          "maximo": 2.9,
+          "declaradas": [
+            2.9
+          ],
+          "filas": 540
+        },
+        "federada-salud": {
+          "nombre": "Federada Salud",
+          "mediana": 3.1,
+          "minimo": 3.1,
+          "maximo": 3.1,
+          "declaradas": [
+            3.1
+          ],
+          "filas": 118
+        },
+        "avalian": {
+          "nombre": "Avalian",
+          "mediana": 13.15,
+          "minimo": 12.63,
+          "maximo": 13.67,
+          "declaradas": [
+            12.63,
+            13.67
+          ],
+          "filas": 480
         }
       }
     }

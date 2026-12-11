@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Prepaga } from '@/types'
 import { formatPrecio } from '@/lib/utils'
-import { PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
+import { periodoTextoDe } from '@/lib/data/prepagas'
 import type { ComparacionPlanes as Datos } from '@/lib/planes-comparacion'
 import { Carrusel } from '@/components/ui/Carrusel'
 
@@ -14,7 +14,7 @@ export function ComparacionPlanes({ prep, datos }: { prep: Prepaga; datos: Datos
   const { filas, saltos, entrada, sinCopago, masSanatorios, completo } = datos
   const hayCartilla = filas.some((f) => f.sanatorios)
   const hayCoberturas = datos.temas.length > 0
-  const mes = PRECIO_ACTUALIZADO.toLowerCase()
+  const mes = periodoTextoDe(prep.slug).toLowerCase()
   const href = (slug: string) => `/prepagas/${prep.slug}/${slug}`
   const globos = globosDePlanes(datos)
 

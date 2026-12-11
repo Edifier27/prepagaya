@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
+import { periodoTextoDe } from '@/lib/data/prepagas'
 import { formatPrecio } from '@/lib/utils'
 import type { ResumenZonaPlan } from '@/lib/cartilla-plan-resumen'
 import { OG_SIZE, rutaOgPlan, altOgPlan } from '@/lib/og/datos'
@@ -43,7 +43,7 @@ export function resumenPlan({ prep, plan, cartilla, coberturas, sanatoriosCaba }
   const definicion = [
     `El ${plan.nombre} de ${prep.nombre} es un plan ${plan.copago ? 'con copago' : 'sin copago'} en consultas y ${plan.redAbierta ? 'de red abierta' : 'de sistema cerrado'}${cartilla ? `, con la cartilla ${cartilla}` : ''}.`,
     Number.isFinite(plan.precio)
-      ? `Cuesta ${formatPrecio(plan.precio)} por mes para una persona de 30 años según el cuadro tarifario que ${prep.nombre} declara ante la Superintendencia de Servicios de Salud (${PRECIO_ACTUALIZADO.toLowerCase()}, CABA/AMBA, contratación directa, IVA incluido).`
+      ? `Cuesta ${formatPrecio(plan.precio)} por mes para una persona de 30 años según el cuadro tarifario que ${prep.nombre} declara ante la Superintendencia de Servicios de Salud (${periodoTextoDe(prep.slug).toLowerCase()}, CABA/AMBA, contratación directa, IVA incluido).`
       : `${prep.nombre} no lo publica en su cuadro tarifario oficial: se cotiza según tu edad y tu zona.`,
   ].join(' ')
 
@@ -109,7 +109,7 @@ export function ResumenPlan(props: Props) {
           )}
         </ul>
         <p className="text-xs text-gray-400 mb-5">
-          {r.conFicha ? `Coberturas según la ficha oficial de ${prep.nombre}. ` : ''}Precio: cuadro tarifario de la SSSalud ({PRECIO_ACTUALIZADO.toLowerCase()}).
+          {r.conFicha ? `Coberturas según la ficha oficial de ${prep.nombre}. ` : ''}Precio: cuadro tarifario de la SSSalud ({periodoTextoDe(prep.slug).toLowerCase()}).
         </p>
 
         {r.sanatorios.length > 0 && sanatoriosCaba && (

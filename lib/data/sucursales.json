@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-03",
+ "generado": "2026-12-04",
  "fuentes": {
   "osde": "https://www.osde.com.ar/buscadorsucursales",
   "swiss-medical": "https://www.swissmedical.com.ar/prepagaclientes/sucursales",
@@ -196,8 +196,8 @@
    "localidad": "Paraná",
    "region": "Entre Ríos",
    "horario": "09:00 a 15:00 hs",
-   "lat": -31.7351150513,
-   "lon": -60.5252838135
+   "lat": -31.73511505126953,
+   "lon": -60.52528381347656
   },
   {
    "prepaga": "osde",
@@ -225,7 +225,9 @@
    "direccion": "Independencia 550",
    "localidad": "San Salvador de Jujuy",
    "region": "Jujuy",
-   "horario": "De Lunes a Viernes de 08:00 a 16:00 hs."
+   "horario": "De Lunes a Viernes de 08:00 a 16:00 hs.",
+   "lat": -24.187885284423828,
+   "lon": -65.30070495605469
   },
   {
    "prepaga": "osde",
@@ -592,8 +594,8 @@
    "localidad": "San Luis Capital",
    "region": "San Luis",
    "horario": "Lunes a Viernes de 8:00 a 16:00 hs.",
-   "lat": -33.3010978699,
-   "lon": -66.3392868042
+   "lat": -33.30109786987305,
+   "lon": -66.33928680419922
   },
   {
    "prepaga": "osde",
@@ -1024,8 +1026,8 @@
    "localidad": "Tandil",
    "region": "Buenos Aires",
    "horario": "8.00 a 16.00 hs",
-   "lat": -37.3259391785,
-   "lon": -59.1295509338
+   "lat": -37.3259391784668,
+   "lon": -59.12955093383789
   },
   {
    "prepaga": "osde",
@@ -1289,7 +1291,9 @@
    "direccion": "Constitución 1043",
    "localidad": "Río Cuarto",
    "region": "Córdoba",
-   "horario": "8:00 a 16:00 hs"
+   "horario": "8:00 a 16:00 hs",
+   "lat": -33.126956939697266,
+   "lon": -64.35044860839844
   },
   {
    "prepaga": "osde",
@@ -1383,7 +1387,7 @@
    "direccion": "Dr. R. Balbín 1026",
    "localidad": "San Miguel",
    "region": "Ciudad de Buenos Aires y GBA",
-   "horario": "De 11 a 16 Hs.",
+   "horario": "De 10 a 16 Hs.",
    "lat": -34.54096984863281,
    "lon": -58.71076202392578
   },
