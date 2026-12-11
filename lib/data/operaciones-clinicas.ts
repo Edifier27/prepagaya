@@ -157,7 +157,7 @@ export function operacionesDeSanatorio(slug: string): OperacionClinica[] {
 // Sanatorios propios de Swiss Medical con página en /sanatorios (los nombres
 // salen de lib/data/estructura-prepagas.ts, dato de Swiss vía Darío)
 export const SANATORIOS_PROPIOS: Record<string, string[]> = {
-  'swiss-medical': ['clinica-suizo-argentina', 'sanatorio-los-arcos', 'sanatorio-agote', 'clinica-zabala', 'clinica-olivos', 'sanatorio-san-lucas', 'sanatorio-las-lomas', 'sanatorio-altos-de-salta'],
+  'swiss-medical': ['clinica-suizo-argentina', 'sanatorio-los-arcos', 'sanatorio-agote', 'clinica-zabala', 'clinica-olivos', 'sanatorio-san-lucas', 'sanatorio-las-lomas', 'sanatorio-nordelta', 'sanatorio-altos-de-salta'],
 }
 
 /** Prepaga dueña de un sanatorio con página propia */

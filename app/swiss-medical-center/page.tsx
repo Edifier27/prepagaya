@@ -144,9 +144,9 @@ export default function SwissMedicalCenterPage() {
         <section>
           <h2 className="text-xl font-bold text-gray-900 mb-3">Centros médicos y sanatorios: no son lo mismo</h2>
           <p className="text-gray-600 leading-relaxed">
-            Los Swiss Medical Center son ambulatorios: consultas, especialistas y estudios. La internación y las cirugías van a los{' '}
+            Los Swiss Medical Center son ambulatorios: consultas, especialistas y estudios. Según nuestro asesor oficial de Swiss Medical, al lado de cada sanatorio Swiss arma un Swiss Medical Center y deriva ahí todo lo ambulatorio. La internación y las cirugías van a los{' '}
             <Link href="/prepagas-con-sanatorios-propios/swiss-medical" className="text-[#E8002D] hover:underline">sanatorios propios de Swiss Medical</Link>
-            , como la Clínica y Maternidad Suizo Argentina o el Sanatorio Los Arcos. Ojo con los nombres: el Swiss Medical Center Los Arcos (Guatemala 5455) no es el Sanatorio Los Arcos (Av. Juan B. Justo 909), y el Swiss Medical Center Olivos (Av. Maipú 1641) no es la Clínica Olivos.
+            , como la Clínica y Maternidad Suizo Argentina o el Sanatorio Los Arcos. Ojo con los nombres: el Swiss Medical Center Los Arcos (Guatemala 5455) es el ambulatorio y el Sanatorio Los Arcos (Av. Juan B. Justo 909), la internación; y el Swiss Medical Center Olivos (Av. Maipú 1641) no es la Clínica Olivos.
             Para una urgencia, mirá las <Link href="/guardias-cerca" className="text-[#E8002D] hover:underline">guardias de Swiss Medical cerca tuyo</Link>.
           </p>
         </section>

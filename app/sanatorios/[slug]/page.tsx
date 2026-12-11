@@ -275,9 +275,14 @@ export default async function SanatorioPage({ params }: Props) {
                   </p>
                 ))}
                 {!ops.length && duena === 'swiss-medical' && <p className="leading-relaxed">Es un sanatorio propio de Swiss Medical.</p>}
+                {/* Darío (asesor oficial, 11-dic-2026): al lado de cada sanatorio Swiss arma un Swiss Medical Center */}
+                {duena === 'swiss-medical' && <p className="leading-relaxed mt-1">Según nuestro asesor oficial de Swiss Medical, al lado de cada sanatorio Swiss arma un Swiss Medical Center y deriva ahí la atención ambulatoria: consultas, especialistas y estudios. El sanatorio queda para internación, cirugías y guardia.</p>}
                 <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                   {(duena === 'swiss-medical' || ops.some((o) => o.prepagaSlug === 'swiss-medical')) && (
                     <Link href="/prepagas-con-sanatorios-propios/swiss-medical" className="font-semibold text-[#E8002D] hover:underline">Clínicas y sanatorios de Swiss Medical →</Link>
+                  )}
+                  {duena === 'swiss-medical' && sedesCercaDeSanatorio(slug).length === 0 && (
+                    <Link href="/swiss-medical-center" className="font-semibold text-[#E8002D] hover:underline">Swiss Medical Center: sedes y especialidades →</Link>
                   )}
                   {/* Centro médico ambulatorio de Swiss con nombre o dirección parecidos (11-dic-2026) */}
                   {sedesCercaDeSanatorio(slug).map((x) => (
