@@ -1,5 +1,6 @@
 import swiss from './cartilla-zonas/swiss-medical-especialidades.json'
 import type { ZonaEspecialidades } from './cartilla-zonas/especialidades'
+import { SMC_OFICIAL, SMC_FUERA_DEL_MENU, type SMCOficial } from './swiss-medical-center-oficial'
 
 // Swiss Medical Center (= SMG Center, confirmado por Darío el 11-dic-2026).
 // Pedido de Darío: una página por sede con sus especialidades. La gente busca
@@ -10,6 +11,9 @@ import type { ZonaEspecialidades } from './cartilla-zonas/especialidades'
 // swiss-medical-especialidades.json): centros con la nota "Centro propio de Swiss
 // Medical" cuyo nombre empieza con "Centro Médico". Esa descarga cubre solo algunas
 // especialidades, así que la lista por sede es parcial: se dice en la página.
+// Desde el 11-dic-2026 las especialidades, horarios, estudios y guardias salen de la
+// página oficial de cada centro (swiss-medical-center-oficial.ts), que es completa;
+// la cartilla queda para teléfono, planes y coordenadas.
 // Nada a mano salvo el slug, el nombre comercial, el barrio y el sanatorio de Swiss
 // que queda a la vuelta (dirección de la misma cartilla).
 
@@ -33,8 +37,12 @@ export interface SedeSMC {
   lugar: string
   /** Una, salvo Microcentro (dos sedes: una sola URL para la búsqueda "microcentro") */
   ubicaciones: UbicacionSMC[]
-  /** Unión de las especialidades de sus ubicaciones */
+  /** Unión de las especialidades de la cartilla (relevamiento parcial, 9 especialidades) */
   especialidades: string[]
+  /** Página oficial del centro en la web de Swiss (lista completa de especialidades) */
+  oficial?: SMCOficial
+  /** Figura en la cartilla pero no en el menú de centros médicos de la web oficial */
+  fueraDelMenu: boolean
   planes: string[]
   zona: string
   /** Sanatorio propio de Swiss cercano, con página en /sanatorios */
@@ -63,7 +71,13 @@ const SEDES_META: { slug: string; nombreCartilla: string[]; lugar: string; alias
   { slug: 'barrio-parque', nombreCartilla: ['Centro Médico Barrio Parque'], lugar: 'Barrio Parque', alias: ['Palermo Chico', 'San Martín de Tours'] },
   { slug: 'berazategui', nombreCartilla: ['Centro Médico Berazategui'], lugar: 'Berazategui', alias: [] },
   { slug: 'tortuguitas', nombreCartilla: ['Centro Médico Tortuguitas'], lugar: 'Tortuguitas', alias: ['TOM'] },
+  // No está en la cartilla relevada (solo AMBA y Salta): datos de su página oficial.
+  { slug: 'neuquen', nombreCartilla: [], lugar: 'Neuquén', alias: ['Fotheringham'] },
 ]
+
+const ZONA_SIN_CARTILLA: Record<string, { zona: string; localidad: string }> = {
+  neuquen: { zona: 'Neuquén', localidad: 'Neuquén' },
+}
 
 const data = swiss as unknown as { fuente: string; vigencia: string[]; especialidades: string[]; zonas: ZonaEspecialidades[] }
 
@@ -104,11 +118,25 @@ function ubicacion(nombreCartilla: string): UbicacionSMC | null {
 function construir(): SedeSMC[] {
   const out: SedeSMC[] = []
   for (const m of SEDES_META) {
+    const oficial = SMC_OFICIAL[m.slug]
     const ubicaciones = m.nombreCartilla.map(ubicacion).filter((u): u is UbicacionSMC => Boolean(u))
+    const sinCartilla = ZONA_SIN_CARTILLA[m.slug]
+    if (ubicaciones.length === 0 && oficial && sinCartilla) {
+      ubicaciones.push({
+        nombreCartilla: '',
+        direccion: oficial.direccion.split(',')[0],
+        localidad: sinCartilla.localidad,
+        tel: oficial.tel ?? '0810-333-8876',
+        turnoDigital: false,
+        lat: null,
+        lon: null,
+        especialidades: [],
+      })
+    }
     if (ubicaciones.length === 0) continue
     const esp = new Set(ubicaciones.flatMap((u) => u.especialidades))
     const planes = new Set<string>()
-    let zona = ''
+    let zona = sinCartilla?.zona ?? ''
     for (const z of data.zonas) for (const d of Object.values(z.especialidades)) for (const c of d.centros) {
       if (!m.nombreCartilla.includes(c.nombre)) continue
       c.planes.forEach((p) => planes.add(p))
@@ -122,6 +150,8 @@ function construir(): SedeSMC[] {
       especialidades: data.especialidades.filter((e) => esp.has(e)),
       planes: [...planes].sort(),
       zona,
+      oficial,
+      fueraDelMenu: SMC_FUERA_DEL_MENU.includes(m.slug),
       sanatorioCercano: m.sanatorioCercano,
       alias: m.alias,
     })
@@ -150,4 +180,36 @@ export const SMC_VIRTUAL_ESPECIALIDADES: string[] = (() => {
 /** Sede de Swiss Medical Center que enlaza desde la página de un sanatorio propio. */
 export function sedesCercaDeSanatorio(sanatorioSlug: string): SedeSMC[] {
   return SEDES_SMC.filter((s) => s.sanatorioCercano?.slug === sanatorioSlug)
+}
+
+/** Especialidades a mostrar: las de la página oficial si la hay; si no, las de la cartilla. */
+export function especialidadesDeSede(s: SedeSMC): { lista: string[]; fuente: 'oficial' | 'cartilla' } {
+  if (s.oficial) return { lista: [...s.oficial.especialidades, ...(s.oficial.especialidadesExtra?.flatMap((g) => g.items) ?? [])], fuente: 'oficial' }
+  return { lista: s.especialidades, fuente: 'cartilla' }
+}
+
+// Columnas de la tabla del hub: las especialidades que más se buscan, para adultos
+// salvo Pediatría. "Cardiología pediátrica" no cuenta como Cardiología; "Cardiología
+// adultos y pediátrica" (Salta) sí.
+const NINOS = /pedi[aá]tr|infantil|infanto|adolesc/i
+const adulto = (re: RegExp) => (e: string) => re.test(e) && (!NINOS.test(e) || /adult/i.test(e))
+export const SMC_COLUMNAS: { titulo: string; test: (e: string) => boolean }[] = [
+  { titulo: 'Clínica médica', test: adulto(/^cl[ií]nica m[eé]dica/i) },
+  { titulo: 'Pediatría', test: (e) => /^pediatr[ií]a$/i.test(e) },
+  { titulo: 'Cardiología', test: adulto(/^cardiolog/i) },
+  { titulo: 'Ginecología', test: adulto(/^ginecolog/i) },
+  { titulo: 'Dermatología', test: adulto(/^dermatolog/i) },
+  { titulo: 'Traumatología', test: adulto(/traumatolog/i) },
+  { titulo: 'Oftalmología', test: adulto(/^oftalmolog/i) },
+  { titulo: 'Otorrino', test: adulto(/^otorrinolaringolog/i) },
+  { titulo: 'Gastro', test: adulto(/^gastroenterolog/i) },
+  { titulo: 'Endocrino', test: adulto(/^endocrinolog/i) },
+  { titulo: 'Urología', test: adulto(/^urolog/i) },
+  { titulo: 'Neurología', test: adulto(/^neurolog/i) },
+]
+
+/** Direcciones a mostrar: la de la web oficial cuando la cartilla dice otra (Recoleta). */
+export function direccionesDeSede(s: SedeSMC): string[] {
+  if (s.oficial?.direccionCartilla) return [s.oficial.direccion]
+  return s.ubicaciones.map((u) => u.direccion)
 }
