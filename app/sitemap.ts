@@ -14,6 +14,7 @@ import { FICHAS_REGISTRO } from '@/lib/data/fichas-registro'
 import { INFORMES_PROVINCIA } from '@/lib/prensa/sueldo-prepaga'
 import { REGISTRO_VERIFICADO } from '@/lib/data/registro-sssalud'
 import { cartillasInfo } from '@/lib/data/cartillas'
+import { SEDES_SMC } from '@/lib/data/swiss-medical-center'
 import { CARTILLAS, combinacionesPlanZona, fechaCartillaISO, indiceZonas, slugPlan } from '@/lib/data/cartilla-zonas'
 import { CARTILLAS_SINDICALES, provinciasConPagina } from '@/lib/data/sindicales-cartillas'
 import { DESCARGADO_CENTROS_OSECAC } from '@/lib/data/osecac-centros'
@@ -142,6 +143,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 28-nov-2026: compras de clínicas y red propia de Swiss Medical
     { url: `${BASE}/prensa/clinicas-compradas-por-prepagas`, lastModified: new Date('2026-11-28').toISOString(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/prepagas-con-sanatorios-propios/swiss-medical`, lastModified: new Date('2026-11-28').toISOString(), changeFrequency: 'monthly', priority: 0.8 },
+    // 11-dic-2026: Swiss Medical Center, hub y una página por sede (cartilla oficial)
+    { url: `${BASE}/swiss-medical-center`, lastModified: new Date('2026-12-11').toISOString(), changeFrequency: 'monthly', priority: 0.7 },
+    ...SEDES_SMC.map((s) => ({ url: `${BASE}/swiss-medical-center/${s.slug}`, lastModified: new Date('2026-12-11').toISOString(), changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...INFORMES_PROVINCIA.map((p) => ({ url: `${BASE}/prensa/sueldo-para-cubrir-la-prepaga/${p.slug}`, lastModified: PRECIOS_UPDATE, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...sanatoriosPublicables().map((s) => ({
       url: `${BASE}/sanatorios/${s.slug}`,

@@ -13,6 +13,7 @@ import { ContratarPlanButton } from '@/components/prepagas/ContratarPlanButton'
 import { BarraCotizar } from '@/components/prepagas/BarraCotizar'
 import { ldJson } from '@/lib/jsonld'
 import { operacionesDeSanatorio, prepagaDuena } from '@/lib/data/operaciones-clinicas'
+import { sedesCercaDeSanatorio } from '@/lib/data/swiss-medical-center'
 
 // "¿Qué prepagas atienden en el Hospital X?" (23-sep-2026): búsqueda que la
 // competencia cubre con notas escritas a mano. Acá todo sale de las cartillas
@@ -278,6 +279,10 @@ export default async function SanatorioPage({ params }: Props) {
                   {(duena === 'swiss-medical' || ops.some((o) => o.prepagaSlug === 'swiss-medical')) && (
                     <Link href="/prepagas-con-sanatorios-propios/swiss-medical" className="font-semibold text-[#E8002D] hover:underline">Clínicas y sanatorios de Swiss Medical →</Link>
                   )}
+                  {/* Centro médico ambulatorio de Swiss con nombre o dirección parecidos (11-dic-2026) */}
+                  {sedesCercaDeSanatorio(slug).map((x) => (
+                    <Link key={x.slug} href={`/swiss-medical-center/${x.slug}`} className="font-semibold text-[#E8002D] hover:underline">{x.nombre} ({x.ubicaciones[0].direccion}) →</Link>
+                  ))}
                   {ops.length > 0 && <Link href={`/prensa/clinicas-compradas-por-prepagas#${ops[0].id}`} className="font-semibold text-[#E8002D] hover:underline">Qué clínicas compraron las prepagas →</Link>}
                 </p>
               </div>

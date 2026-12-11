@@ -188,7 +188,10 @@ export default async function RedPropiaPage({ params }: Props) {
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">Diagnóstico y centros médicos</h2>
             <ul className="space-y-3 text-sm text-gray-700">
-              <li><strong className="text-gray-900">{est.centrosMedicos} centros médicos propios.</strong> {est.nota}</li>
+              <li>
+                <strong className="text-gray-900">{est.centrosMedicos} centros médicos propios.</strong> {est.nota}
+                {prepaga === 'swiss-medical' && <> <Link href="/swiss-medical-center" className="text-[#E8002D] hover:underline">Sedes y especialidades del Swiss Medical Center</Link>.</>}
+              </li>
               {maipu && <li><strong className="text-gray-900">Diagnóstico Maipú ({maipu.fecha}).</strong> {maipu.detalle}{prepaga === 'swiss-medical' && ` Atiende a todos los planes de Swiss Medical, incluidos el S1 y el SMG02, según nuestro asesor oficial (${ASESOR_FECHA}).`}</li>}
               {icba && <li><strong className="text-gray-900"><Link href="/sanatorios/instituto-cardiovascular-de-buenos-aires" className="hover:text-[#E8002D] hover:underline">ICBA</Link> ({icba.fecha}).</strong> {icba.detalle}</li>}
             </ul>
@@ -221,6 +224,7 @@ export default async function RedPropiaPage({ params }: Props) {
             <li><Link href="/prensa/clinicas-compradas-por-prepagas" className="text-[#E8002D] hover:underline">Qué clínicas compraron las prepagas (2021-2026)</Link></li>
             <li><Link href="/prepagas-con-sanatorios-propios" className="text-[#E8002D] hover:underline">Prepagas con sanatorios propios: ranking</Link></li>
             <li><Link href={`/cartillas/${prepaga}`} className="text-[#E8002D] hover:underline">Cartilla de {est.nombre} por plan</Link></li>
+            {prepaga === 'swiss-medical' && <li><Link href="/swiss-medical-center" className="text-[#E8002D] hover:underline">Swiss Medical Center: sedes, direcciones y especialidades</Link></li>}
             <li><Link href="/sanatorios" className="text-[#E8002D] hover:underline">Qué prepagas atienden en cada sanatorio</Link></li>
           </ul>
         </section>

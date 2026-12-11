@@ -107,7 +107,7 @@ const cartillas = [
 const faqItems = [
   {
     q: '¿Puedo atenderme con cualquier médico?',
-    a: 'Depende del tipo de red de tu plan. Con red abierta (como OSDE Plan 310 o 410), podés atenderte con cualquier médico del país que tenga convenio OSDE, sin importar dónde ni cuándo. Con red cerrada o propia (como los planes SMG de Swiss Medical o las sedes CEMIC), tu atención está limitada a los centros y profesionales de la propia red. Antes de contratar, verificá qué tipo de red tiene el plan que te interesa.',
+    a: 'Depende del tipo de red de tu plan. Con red abierta (como OSDE Plan 310 o 410), podés atenderte con cualquier médico del país que tenga convenio OSDE, sin importar dónde ni cuándo. Con red cerrada, tu atención está limitada a los centros y profesionales que figuran en la cartilla de tu plan, y no tenés reintegro si vas a otro. Antes de contratar, verificá qué tipo de red tiene el plan que te interesa.',
   },
   {
     q: '¿Qué pasa si mi médico no está en cartilla?',
@@ -266,7 +266,7 @@ export default function CartillasPage(): React.ReactElement {
             <div className="bg-white rounded-xl border border-gray-200 p-5">
               <p className="text-sm font-semibold text-gray-900 mb-2">Red cerrada o propia</p>
               <p className="text-sm text-gray-600 leading-relaxed">
-                La atención está limitada a los centros y profesionales propios de la prepaga. Swiss Medical es el caso más claro: los planes SMG te atienden en sanatorios Swiss Medical (Suizo Argentina, Los Arcos, etc.). La ventaja es que la coordinación y el historial clínico son centralizados; la desventaja es que no podés elegir libremente.
+                La atención está limitada a los centros y profesionales que figuran en la cartilla de tu plan. Ojo: tener sanatorios propios no significa red cerrada. Swiss Medical tiene once, pero sus planes también incluyen prestadores de cartilla que no son suyos. La desventaja de la red cerrada es que, si tu médico no está en la cartilla, no tenés reintegro.
               </p>
             </div>
           </div>

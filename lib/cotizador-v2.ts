@@ -82,7 +82,7 @@ const OTROS: PlanV2[] = [
 
 export const PLANES_V2: Record<Region, PlanV2[]> = {
   amba: [
-    { k: 'swiss-medical/s1', marca: 'Swiss Medical', nom: 'S1', puntos: ['Con copago en consultas y estudios', 'Cartilla cerrada de Swiss en AMBA', 'El más económico de Swiss'], grupo: 'swiss' },
+    { k: 'swiss-medical/s1', marca: 'Swiss Medical', nom: 'S1', puntos: ['Con copago en consultas y estudios', 'Misma cartilla que el SMG02', 'El más económico de Swiss'], grupo: 'swiss' },
     { k: 'swiss-medical/smg02', marca: 'Swiss Medical', nom: 'SMG02', puntos: ['Sin copago en consultas y estudios', 'Acceso ampliado a especialistas', 'Plan superador del S1'], grupo: 'swiss', sello: 'El que más eligen en tu zona', subir: '¿Querés sin copago? El SMG02 es el plan superador.' },
     { k: 'swiss-medical/smg20', marca: 'Swiss Medical', nom: 'SMG20', puntos: ['Sin copago', 'Suma sanatorios de primer nivel', 'Más reintegros'], grupo: 'swiss' },
     { k: 'swiss-medical/smg30', marca: 'Swiss Medical', nom: 'SMG30', puntos: ['Sin copago', 'Cartilla más amplia', 'Reintegros más altos'], grupo: 'swiss' },

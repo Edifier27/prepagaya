@@ -175,11 +175,11 @@ export const blogPosts: BlogPost[] = [
       secciones: [
         {
           titulo: 'Planes S1 y S2: lo que incluyen',
-          cuerpo: 'El plan S1 ($185.773/mes para 30 años) y S2 ($233.226/mes) cubren internación, urgencias, consultas generales con copago, maternidad básica y urgencias en los Swiss Medical Centers. La red es cerrada (solo prestadores Swiss Medical), lo que los hace más económicos pero más restrictivos.',
+          cuerpo: 'El plan S1 ($185.773/mes para 30 años) y S2 ($233.226/mes) cubren internación, urgencias, consultas con copago y maternidad. No se limitan a los Swiss Medical Center: se atienden con la cartilla de prestadores de Swiss (el S1, la misma que el SMG02; el S2 suma el Hospital Italiano y la Fundación Favaloro), según nuestro asesor oficial. El copago es lo que los hace más económicos.',
         },
         {
-          titulo: 'La limitación principal: red cerrada',
-          cuerpo: 'Los planes S tienen red cerrada: solo podés atenderte con médicos y centros Swiss Medical. Si tu médico de confianza no es prestador Swiss, tendrás que cambiarlo. En CABA y GBA la red propia es excelente, pero en el interior del país es más limitada.',
+          titulo: 'La limitación principal: el copago',
+          cuerpo: 'En los planes S pagás un copago fijo en consultas y estudios. La cartilla es la de prestadores de Swiss, no solo sus centros propios: antes de contratar, fijate en la cartilla si tu médico de confianza está. En CABA y GBA la red es amplia; en el interior, más limitada.',
         },
         {
           titulo: '¿Vale más la pena Premedic o Sancor?',
@@ -187,10 +187,10 @@ export const blogPosts: BlogPost[] = [
         },
         {
           titulo: '¿Cuándo conviene el S1 o S2 de Swiss Medical?',
-          cuerpo: 'El S1 y S2 convienen si: valorás atenderte en los Swiss Medical Centers (reconocidos por su modernidad y atención), vivís en CABA/GBA donde la red es amplia, o tu empresa tiene un convenio con Swiss Medical. Para el resto, Premedic o Sancor son más convenientes económicamente.',
+          cuerpo: 'El S1 y S2 convienen si: querés la cartilla de Swiss pagando menos y aceptás el copago, vivís en CABA/GBA donde la red es amplia, o tu empresa tiene un convenio con Swiss Medical. Para el resto, Premedic o Sancor son más convenientes económicamente.',
         },
       ],
-      conclusion: 'Los planes S de Swiss Medical son la puerta de entrada a la marca Swiss a precio accesible, pero la red cerrada es su gran limitación. Para jóvenes sanos en CABA con buen presupuesto, es una opción. Para jóvenes más ajustados económicamente, Premedic Plan 300 o Sancor Plan 1500 son más convenientes.',
+      conclusion: 'Los planes S de Swiss Medical son la puerta de entrada a la marca Swiss a precio accesible, pero el copago es su gran limitación si vas seguido al médico. Para jóvenes sanos en CABA con buen presupuesto, es una opción. Para jóvenes más ajustados económicamente, Premedic Plan 300 o Sancor Plan 1500 son más convenientes.',
     },
     prepagasRelacionadas: ['swiss-medical', 'premedic', 'sancor-salud'],
     keywords: ['swiss medical plan s1 jovenes', 'swiss medical s2 precio', 'swiss medical plan economico', 'prepaga economica jovenes swiss'],
@@ -431,7 +431,7 @@ export const blogPosts: BlogPost[] = [
       intro: 'Cuando comparás planes de prepagas, uno de los primeros términos que encontrás es "red abierta" o "red cerrada". Puede determinar si podés seguir atendiendo con tu médico de siempre o tenés que cambiarlo.',
       secciones: [
         { titulo: '¿Qué es una red abierta?', cuerpo: 'Con red abierta, podés atenderte con cualquier médico del país que esté adherido al plan, sin importar si trabaja en una clínica propia de la prepaga o no. OSDE es el ejemplo más conocido: 90.000+ profesionales de distintas instituciones.' },
-        { titulo: '¿Qué es una red cerrada?', cuerpo: 'Con red cerrada, solo podés atenderte con los médicos y en las instituciones que son propiedad o tienen convenio exclusivo con la prepaga. Los planes S de Swiss Medical (S1, S2) son de red cerrada: solo usás los Swiss Medical Centers.' },
+        { titulo: '¿Qué es una red cerrada?', cuerpo: 'Con red cerrada, solo podés atenderte con los médicos y en las instituciones que son propiedad o tienen convenio exclusivo con la prepaga.' },
         { titulo: 'Precio: la red cerrada es más barata', cuerpo: 'Los planes de red cerrada suelen ser 20-40% más baratos que los equivalentes de red abierta. La prepaga ahorra costos al dirigir a todos los afiliados a sus propios médicos y sanatorios.' },
         { titulo: '¿Cuándo conviene cada una?', cuerpo: 'Red cerrada conviene cuando: la red propia está bien establecida en tu zona, estás dispuesto a cambiar tus médicos actuales y querés pagar menos. Red abierta conviene cuando: ya tenés médicos de confianza fuera de la red propia, vivís en el interior, o valorás la libertad de elección.' },
       ],
