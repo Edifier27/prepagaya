@@ -162,3 +162,23 @@ Cuando vuelva, se pega la respuesta en el chat y armo las páginas en el orden d
   - la nota de guardia todavía habla de la pandemia;
   - por eso la página pide confirmar al 0810-333-8876.
 - **Belgrano, Martínez, Quilmes y Mar del Plata** no figuran como centros odontológicos en ninguna página oficial. Aparecían en el autocompletado ("guardia odontológica swiss medical belgrano"), pero no se publican.
+
+## 10. Especialidades, horarios y guardia por sede (11-dic)
+
+- **Fuente nueva.** La página oficial de cada centro del menú "Centros médicos" de la web de Swiss (`clinewsite/cma/*.php`), copiada por Darío con Claude in Chrome, incluidas las secciones plegadas. Está en `lib/data/swiss-medical-center-oficial.ts`. Reemplaza a la cartilla para especialidades, horarios, estudios y guardia. La cartilla queda para teléfono, planes y mapa.
+- **Qué cambia en el hub.**
+  - La tabla muestra las 12 especialidades más consultadas, para adultos salvo Pediatría, más una columna de guardia.
+  - Sumamos la FAQ "¿Qué Swiss Medical Center tiene guardia?". Solo Barrio Norte: clínica, pediatría y traumatología las 24 horas; ginecología, oftalmología y ORL de 8 a 21.
+- **Qué cambia en cada sede.** Cada página tiene ahora:
+  - la lista completa de especialidades (Olivos tiene 44, DOT 37, Lomas 31);
+  - el horario, los estudios y los servicios;
+  - la sección de guardia (Barrio Norte);
+  - las FAQ de horario y de guardia;
+  - el link a la página oficial con la fecha de consulta.
+- **Sede nueva: `/swiss-medical-center/neuquen`** (Fotheringham 155, turnos al (0299) 443-4730). No está en la cartilla que relevamos, así que la página dice que hay que confirmar el plan. Su odontología ya figuraba en la página de odontología, y ahora enlaza a la sede.
+- **Discrepancias, aclaradas en cada página:**
+  - Recoleta es un centro pediátrico. La web lo ubica en Junín 1191 y la cartilla, en Larrea 1177.
+  - Almagro dice "solamente atención para ART", pero la cartilla lo lista para los planes SMG. Se muestran las dos fuentes y se pide confirmar.
+  - Microcentro sede 25 de Mayo: su página da error. Se muestran los datos de la sede Sarmiento.
+  - Alto Avellaneda y Tortuguitas no están en el menú de la web. Siguen con los datos de la cartilla y un aviso.
+  - Neuquén y Los Arcos dan dos horarios distintos en la misma página (imágenes, vacunatorio y laboratorio).

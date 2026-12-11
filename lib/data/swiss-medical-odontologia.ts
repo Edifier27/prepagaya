@@ -85,7 +85,7 @@ export const CENTROS_ODONTOLOGICOS: CentroOdontologico[] = [
     atencion: 'Lunes a viernes de 8 a 20 hs y sábados de 8 a 14 hs',
     guardia: 'Guardia odontológica de 12 horas (la página no dice días ni horario)',
     servicios: ['Guardia odontológica 12 horas', 'Odontología general', 'Odontopediatría', 'Endodoncia', 'Periodoncia', 'Ortodoncia', 'Cirugía dentomaxilar', 'Implantes dentales', 'Blanqueamiento dental', 'Prótesis dentales'],
-    turnosOnline: true, fuente: `${BASE}/odonto_neuquen.php`,
+    turnosOnline: true, sedeSMC: 'neuquen', fuente: `${BASE}/odonto_neuquen.php`,
   },
 ]
 
