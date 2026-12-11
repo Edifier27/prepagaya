@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import { ImageResponse } from 'next/og'
 import { prepagas } from '@/lib/data/prepagas'
 import { cartillaConNombre } from '@/lib/cartilla-plan-nombre'
@@ -91,44 +93,71 @@ function oscurecer(hex: string, f: number): string {
   return `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`
 }
 
-function TarjetaCartilla({ color, marca, pastillas }: { color: string; marca: string; pastillas: string[] }) {
-  // Todo en la franja central (~640 px): Google recorta muchas miniaturas a un cuadrado centrado. Fondo de marca a
-  // pantalla completa, nombre grande y una barra de búsqueda que muestra qué hace la cartilla.
-  const tamanoMarca = marca.length <= 6 ? 168 : marca.length <= 10 ? 124 : marca.length <= 16 ? 100 : 72
-  return (
-    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', background: `linear-gradient(135deg, ${oscurecer(color, 0.45)} 0%, ${color} 100%)`, fontFamily: 'sans-serif', color: 'white' }}>
-      <div style={{ display: 'flex', position: 'absolute', top: '-210px', right: '-150px', width: '560px', height: '560px', borderRadius: '50%', background: 'rgba(255,255,255,0.07)' }} />
-      <div style={{ display: 'flex', position: 'absolute', bottom: '-230px', left: '-120px', width: '480px', height: '480px', borderRadius: '50%', background: 'rgba(255,255,255,0.06)' }} />
+// Mezcla un color #RRGGBB con blanco (f = 0 deja el color, 1 lo vuelve blanco). Se usa en el degradé de fondo: un degradé
+// de blanco a un color transparente pasa por grises sucios, uno entre colores sólidos no.
+function aclarar(hex: string, f: number): string {
+  const c = [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - f) + 255 * f))
+  return `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`
+}
 
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, paddingBottom: '36px' }}>
-        <div style={{ display: 'flex', fontSize: '24px', fontWeight: 700, letterSpacing: '4px', background: 'rgba(255,255,255,0.16)', border: '1.5px solid rgba(255,255,255,0.4)', borderRadius: '999px', padding: '10px 28px' }}>CARTILLA MÉDICA 2026</div>
-        <div style={{ display: 'flex', maxWidth: '600px', textAlign: 'center', justifyContent: 'center', fontSize: `${tamanoMarca}px`, fontWeight: 800, lineHeight: 1.02, marginTop: '26px' }}>{marca}</div>
-        <div style={{ display: 'flex', alignItems: 'center', width: '600px', height: '84px', background: 'white', borderRadius: '999px', padding: '0 34px', marginTop: '34px', boxShadow: '0 14px 34px rgba(0,0,0,0.28)' }}>
-          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20.5 20.5l-4.2-4.2" />
-          </svg>
-          <div style={{ display: 'flex', fontSize: '31px', fontWeight: 600, color: '#4B5563', marginLeft: '18px' }}>Buscá tu sanatorio o guardia</div>
-        </div>
-        <div style={{ display: 'flex', gap: '14px', marginTop: '28px' }}>
-          {pastillas.map((p) => (
-            <div key={p} style={{ display: 'flex', fontSize: '25px', fontWeight: 700, background: 'rgba(255,255,255,0.18)', borderRadius: '999px', padding: '9px 24px' }}>{p}</div>
+function conAlfa(hex: string, a: number): string {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  return `rgba(${c[0]},${c[1]},${c[2]},${a})`
+}
+
+const ICONOS: { trazos: string[]; circulo?: [number, number, number]; titulo: string }[] = [
+  { trazos: ['M12 5v14', 'M5 12h14'], titulo: 'Clínicas y sanatorios' },
+  { trazos: ['M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z'], circulo: [12, 11, 2.2], titulo: 'Guardias cerca tuyo' },
+  { trazos: ['M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6'], circulo: [12, 8, 3.5], titulo: 'Especialistas y consultorios' },
+]
+
+function TarjetaCartilla({ color, marca, pastillas }: { color: string; marca: string; pastillas: string[] }) {
+  // Diseño claro y editorial (11-dic-2026, segunda versión): fondo suave, nombre en tinta oscura, una tarjeta que
+  // imita los resultados de la cartilla y una franja de marca. Todo en la franja central (~640 px): Google recorta
+  // muchas miniaturas a un cuadrado centrado.
+  const tamanoMarca = marca.length <= 6 ? 128 : marca.length <= 10 ? 104 : marca.length <= 16 ? 84 : 62
+  const texto = oscurecer(color, 0.3)
+  return (
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', background: `linear-gradient(180deg, #FFFFFF 0%, ${aclarar(color, 0.88)} 100%)`, fontFamily: 'Inter', color: '#0F172A' }}>
+      <div style={{ display: 'flex', width: '100%', height: '16px', background: color }} />
+
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1 }}>
+        <div style={{ display: 'flex', fontSize: '22px', fontWeight: 800, letterSpacing: '4px', color: texto, background: conAlfa(color, 0.14), borderRadius: '999px', padding: '9px 26px' }}>CARTILLA MÉDICA 2026</div>
+        <div style={{ display: 'flex', maxWidth: '620px', textAlign: 'center', justifyContent: 'center', fontSize: `${tamanoMarca}px`, fontWeight: 800, lineHeight: 1.02, marginTop: '16px', color: '#0F172A' }}>{marca}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', width: '580px', background: 'white', borderRadius: '28px', border: '1.5px solid #E2E8F0', padding: '8px 26px', marginTop: '24px', boxShadow: '0 18px 40px rgba(15,23,42,0.14)' }}>
+          {ICONOS.map((it, i) => (
+            <div key={it.titulo} style={{ display: 'flex', alignItems: 'center', height: '62px', borderTop: i ? '1.5px solid #EEF2F7' : 'none' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '12px', background: color }}>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                  {it.trazos.map((d) => <path key={d} d={d} />)}
+                  {it.circulo ? <circle cx={it.circulo[0]} cy={it.circulo[1]} r={it.circulo[2]} /> : null}
+                </svg>
+              </div>
+              <div style={{ display: 'flex', flex: 1, fontSize: '27px', fontWeight: 700, color: '#1E293B', marginLeft: '18px' }}>{it.titulo}</div>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
           ))}
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '30px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '42px', height: '42px', borderRadius: '50%', background: 'white', color: '#E8002D', fontSize: '28px', fontWeight: 800 }}>P</div>
-        <div style={{ display: 'flex', fontSize: '32px', fontWeight: 700, marginLeft: '12px' }}>PrepagaYa</div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '70px', background: '#0F172A', color: 'white' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', borderRadius: '50%', background: '#E8002D', fontSize: '24px', fontWeight: 800 }}>P</div>
+        <div style={{ display: 'flex', fontSize: '27px', fontWeight: 800, marginLeft: '10px' }}>PrepagaYa</div>
+        <div style={{ display: 'flex', fontSize: '24px', fontWeight: 600, color: '#CBD5E1', marginLeft: '16px' }}>· {pastillas.join(' · ')}</div>
       </div>
     </div>
   )
 }
 
-export function imagenCartilla(prepSlug: string): ImageResponse | null {
+// Inter ExtraBold (SIL OFL, ver lib/og/fonts/Inter-LICENSE.txt): la tipografía por defecto de las imágenes solo trae el
+// peso normal y el nombre de la prepaga se veía fino. Solo se usa en esta imagen y se lee al generarla (es estática).
+export async function imagenCartilla(prepSlug: string): Promise<ImageResponse | null> {
   const prep = prepagas.find((p) => p.slug === prepSlug)
   if (!prep) return null
   const c = getCartilla(prepSlug)
+  const inter = await readFile(path.join(process.cwd(), 'lib/og/fonts/Inter-ExtraBold.otf'))
   return new ImageResponse(
     <TarjetaCartilla
       color={prep.colorPrimario}
@@ -137,6 +166,6 @@ export function imagenCartilla(prepSlug: string): ImageResponse | null {
         ? [`${c.zonas.length} zonas`, `${c.planes.length} planes`, 'Cartilla oficial']
         : ['Cómo consultarla online', 'Por plan']}
     />,
-    OG_SIZE,
+    { ...OG_SIZE, fonts: [{ name: 'Inter', data: inter, weight: 800, style: 'normal' }] },
   )
 }

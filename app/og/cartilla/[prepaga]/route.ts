@@ -10,5 +10,5 @@ export function generateStaticParams() {
 
 export async function GET(_req: Request, { params }: { params: Promise<{ prepaga: string }> }) {
   const { prepaga } = await params
-  return imagenCartilla(prepaga) ?? new Response('No encontrado', { status: 404 })
+  return (await imagenCartilla(prepaga)) ?? new Response('No encontrado', { status: 404 })
 }
