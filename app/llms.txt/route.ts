@@ -48,6 +48,7 @@ export function GET() {
     '## Qué prepagas atienden en cada sanatorio (CABA, GBA e interior)',
     `- [Índice de sanatorios](${SITE_URL}/sanatorios): qué prepagas incluyen cada sanatorio y desde qué plan, según las cartillas oficiales`,
     `- [Swiss Medical Center](${SITE_URL}/swiss-medical-center): sedes, direcciones y especialidades de los centros médicos propios de Swiss Medical, según la cartilla oficial`,
+    `- [Odontología de Swiss Medical](${SITE_URL}/swiss-medical-center/odontologia): centros odontológicos, guardia odontológica y horarios, según la web oficial`,
     ...sanatoriosPublicables().map((s) => `- [${s.nombre}${s.ciudadNombre && !s.nombre.includes(s.ciudadNombre) ? ` (${s.ciudadNombre})` : ''}](${SITE_URL}/sanatorios/${s.slug}): ${prepagasEnSanatorio(s.slug).map((p) => p.desde ? `${p.prepagaNombre} desde ${p.desde.label}` : `${p.prepagaNombre} (guardia)`).join('; ')}`),
     '',
     '## Trámites',

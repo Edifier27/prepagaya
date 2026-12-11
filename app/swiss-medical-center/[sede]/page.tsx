@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SITE_URL } from '@/lib/utils'
 import { SEDES_SMC, SMC_FUENTE, SMC_ESPECIALIDADES_RELEVADAS, getSedeSMC, type SedeSMC } from '@/lib/data/swiss-medical-center'
+import { odontologiaDeSede } from '@/lib/data/swiss-medical-odontologia'
 import { BreadcrumbSchema } from '@/components/ui/BreadcrumbSchema'
 import { BotonCotizarArriba } from '@/components/ui/BotonCotizarArriba'
 import { ldJson } from '@/lib/jsonld'
@@ -145,6 +146,20 @@ export default async function SedeSMCPage({ params }: Props) {
             <Link href="/cartillas/swiss-medical" className="text-[#E8002D] hover:underline">cartilla de Swiss Medical por plan</Link>.
           </p>
         </section>
+
+        {(() => {
+          const odo = odontologiaDeSede(s.slug)
+          if (!odo) return null
+          return (
+            <section>
+              <h2 className="text-xl font-bold text-gray-900 mb-3">Odontología en {s.lugar}</h2>
+              <p className="text-gray-600 leading-relaxed">
+                Según la web de Swiss Medical, el {s.nombre} también tiene odontología, en {odo.direccion}: {odo.servicios.slice(0, 4).join(', ').toLowerCase()}{odo.servicios.length > 4 ? ' y más' : ''}. Atención: {odo.atencion.toLowerCase()}.{' '}
+                <Link href={`/swiss-medical-center/odontologia#${odo.id}`} className="text-[#E8002D] hover:underline">Centros odontológicos de Swiss Medical</Link>.
+              </p>
+            </section>
+          )
+        })()}
 
         {s.sanatorioCercano && (
           <section>

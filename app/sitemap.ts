@@ -145,6 +145,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/prepagas-con-sanatorios-propios/swiss-medical`, lastModified: new Date('2026-11-28').toISOString(), changeFrequency: 'monthly', priority: 0.8 },
     // 11-dic-2026: Swiss Medical Center, hub y una página por sede (cartilla oficial)
     { url: `${BASE}/swiss-medical-center`, lastModified: new Date('2026-12-11').toISOString(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/swiss-medical-center/odontologia`, lastModified: new Date('2026-12-11').toISOString(), changeFrequency: 'monthly', priority: 0.6 },
     ...SEDES_SMC.map((s) => ({ url: `${BASE}/swiss-medical-center/${s.slug}`, lastModified: new Date('2026-12-11').toISOString(), changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...INFORMES_PROVINCIA.map((p) => ({ url: `${BASE}/prensa/sueldo-para-cubrir-la-prepaga/${p.slug}`, lastModified: PRECIOS_UPDATE, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...sanatoriosPublicables().map((s) => ({
