@@ -25,6 +25,10 @@ export interface SMCOficial {
   /** Guardia médica, tal cual la página; null = no figura */
   guardia: string | null
   guardiaDetalle?: GrupoOficial[]
+  /** Página de donde sale el detalle de la guardia, si es otra */
+  guardiaUrl?: string
+  /** Aclaraciones textuales sobre la guardia (con su página) */
+  guardiaNotas?: { texto: string; url: string }[]
   especialidades: string[]
   /** Otros grupos de especialidades (ej. neurológicas de Los Arcos) */
   especialidadesExtra?: GrupoOficial[]
@@ -49,8 +53,14 @@ export const SMC_OFICIAL: Record<string, SMCOficial> = {
     turnosOnline: true,
     guardia: 'Guardia y atención de urgencias las 24 horas',
     guardiaDetalle: [
-      { titulo: 'Las 24 horas, los 365 días del año', items: ['Clínica médica: Pueyrredón 1441, planta baja y subsuelo', 'Pediatría: Santa Fe 2479, 1° piso', 'Traumatología: Pueyrredón 1441, planta baja'] },
-      { titulo: 'Todos los días de 8 a 21 hs', items: ['Ginecología: Santa Fe 2479, 2° piso', 'Oftalmología: Pueyrredón 1443, 10° piso', 'Otorrinolaringología: Santa Fe 2479, 2° piso'] },
+      { titulo: 'Las 24 horas, los 365 días del año', items: ['Clínica médica: Pueyrredón 1441, planta baja y subsuelo', 'Pediatría: Santa Fe 2479, 1° piso', 'Ortopedia y traumatología: Pueyrredón 1441, planta baja'] },
+      { titulo: 'Todos los días de 8 a 21 hs', items: ['Ginecología: Santa Fe 2479, 2° piso', 'Oftalmología: Pueyrredón 1443, 10° piso (la página de oftalmología dice pisos 10 y 11)', 'Otorrinolaringología: Santa Fe 2479, 2° piso'] },
+    ],
+    guardiaUrl: `${BASE}/emergencias.php`,
+    guardiaNotas: [
+      { texto: 'En el servicio de guardia no se realizan recetas de medicamentos de uso habitual.', url: `${BASE}/preguntas_frecuentes.php` },
+      { texto: 'No se hacen aplicaciones en guardia (por ejemplo, vacunas que trae el paciente).', url: `${BASE}/preguntas_frecuentes.php` },
+      { texto: 'Los turnos se dan únicamente por la central de turnos 0810-333-8876, no en la recepción de la guardia.', url: `${BASE}/preguntas_frecuentes.php` },
     ],
     especialidades: ['Cardiología', 'Cirugía general', 'Clínica médica', 'Dermatología', 'Diabetología', 'Endocrinología', 'Gastroenterología', 'Ginecología', 'Hematología', 'Infectología', 'Nefrología', 'Neumonología', 'Neurología', 'Nutrición', 'Obstetricia', 'Oftalmología', 'Ortopedia y traumatología', 'Otorrinolaringología', 'Reumatología', 'Urología', 'Cirugía plástica reparadora', 'Cirugía de cabeza y cuello', 'Neurocirugía'],
     estudios: ['OCT', 'IOL Master', 'Campo visual', 'Ecografía', 'Ecometría', 'PAM', 'Recuento endotelial', 'YAG láser', 'Láser argón', 'Topografía', 'Paquimetría', 'Pentacam', 'Ecocardiografía', 'Ecocardiografía pediátrica', 'Ecografía doppler', 'Ecografía doppler pediátrica', 'Ecografía general', 'Ecografía general pediátrica', 'Ecografía tridimensional', 'Laboratorio de análisis clínicos', 'Monitoreo fetal', 'Radiología simple y contrastada', 'Resonancia magnética nuclear', 'Tomografía axial computada'],
@@ -65,7 +75,9 @@ export const SMC_OFICIAL: Record<string, SMCOficial> = {
     guardia: null,
     especialidades: ['Medicina del deporte', 'Neumonología', 'Endocrinología', 'Nutrición', 'Reumatología', 'Traumatología'],
     estudios: ['Resonancia magnética nuclear'],
-    aviso: 'La página de la sede 25 de Mayo figura en el menú de la web de Swiss pero da error (no existe): sus datos salen solo de la cartilla oficial.',
+    // 12-dic: el link del menú (microcentro.php) da 404, pero la página existe en
+    // microcentro_25_de_mayo.php. Falta relevarla.
+    aviso: 'De la sede 25 de Mayo publicamos solo lo que dice la cartilla oficial (dirección y teléfono): el link a su página en el menú de la web de Swiss está roto.',
   },
   'barrio-parque': {
     url: `${BASE}/barrio_parque.php`,

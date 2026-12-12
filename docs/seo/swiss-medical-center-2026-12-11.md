@@ -179,6 +179,19 @@ Cuando vuelva, se pega la respuesta en el chat y armo las páginas en el orden d
 - **Discrepancias, aclaradas en cada página:**
   - Recoleta es un centro pediátrico. La web lo ubica en Junín 1191 y la cartilla, en Larrea 1177.
   - Almagro dice "solamente atención para ART", pero la cartilla lo lista para los planes SMG. Darío confirmó el 12-dic, como asesor oficial, que atiende socios también: la página lo dice así, citando al asesor.
-  - Microcentro sede 25 de Mayo: su página da error. Se muestran los datos de la sede Sarmiento.
+  - Microcentro sede 25 de Mayo: el link del menú da 404, pero la página existe en `microcentro_25_de_mayo.php` (visto el 12-dic). Falta relevarla. Mientras tanto, se muestran los datos de la sede Sarmiento.
   - Alto Avellaneda y Tortuguitas no están en el menú de la web. Siguen con los datos de la cartilla y un aviso.
   - Neuquén y Los Arcos dan dos horarios distintos en la misma página (imágenes, vacunatorio y laboratorio).
+
+## 11. Emergencias y urgencias (12-dic)
+
+Darío revisó con Claude in Chrome las 35 páginas internas del sitio de los centros (`emergencias.php` y todo lo que enlaza el menú). El prompt está en `docs/seo/prompt-chrome-swiss-emergencias.md`.
+
+- **La única guardia médica es la de Barrio Norte**, la misma que ya publicábamos. Las otras guardias son 4 odontológicas (Charcas, Caballito, Neuquén y Salta), que ya están en `/swiss-medical-center/odontologia`.
+- **El sitio no publica ningún número de emergencias**, ni de ambulancia, médico a domicilio o WhatsApp. No lo agregamos de otra fuente.
+- **Qué se sumó a Barrio Norte:**
+  - la fuente `emergencias.php`;
+  - "Qué no se hace en la guardia": recetas de medicación habitual y aplicaciones, y que los turnos van solo por la central (`preguntas_frecuentes.php`);
+  - la diferencia de pisos de Oftalmología (10° o 10 y 11).
+- **No hace falta otra página.** "Guardia swiss medical" ya la cubre `/guardias-cerca`, y Barrio Norte la cubre su propia sede. Una página de emergencias de Swiss no tendría datos propios y competiría con las dos.
+- **Pendiente:** relevar `microcentro_25_de_mayo.php`.
