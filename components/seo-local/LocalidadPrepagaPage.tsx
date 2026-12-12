@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { linkCartillaZona } from '@/lib/data/cartilla-zonas'
 import { CartillaOficialLink } from '@/components/cartillas/CartillaOficialLink'
 import { SucursalesBloque } from './SucursalesBloque'
+import { SedesSMCBloque, sedesSMCEnLugar } from './SedesSMCBloque'
 import { TelefonosMarca } from './TelefonosMarca'
 import { metaMarcaLugar } from '@/lib/seo/marca-lugar'
 import { sucursalesEnLocalidad } from '@/lib/data/sucursales'
@@ -141,6 +142,7 @@ export function LocalidadPrepagaPage({ prov, loc, pz }: { prov: ProvinciaSEO; lo
         </header>
 
         <SucursalesBloque prepagaSlug={pz.slug} prepagaNombre={pz.nombre} lugar={corto} sucursales={sucursalesEnLocalidad(pz.slug, prov, loc, provinciasSEO)} />
+        <SedesSMCBloque lugar={corto} sedes={sedesSMCEnLugar(pz.slug, prov.slug, loc.slug)} />
         <TelefonosMarca prepagaSlug={pz.slug} prepagaNombre={pz.nombre} />
 
         {/* Link al silo de cartillas (datos oficiales por zona), si la prepaga lo tiene */}
