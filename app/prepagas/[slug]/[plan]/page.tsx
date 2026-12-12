@@ -482,6 +482,26 @@ const META_PLAN_PROPIA: Record<string, { titulo: string; descripcion: string }> 
 
 // Planes donde se busca más el precio que la cartilla (Search Console, ago-oct 2026): ahí la tabla de
 // precio por edad va primero. En el resto va primero la cartilla de tu zona.
+// Preguntas propias de un plan (12-dic-2026): lo único del post /blog/osde-plan-flux-que-es, que se consolidó acá con
+// un 308. "osde flux" (2.761 impresiones, posición 8,7) se repartía entre el post y esta página; desde el 27-nov Google
+// seguía mandando más visitas al post (Vercel). Fuentes: osde.com.ar/planes/flux y Cadena 3 (6-oct-2025).
+const FAQS_PLAN_PROPIAS: Record<string, { q: string; a: string }[]> = {
+  'osde/flux': [
+    {
+      q: '¿El Plan Flux de OSDE es solo para menores de 35 años?',
+      a: 'OSDE lo diseñó para personas de 18 a 35 años, pero su página oficial no fija una edad máxima para contratarlo. Según la prensa (Cadena 3, octubre de 2025) puede contratarlo cualquier persona, y algunos beneficios son solo para quienes tienen entre 18 y 35: ortodoncia, placa miorrelajante, óptica superadora y un beneficio a elección. Confirmá la edad y los beneficios al cotizar.',
+    },
+    {
+      q: '¿Qué tiene el Plan Flux que no tiene el 210?',
+      a: 'Los anticonceptivos al 100% no son una diferencia: OSDE los cubre así en todos sus planes. Lo que el Flux destaca en su página oficial y no figura en las fichas del 210 es la psicología sin tope de sesiones, la ortodoncia y la placa de descanso, los lentes recetados, la kinesiología, el chequeo anual, la asistencia al viajero en países limítrofes y la membresía de un año. Que no figure en la ficha del 210 no prueba que el 210 no lo cubra: la comparación punto por punto está en "OSDE Flux vs 210".',
+    },
+    {
+      q: '¿Conviene el Plan Flux o el 310 de OSDE?',
+      a: 'El 310 tiene una cobertura más amplia en general (por ejemplo, el Hospital Alemán en cartilla). El Flux tiene ventajas puntuales para jóvenes: la más fuerte es la psicología sin tope de sesiones. La prensa informó que la psicología del Flux lleva copago: pedí el monto al cotizar. Como OSDE no publica el precio del Flux, lo que se puede comparar de verdad es la cuota que te coticen: pedila junto a la del 210 y la del 310.',
+    },
+  ],
+}
+
 const PRIMERO_PRECIO: Record<string, string[]> = { osde: ['210', '310', '410', '510', 'flux'], 'sancor-salud': ['plan-3000', 'plan-3000-gen'] }
 
 export default async function PlanPage({ params, searchParams }: Props) {
@@ -579,7 +599,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
   }
   // Una sola pregunta de precio (25-sep-2026): si hay cuadro oficial por edad,
   // la de "precio a los 30 años" sobra.
-  const faqs = [faqResumenPlan(resumen), ...(seo?.faqs ?? []), ...buildPlanFAQs(plan, prep).filter((f) => !(seo?.escala && f.q.startsWith('¿Cuánto cuesta el')))]
+  const faqs = [faqResumenPlan(resumen), ...(FAQS_PLAN_PROPIAS[`${prep.slug}/${plan.slug}`] ?? []), ...(seo?.faqs ?? []), ...buildPlanFAQs(plan, prep).filter((f) => !(seo?.escala && f.q.startsWith('¿Cuánto cuesta el')))]
   // "¿Qué incluye la cartilla de [prepaga] [plan]?" (29-sep-2026): es la
   // pregunta que Google muestra en "la gente también pregunta" para este tipo
   // de búsqueda — solo se agrega cuando hay cartilla oficial real para
@@ -834,8 +854,8 @@ export default async function PlanPage({ params, searchParams }: Props) {
             <div className="mb-5">
               <p className="text-gray-800 leading-relaxed">
                 El {prep.nombre} {codigoPlan(plan)} cuesta <strong>desde {formatPrecio(escalaArriba.rangos[0].precio)} por mes</strong> (hasta los {escalaArriba.rangos[0].hasta} años)
-                {precioA30 ? <> y <strong>{formatPrecio(precioA30)}</strong> a los 30</>: null}, {plan.copago ? 'con copago' : 'sin copago'}.
-                {' '}Es la lista oficial de {periodoTextoDe(prep.slug).toLowerCase()} que {prep.nombre} declara ante la Superintendencia de Servicios de Salud ({escalaArriba.region}, contratación directa, IVA incluido, por persona).
+                {precioA30 && precioA30 !== escalaArriba.rangos[0].precio ? <> y <strong>{formatPrecio(precioA30)}</strong> a los 30</>: null}, {plan.copago ? 'con copago' : 'sin copago'}.
+                {' '}Es la lista oficial de {periodoTextoDe(prep.slug).toLowerCase()} que {prep.nombre} declara ante la Superintendencia de Servicios de Salud ({regionTexto(escalaArriba.region)}, contratación directa, IVA incluido, por persona).
               </p>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
                 <a href="#precio-por-edad" className="text-[#E8002D] hover:underline">Precio del {codigoPlan(plan)} por edad ↓</a>
