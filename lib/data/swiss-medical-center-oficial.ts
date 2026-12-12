@@ -105,8 +105,8 @@ export const SMC_OFICIAL: Record<string, SMCOficial> = {
     guardia: null,
     especialidades: ['Cardiología', 'Cirugía cardiovascular periférica', 'Cirugía general', 'Cirugía torácica', 'Clínica médica', 'Dermatología', 'Endocrinología', 'Gastroenterología', 'Infectología', 'Neumonología', 'Neurología', 'Reumatología', 'Traumatología'],
     estudios: ['Radiología', 'Resonancia'],
-    nota: 'La página del centro dice "SOLAMENTE ATENCIÓN PARA ART".',
-    aviso: 'La cartilla oficial de la prepaga sí lo lista para los planes SMG, y la página igual ofrece turnos online para asociados. Confirmá en la central de turnos antes de ir.',
+    // Darío (asesor oficial, 12-dic-2026): atiende socios, no solo ART.
+    nota: 'Atiende a socios de Swiss Medical y también pacientes de ART, según nuestro asesor oficial de Swiss Medical, y figura en la cartilla de los planes SMG. Ojo: la página del centro dice "solamente atención para ART", pero eso no aplica a los socios.',
   },
   berazategui: {
     url: `${BASE}/berazategui.php`,

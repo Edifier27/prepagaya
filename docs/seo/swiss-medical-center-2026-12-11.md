@@ -178,7 +178,7 @@ Cuando vuelva, se pega la respuesta en el chat y armo las páginas en el orden d
 - **Sede nueva: `/swiss-medical-center/neuquen`** (Fotheringham 155, turnos al (0299) 443-4730). No está en la cartilla que relevamos, así que la página dice que hay que confirmar el plan. Su odontología ya figuraba en la página de odontología, y ahora enlaza a la sede.
 - **Discrepancias, aclaradas en cada página:**
   - Recoleta es un centro pediátrico. La web lo ubica en Junín 1191 y la cartilla, en Larrea 1177.
-  - Almagro dice "solamente atención para ART", pero la cartilla lo lista para los planes SMG. Se muestran las dos fuentes y se pide confirmar.
+  - Almagro dice "solamente atención para ART", pero la cartilla lo lista para los planes SMG. Darío confirmó el 12-dic, como asesor oficial, que atiende socios también: la página lo dice así, citando al asesor.
   - Microcentro sede 25 de Mayo: su página da error. Se muestran los datos de la sede Sarmiento.
   - Alto Avellaneda y Tortuguitas no están en el menú de la web. Siguen con los datos de la cartilla y un aviso.
   - Neuquén y Los Arcos dan dos horarios distintos en la misma página (imágenes, vacunatorio y laboratorio).
