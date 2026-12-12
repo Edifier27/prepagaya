@@ -172,7 +172,7 @@ export default async function SedeSMCPage({ params }: Props) {
                         {u.tel ?? '—'}
                         {(o ? o.turnosOnline : u.turnoDigital) && <span className="block text-xs text-gray-500">{o ? 'Turnos online' : 'Turno digital'}</span>}
                       </td>
-                      <td className="px-3 py-2 text-gray-700">{horario ?? (o ? 'Su página da error en la web de Swiss' : '—')}</td>
+                      <td className="px-3 py-2 text-gray-700">{horario ?? (o ? 'Sin dato: confirmalo en la central' : '—')}</td>
                     </tr>
                   )
                 })}
@@ -184,7 +184,10 @@ export default async function SedeSMCPage({ params }: Props) {
         {o?.guardiaDetalle && (
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">Guardia del {s.nombre}</h2>
-            <p className="text-gray-600 leading-relaxed mb-4">Es el único Swiss Medical Center con guardia médica. Según su página oficial:</p>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Es el único Swiss Medical Center con guardia médica: la web de Swiss no nombra guardia en ningún otro centro. Según su{' '}
+              <a href={o.guardiaUrl ?? o.url} target="_blank" rel="noopener noreferrer" className="text-[#E8002D] hover:underline">página oficial de emergencias y urgencias</a>:
+            </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {o.guardiaDetalle.map((g) => (
                 <div key={g.titulo} className="rounded-xl border border-gray-200 p-4">
@@ -195,6 +198,17 @@ export default async function SedeSMCPage({ params }: Props) {
                 </div>
               ))}
             </div>
+            {o.guardiaNotas && o.guardiaNotas.length > 0 && (
+              <>
+                <h3 className="font-semibold text-gray-900 mt-5 mb-2">Qué no se hace en la guardia</h3>
+                <ul className="text-sm text-gray-700 space-y-1 list-disc pl-5">
+                  {o.guardiaNotas.map((n) => <li key={n.texto}>{n.texto}</li>)}
+                </ul>
+                <p className="text-xs text-gray-400 mt-2">
+                  Fuente: <a href={o.guardiaNotas[0].url} target="_blank" rel="noopener noreferrer" className="underline">preguntas frecuentes de los Swiss Medical Center</a>, consultadas el 12 de diciembre de 2026.
+                </p>
+              </>
+            )}
           </section>
         )}
 
