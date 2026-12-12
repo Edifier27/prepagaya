@@ -6,7 +6,7 @@ Pedido de Darío (12-dic): investigar qué busca la gente de Swiss Medical, Sanc
 
 1. **El problema no es el título, es la posición.** Las búsquedas de compra de las tres marcas están en la posición 6 a 10, con CTR menor al 1%. Los títulos ya tienen precio y fecha. Lo que mueve el CTR es subir al top 3, con contenido y enlaces internos hacia la página dueña.
 2. **La veta más grande sin explotar es "[plan] precio"** (OSDE 210, Flux, 410; Sancor 1000 y 3000; SMG20): son más de 10.000 impresiones en 3 meses en la posición 7 a 9. Hay que esperar al **21-dic** porque la mitad son páginas en prueba de título.
-3. **"Cotizar [marca]" no tiene página dueña.** "osde cotizar" se busca 880 veces por mes (Planner) y nosotros aparecemos 74 veces en 3 meses, en la posición 9,4. "cotizar prepaga online" está en la posición 22,8.
+3. **"Cotizar [marca]" ya es de la ficha** (H2 "Cotizador de [marca]" y su pregunta, desde octubre), pero está lejos: "osde cotizar" se busca 880 veces por mes (Planner) y aparecemos 74 veces en 3 meses, en la posición 9,4. "cotizar prepaga online" está en la posición 22,8.
 4. **Rankings ya rinden y crecen** (/ranking y /obras-sociales/mejores duplicaron visitas). Falta "prepagas económicas" (posición 15) y las variantes "mejor prepaga para…".
 5. **Marca + ciudad** tiene mucho volumen (osde rosario 3.693 impresiones), pero quien busca eso quiere la sucursal. Ya la mostramos; hoy sumé los Swiss Medical Center a esas páginas.
 
@@ -72,7 +72,7 @@ Pedido de Darío (12-dic): investigar qué busca la gente de Swiss Medical, Sanc
 
 | Grupo | Ejemplos | Intención | Página dueña hoy |
 |---|---|---|---|
-| Cotizar | "osde cotizar", "osde cotización", "cotizar plan 210", "swiss medical cotizar online", "sancor salud cotizar" | Compra | **Ninguna** |
+| Cotizar | "osde cotizar", "osde cotización", "cotizar plan 210", "swiss medical cotizar online", "sancor salud cotizar" | Compra | La ficha de la marca (sección "Cotizador") |
 | Cuánto sale | "osde cuanto sale por mes", "cuanto cuesta swiss medical", "sancor salud cuanto sale" | Compra | Ficha de la marca y del plan |
 | Para quién | "[marca] para jubilados / jovenes / monotributistas" | Compra | /para/adultos-mayores, /comparativas/osde-vs-swiss-medical-para-jubilados, monotributo |
 | Clínicas | "[marca] clinicas zona sur / norte / oeste / caba", "que clinicas cubre", "sanatorios propios" | Compra o socio | /cartillas/[marca]/[zona], /prepagas-con-sanatorios-propios |
@@ -111,20 +111,37 @@ Pedido de Darío (12-dic): investigar qué busca la gente de Swiss Medical, Sanc
   - Bloque "Swiss Medical Center en [lugar]", debajo de las sucursales, con dirección y link a la ficha de cada centro.
   - Search Console: "swiss medical neuquen" tenía 1.691 impresiones en la posición 9,3.
 
-## Plan por prioridad
+### Segunda tanda (12-dic, Darío: "avanzá con todo y cuidá la canibalización")
+
+| # | Qué | Dónde | Por qué |
+|---|---|---|---|
+| 1 | Precio arriba de todo ("cuesta desde $X por mes…", lista oficial con fecha) y H1 "precio y qué cubre" | Los 10 planes de Sancor (F700, F800, 1000, 1500, 3000, 3500, 4000, 4500, 5000, 6000) | El mismo bloque llevó a OSDE 210 de 134 a 317 visitas desde Google en 4 semanas. La ficha de Sancor suma enlaces "precio del Sancor Salud 1000…" a cada plan |
+| 2 | **Consolidación**: `/blog/osde-plan-flux-que-es` → 308 a `/prepagas/osde/flux` | Ficha del Flux, con 3 preguntas nuevas sacadas del post (edad, qué tiene que no tiene el 210, Flux o 310) | "osde flux" (2.761 impresiones, posición 8,7) se repartía entre el post (11.943 impresiones) y la ficha (2.177). Desde el 27-nov Google seguía mandando más visitas al post (9 a 11 por semana) que a la ficha (2 a 7) |
+| 3 | **Consolidación**: `/blog/mejor-prepaga-precio-calidad-argentina-2026` → 308 a `/prepagas-economicas` | — | Competía por "prepaga buena y barata / precio calidad" con precios de julio; /prepagas-economicas tiene la respuesta con precios oficiales del mes |
+| 4 | Una pregunta por marca: "¿Cuánto cuesta OSDE para jubilados?", "¿…Swiss Medical para mayores de 65?", "¿…Sancor Salud para jubilados?" | /para/adultos-mayores | Precio a los 60 y 65 del plan más económico y del más elegido, con fuente. "cuanto cuesta osde para jubilados" estaba en la posición 5,3 |
+| 5 | **Corrección**: la pregunta "¿Cuánto cuesta OSDE / Sancor?" decía "cotizando online tenés 15% OFF" | Fichas de OSDE y Sancor (y el resto de las marcas) | El 15% OFF es solo de Swiss. En Swiss el texto no cambia |
+
+**Lo que revisé y no hacía falta tocar:**
+- "Cotizar [marca]": la ficha ya tiene el H2 "Cotizador de [marca]" y la pregunta "¿Cómo cotizar [marca] online?" desde octubre. **No hace falta una URL nueva**; el problema es la posición, igual que en precio.
+- /prepagas-economicas ya responde arriba con la más barata y el ranking por precio oficial. La guía vieja ya redirige desde el 20-oct (en Search Console todavía aparece por la ventana de 3 meses).
+- Fichas de sanatorio: ya tienen "lo encontrás en estos planes" arriba y la tabla "desde qué plan lo cubre cada prepaga".
+- Jubilados: la tabla a los 55, 60 y 65 ya existe. No se agrega 70: según el asesor, el ingreso es hasta los 66.
+- "[marca] clínicas zona sur/norte": casi no aparece en Search Console (menos de 50 impresiones). Sin volumen no cambio títulos.
+
+**Bloqueado:**
+- OSDE Flux: no está en los cuadros de la SSSalud, así que no hay precio oficial para poner arriba.
+- El pie de página todavía enlaza al post de Flux (redirige bien). Se cambia después del 21-dic, porque el pie también aparece en las 7 páginas en prueba.
+
+## Plan por prioridad (lo que queda)
 
 | # | Búsquedas | URL dueña | Qué hacer | Cuándo |
 |---|---|---|---|---|
-| 1 | "[plan] precio" y "cuanto sale [plan] por mes": OSDE 210, 310, 410, SMG20, ficha de Swiss | Las páginas de plan | Bloque "cuánto sale por mes" arriba de todo: precio a 30, 40 y 60 años y grupo familiar, con la fuente y la fecha del cuadro. Enlaces desde las comparativas con el texto "OSDE 210 precio" | **Después del 21-dic** (están en prueba) |
-| 2 | OSDE Flux y planes de Sancor (1000, 1500, 3000): 5.300 impresiones en la posición 8 a 9 | /prepagas/osde/flux y las páginas de plan de Sancor | Lo mismo del punto 1 | **Ya** |
-| 3 | "cotizar [marca]", "[marca] cotización online", "cotizar prepaga online" (880/mes OSDE; nosotros en la posición 9 a 23) | Hoy ninguna | Decidir: **sección "Cotizar [marca] online" en cada ficha** (sin URL nueva, sin canibalizar) o una URL /cotizar/[marca]. Recomiendo empezar por la sección en la ficha: es el cambio más chico | OSDE 210 y Swiss después del 21-dic; ficha de OSDE y de Sancor ya |
-| 4 | Rankings: "mejor prepaga para embarazadas / jubilados / monotributistas", "ranking por cantidad de afiliados", "prepaga barata y buena" | /ranking (en prueba) y /para/* | Enlazar desde /ranking a cada /para/* con el texto que se busca; tabla "por cantidad de afiliados" con el dato de la SSSalud | Después del 21-dic para /ranking; /para/* ya |
-| 5 | "prepagas economicas" (401 impresiones, posición 15) | /prepagas-economicas | Respuesta directa arriba (las 5 más baratas a 30 años con precio y fecha) y enlaces desde las fichas con ese texto | Ya |
-| 6 | Jubilados por marca: "cuanto cuesta osde para jubilados" (182, posición 5,3), "swiss medical para mayores de 65" | /para/adultos-mayores y la comparativa OSDE vs Swiss | Tabla de precio a 65 y 70 años de cada marca, con fuente | Ya |
-| 7 | Clínicas por zona: "[marca] clinicas zona sur / norte / oeste" | /cartillas/[marca]/[zona] | Probar "clínicas" en el título de 2 o 3 zonas y medir a las 3 semanas (ojo con el largo) | Ya, como prueba chica |
-| 8 | Sanatorio + plan: "osde hospital italiano 210" | La ficha del sanatorio | Tabla "qué planes lo cubren" arriba, con enlace a cada plan | Ya |
-| 9 | Reintegros de OSDE y Sancor | /coberturas/reintegros/[marca] | Solo con fuente oficial; hoy no la tenemos para Sancor | Bloqueado: falta la fuente |
-| 10 | La Pampa y San Luis | Páginas de marca + provincia | Pendiente (tarea 9) | Después del 21-dic |
+| 1 | "[plan] precio" y "cuanto sale [plan] por mes": OSDE 410 y 510, SMG20, ficha de Swiss | Las páginas de plan | El mismo bloque de precio arriba (OSDE 210 y 310 ya lo tienen) y enlaces desde las comparativas con el texto "OSDE 410 precio" | **Después del 21-dic** (están en prueba) |
+| 2 | Rankings: "mejor prepaga para embarazadas / jubilados / monotributistas", "ranking por cantidad de afiliados", "prepaga barata y buena" | /ranking (en prueba) y /para/* | Enlazar desde /ranking a cada /para/* con el texto que se busca; tabla "por cantidad de afiliados" con el dato de la SSSalud | Después del 21-dic |
+| 3 | Pie de página: enlace al Flux | Todo el sitio | Apuntar a /prepagas/osde/flux | Después del 21-dic |
+| 4 | Reintegros de OSDE y Sancor | /coberturas/reintegros/[marca] | Solo con fuente oficial; hoy no la tenemos para Sancor | Bloqueado: falta la fuente |
+| 5 | La Pampa y San Luis | Páginas de marca + provincia | Pendiente (tarea 9) | Después del 21-dic |
+| 6 | Medir | Search Console | Sancor por plan, Flux y adultos mayores a las 2-4 semanas (fines de diciembre y mediados de enero) | Con el export nuevo |
 
 **No conviene apuntar a:**
 - "osde empresas" (8.100/mes): es el portal de empresas de OSDE.
@@ -140,4 +157,3 @@ Pedido de Darío (12-dic): investigar qué busca la gente de Swiss Medical, Sanc
 2. **Volúmenes**, para ordenar los puntos 3 a 8 con números y no a ojo. Cualquiera de estas dos:
    - el Planner de Google Ads (o conectarlo en Supermetrics);
    - Ahrefs Lite.
-3. **Decidir el punto 3**: ¿sección "Cotizar online" en cada ficha (recomendado) o URL nueva por marca?

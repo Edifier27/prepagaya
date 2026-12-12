@@ -293,8 +293,8 @@ function buildFAQs(prep: Prepaga, precioMin: number, precioMax: number, planEstr
       // Con números (26-sep-2026): "osde planes precios 2026" y "valores
       // planes 2026" rankean ~10; la respuesta tiene que dar el rango.
       a: planMasBarato.slug === planMasCaro.slug
-        ? `El precio de lista de ${planMasBarato.nombre} es ${formatPrecio(precioMin)} por mes para una persona de 30 años (${periodoTextoDe(prep.slug).toLowerCase()}). El valor exacto depende de tu edad y zona; cotizando online tenés 15% OFF.`
-        : `Precio de lista para una persona de 30 años en ${periodoTextoDe(prep.slug).toLowerCase()}: desde ${formatPrecio(precioMin)} por mes (${planMasBarato.nombre}) hasta ${formatPrecio(precioMax)} (${planMasCaro.nombre})${nivelMin !== nivelMax ? `, de nivel de precio ${nivelMin} a ${nivelMax}` : ''}. El valor exacto depende de tu edad y zona; cotizando online tenés 15% OFF.`,
+        ? `El precio de lista de ${planMasBarato.nombre} es ${formatPrecio(precioMin)} por mes para una persona de 30 años (${periodoTextoDe(prep.slug).toLowerCase()}). El valor exacto depende de tu edad y zona${prep.slug === 'swiss-medical' ? '; cotizando online tenés 15% OFF' : ': cotizalo gratis online'}.`
+        : `Precio de lista para una persona de 30 años en ${periodoTextoDe(prep.slug).toLowerCase()}: desde ${formatPrecio(precioMin)} por mes (${planMasBarato.nombre}) hasta ${formatPrecio(precioMax)} (${planMasCaro.nombre})${nivelMin !== nivelMax ? `, de nivel de precio ${nivelMin} a ${nivelMax}` : ''}. El valor exacto depende de tu edad y zona${prep.slug === 'swiss-medical' ? '; cotizando online tenés 15% OFF' : ': cotizalo gratis online'}.`,
     },
     {
       // "cotizar osde", "osde cotizador", "cotizacion osde": ~10 consultas

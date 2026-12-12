@@ -56,6 +56,28 @@ export function faqPreciosMayores(): { q: string; a: string } {
   }
 }
 
+// Una respuesta por marca (12-dic-2026): se busca con la marca ("cuanto cuesta osde para jubilados", 182 impresiones en
+// la posición 5,3; "swiss medical para mayores de 65"). Mismos datos que la tabla: el plan más económico y el más elegido.
+const PREGUNTA_MARCA: Record<string, string> = {
+  osde: '¿Cuánto cuesta OSDE para jubilados?',
+  'swiss-medical': '¿Cuánto cuesta Swiss Medical para mayores de 65?',
+  'sancor-salud': '¿Cuánto cuesta Sancor Salud para jubilados?',
+}
+
+export function faqsMarcasMayores(): { q: string; a: string }[] {
+  return Object.entries(PREGUNTA_MARCA).flatMap(([slug, q]) => {
+    const planes = planesDe(slug)
+    if (planes.length === 0) return []
+    const elegidos = [planes[0], planes.find((x) => x.pl.destacado && x.pl.slug !== planes[0].pl.slug)].filter((x) => x !== undefined)
+    const prep = planes[0].prep
+    const detalle = elegidos.map((x) => `el ${nombreCorto(prep.nombre, x.pl.nombre)} sale ${formatPrecio(x.precios[1])} a los 60 y ${formatPrecio(x.precios[2])} a los 65`).join('; ')
+    return [{
+      q,
+      a: `Según la lista oficial de ${PRECIO_ACTUALIZADO.toLowerCase()} que ${prep.nombre} declara ante la Superintendencia de Servicios de Salud (CABA y GBA, por persona, contratación directa, IVA incluido), ${detalle}. Según nuestro asesor oficial, para afiliarte por primera vez tenés que tener 66 años o menos.${slug === 'swiss-medical' ? ' Cotizando online tenés 15% OFF sobre esos valores.' : ' Cotizalo gratis para tu edad y zona.'}`,
+    }]
+  })
+}
+
 export function PreciosMayores() {
   const datos = filas()
   if (datos.length === 0) return null

@@ -254,6 +254,10 @@ const nextConfig: NextConfig = {
         destination: "/guias/cuota-prepaga-aumento-inflacion",
         permanent: true,
       },
+      // Una intención = una URL (12-dic-2026, docs/seo/keywords-transaccionales-2026-12-12.md): el post de Flux competía
+      // con la ficha del plan por "osde flux" y el de precio-calidad, con /prepagas-economicas (que tiene precios oficiales).
+      { source: "/blog/osde-plan-flux-que-es", destination: "/prepagas/osde/flux", permanent: true },
+      { source: "/blog/mejor-prepaga-precio-calidad-argentina-2026", destination: "/prepagas-economicas", permanent: true },
       {
         source: "/guias/prepagas-economicas",
         destination: "/prepagas-economicas",

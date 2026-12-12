@@ -8,7 +8,7 @@ import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio } from '@/lib/data/prepagas'
 import { SITE_NAME, SITE_URL, formatPrecio, CONTENT_UPDATE, OG_IMAGE } from '@/lib/utils'
 import { PrepagaLogo } from '@/components/ui/PrepagaLogo'
 import { NivelPrecioBadge } from '@/components/ui/NivelPrecioBadge'
-import { PreciosMayores, faqPreciosMayores } from '@/components/perfiles/PreciosMayores'
+import { PreciosMayores, faqPreciosMayores, faqsMarcasMayores } from '@/components/perfiles/PreciosMayores'
 import { faqAporteMonotributo, faqEstudiante, faqFamilia, faqUniversitario } from '@/lib/perfiles-faq'
 import { ldJson } from '@/lib/jsonld'
 
@@ -90,7 +90,8 @@ export default async function PerfilPage({ params }: Props) {
   // Preguntas que se responden con datos oficiales (precios de la SSSalud,
   // cuadro de ARCA): van primeras y cambian solas con cada mes
   const faqDatos = FAQ_CON_DATOS[perf.slug]?.()
-  const faq = faqDatos ? [faqDatos, ...perf.faq] : perf.faq
+  const faqMarcas = perf.slug === 'adultos-mayores' ? faqsMarcasMayores() : []
+  const faq = [...(faqDatos ? [faqDatos] : []), ...faqMarcas, ...perf.faq]
 
   const jsonLd = [
     {

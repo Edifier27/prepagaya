@@ -55,7 +55,13 @@ export const PLANES_TITULO_CON_PLAN = ['swiss-medical/smg20']
  * Console al 7-nov: "osde 210 precio" en la posición 8,0 y "osde 310 precio" en la 8,5, con CTR < 1%).
  * Medir a las 2-4 semanas contra docs/seo/datos/gsc-2026-11-09.
  */
-export const PLANES_PRECIO_ARRIBA = ['osde/210', 'osde/310']
+export const PLANES_PRECIO_ARRIBA = [
+  'osde/210', 'osde/310',
+  // Sancor Salud (12-dic-2026, docs/seo/keywords-transaccionales-2026-12-12.md): "sancor plan 3000 precio" (posición 8,0),
+  // "plan 1000 precio" (8,5) y "sancor salud precios" (9,3), con CTR < 1%. OSDE 210 y 310 subieron de 134 a 317 y de 33 a
+  // 87 visitas desde Google en 4 semanas con este bloque. Flux no entra: no está en los cuadros de la SSSalud.
+  ...['f700', 'f800', 'plan-1000', 'plan-1500', 'plan-3000', 'plan-3500', 'plan-4000', 'plan-4500', 'plan-5000', 'plan-6000'].map((p) => `sancor-salud/${p}`),
+]
 
 /**
  * Fichas de prepaga donde la tabla de planes y precios va antes del aumento y que reciben enlaces internos con el
