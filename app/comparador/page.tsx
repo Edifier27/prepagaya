@@ -32,8 +32,9 @@ const TOTAL_PLANES = prepagasComparador.reduce((n, p) => n + p.planes.length, 0)
 // de cómo funciona el comparador y de los datos del sitio, nada inventado.
 const faqs = [
   {
-    q: '¿Cómo funciona el cotizador de prepagas?',
-    a: `Elegís tu zona, cargás la edad de cada integrante del grupo y te mostramos los planes de las prepagas con cobertura en tu provincia, con el precio de ${PRECIO_ACTUALIZADO} calculado para tu grupo. Después podés filtrar por coberturas, copago y presupuesto.`,
+    // Como se busca (12-dic-2026): "cotizar prepaga online" está en la posición 22,8 y "cotizar prepaga" en la 13,4
+    q: '¿Cómo cotizar una prepaga online?',
+    a: `En el cotizador de prepagas elegís tu zona, cargás la edad de cada integrante del grupo y te mostramos los planes de las prepagas con cobertura en tu provincia, con el precio de ${PRECIO_ACTUALIZADO} calculado para tu grupo. Después podés filtrar por coberturas, copago y presupuesto.`,
   },
   {
     q: '¿Qué prepagas compara?',

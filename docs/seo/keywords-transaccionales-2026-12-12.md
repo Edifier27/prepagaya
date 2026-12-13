@@ -121,6 +121,16 @@ Pedido de Darío (12-dic): investigar qué busca la gente de Swiss Medical, Sanc
 | 4 | Una pregunta por marca: "¿Cuánto cuesta OSDE para jubilados?", "¿…Swiss Medical para mayores de 65?", "¿…Sancor Salud para jubilados?" | /para/adultos-mayores | Precio a los 60 y 65 del plan más económico y del más elegido, con fuente. "cuanto cuesta osde para jubilados" estaba en la posición 5,3 |
 | 5 | **Corrección**: la pregunta "¿Cuánto cuesta OSDE / Sancor?" decía "cotizando online tenés 15% OFF" | Fichas de OSDE y Sancor (y el resto de las marcas) | El 15% OFF es solo de Swiss. En Swiss el texto no cambia |
 
+### "Cotizar prepaga online" (13-dic)
+
+- Búsqueda genérica, sin marca: "cotizar prepaga" se busca 210 veces por mes (Planner). En Search Console, "cotizar prepaga online" está en la posición 22,8, "cotizar prepaga" en la 13,4 y "cotizar prepagas" en la 8,6. Cuando aparecemos, el CTR es del 7 al 18%.
+- **La URL dueña es /comparador** (mapa de keywords del 24-sep: la home es "comparador de prepagas"). Ya tenía título y H1 con "Cotizá tu prepaga online", pero está en la posición 20,6.
+- **No se cambió la home**: competiría con /comparador y arriesga "comparador de prepagas" y "precios de prepagas".
+- Lo que se hizo:
+  - la pregunta de /comparador pasa a "¿Cómo cotizar una prepaga online?";
+  - enlaces con el texto "cotizá tu prepaga online" hacia /comparador desde la home (cambia solo el texto del enlace que ya existía), /precios y /prepagas-economicas.
+- Los 54 enlaces internos a /comparador eran botones ("Cotizar gratis"): ninguno decía lo que se busca.
+
 **Lo que revisé y no hacía falta tocar:**
 - "Cotizar [marca]": la ficha ya tiene el H2 "Cotizador de [marca]" y la pregunta "¿Cómo cotizar [marca] online?" desde octubre. **No hace falta una URL nueva**; el problema es la posición, igual que en precio.
 - /prepagas-economicas ya responde arriba con la más barata y el ranking por precio oficial. La guía vieja ya redirige desde el 20-oct (en Search Console todavía aparece por la ventana de 3 meses).

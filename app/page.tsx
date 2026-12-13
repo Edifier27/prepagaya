@@ -391,7 +391,7 @@ export default function HomePage(): React.ReactElement {
               </div>
             </details>
           )}
-          <p className="text-center text-xs text-gray-500 mt-6">¿Tu provincia no está? Estamos sumando todas las provincias — mientras tanto <Link href="/comparador" className="text-[#E8002D] font-semibold hover:underline">cotizá acá</Link> y te mostramos las prepagas de tu zona.</p>
+          <p className="text-center text-xs text-gray-500 mt-6">¿Tu provincia no está? Estamos sumando todas las provincias — mientras tanto <Link href="/comparador" className="text-[#E8002D] font-semibold hover:underline">cotizá tu prepaga online</Link> y te mostramos las prepagas de tu zona.</p>
         </div>
       </section>
 
