@@ -110,3 +110,26 @@ Las marcas de obra social tienen un volumen de marca enorme (planner de octubre:
 2. Con los volúmenes, se ordenan las prestaciones y se construyen las primeras 10.
 3. Medir en Search Console a las 2–4 semanas: impresiones de /coberturas/[prestacion] y clics a /cotizar.
 4. Si hay tiempo antes de febrero, hacer la 3.2 (viajes) para la temporada.
+
+## 6. Avance "viajes" (13-dic-2026)
+
+Publicado (PR #171 y #172):
+- /guias/prepaga-cobertura-en-brasil (nueva).
+- /coberturas/exterior: preguntas nuevas de Europa/EEUU, preexistencias y cómo usar la asistencia de OSDE/Sancor (fuente: Universal Assistance).
+- Título nuevo en /coberturas/exterior/swiss-medical.
+
+**Bloqueado por falta de dato oficial:**
+- /coberturas/exterior/osde y /coberturas/exterior/sancor-salud.
+  - Las páginas de Universal Assistance para socios no publican la cobertura plan por plan.
+  - Los PDF de términos de OSDE (dic-24 y abr-25) dan 404.
+- Guía de Europa: "¿es obligatorio el seguro de 30.000 euros?". Hay que citar el Código de Visados y el Código de Fronteras Schengen en EUR-Lex. Ese sitio no está habilitado y las fuentes comerciales se contradicen.
+- Mounjaro, Wegovy y tirzepatida en la guía del Ozempic: falta la fuente (ANMAT, listado de diabetes del PMO).
+
+**Lo que tiene que pasar Darío (como asesor) para las páginas de OSDE y Sancor:**
+
+| Prepaga | Plan | ¿Limítrofes o mundial? | Días por viaje | Tope por evento | ¿Hay que registrar el viaje? ¿Dónde? | Edad máxima / preexistencias |
+|---|---|---|---|---|---|---|
+| OSDE | Neo, 210, 310, 410, 450, 510 | | | | | |
+| Sancor Salud | 1000, 1500, 3000, 3500, 4000, 4500, 5000, 6000 | | | | | |
+
+Con eso se cargan en `lib/data/coberturas-marca.ts` (tema `exterior`), con la fuente "según nuestro asesor oficial". Las páginas se generan solas, y la tabla de las guías de Brasil y Uruguay se actualiza.
