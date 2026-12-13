@@ -17,7 +17,7 @@ const MARCA_TEXTO: Record<NonNullable<CentroCartilla['marca']>, string> = {
   'solo-cartilla': 'Internación con profesionales de cartilla exclusivamente',
 }
 
-function telHref(tel: string): string | null {
+export function telHref(tel: string): string | null {
   const primero = tel.match(/(\(?0?\d{2,4}\)?[\s-]?)?\d{2,4}[\s-]?\d{4}/)
   if (!primero) return null
   const digitos = primero[0].replace(/\D/g, '')
