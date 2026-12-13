@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { aumentos2026, aumentoAcumulado, AUMENTOS_OFICIALES, ultimoMesOficial, mesesArchivoAumentos } from '@/lib/data/aumentos'
+import { AUMENTOS_OFICIALES, ultimoMesOficial, slugMesAumento, mesesArchivoAumentos } from '@/lib/data/aumentos'
 import { prepagas, PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
 import { formatPrecio, SITE_NAME, SITE_URL, PRECIOS_UPDATE } from '@/lib/utils'
 import { extremosA30 } from '@/lib/precios/resumen'
@@ -9,9 +9,21 @@ import { AvisoAumento } from '@/components/aumentos/AvisoAumento'
 import { ldJson } from '@/lib/jsonld'
 import { BotonCotizarArriba } from '@/components/ui/BotonCotizarArriba'
 
-const acumulado = aumentoAcumulado()
-const ultimoConfirmado = [...aumentos2026].reverse().find((a) => !a.esProyeccion)!
-const proyeccion = aumentos2026.find((a) => a.esProyeccion)
+// 13-dic-2026: toda la página sale del dato oficial (cuadros tarifarios
+// SSSalud). Antes la serie, el acumulado y la "proyección" salían de una
+// lista cargada a mano que llegaba a agosto y no coincidía con el oficial.
+const fmt = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 })
+const serie = Object.entries(AUMENTOS_OFICIALES.meses)
+  .filter(([periodo]) => periodo.startsWith('2026'))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([periodo, m]) => ({ periodo, label: m.label, promedio: m.promedio }))
+const acumulado = Math.round((serie.reduce((f, m) => f * (1 + m.promedio / 100), 1) - 1) * 1000) / 10
+// Acumulado del año hasta cada mes (para la tabla)
+const acumuladoHasta = serie.map((_, i) => Math.round((serie.slice(0, i + 1).reduce((f, m) => f * (1 + m.promedio / 100), 1) - 1) * 1000) / 10)
+const ultimoConfirmado = serie[serie.length - 1]
+const mesUltimo = ultimoConfirmado.label.split(' ')[0].toLowerCase()
+const minMes = Math.min(...serie.map((m) => m.promedio))
+const maxMes = Math.max(...serie.map((m) => m.promedio))
 // Dato oficial del último mes publicado (cuadros tarifarios SSSalud)
 const oficial = ultimoMesOficial()
 const rankingOficial = oficial ? Object.entries(oficial.prepagas).map(([slug, v]) => ({ slug, ...v })) : []
@@ -23,7 +35,7 @@ export const metadata: Metadata = {
   title: oficial
     ? `Aumento de prepagas en ${oficial.label}: cuánto sube cada una (dato oficial)`
     : `Aumentos de Prepagas ${PRECIO_ACTUALIZADO}: cuánto sube cada mes`,
-  description: `Aumento de prepagas en ${ultimoConfirmado.label}: ${ultimoConfirmado.porcentaje.toLocaleString('es-AR')}% promedio. Serie mensual 2026, acumulado del ${acumulado.toLocaleString('es-AR')}% y proyección del próximo mes. Actualizado todos los meses.`,
+  description: `Aumento de prepagas en ${ultimoConfirmado.label}: ${fmt(ultimoConfirmado.promedio)}% promedio, según los cuadros tarifarios oficiales (SSSalud). Serie mensual 2026 y acumulado del ${fmt(acumulado)}%, prepaga por prepaga.`,
   alternates: { canonical: `${SITE_URL}/aumentos` },
   keywords: [
     'aumento prepagas 2026',
@@ -41,21 +53,21 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: `¿Cuánto aumentan las prepagas en ${ultimoConfirmado.label}?`,
-    a: `El aumento promedio del mercado en ${ultimoConfirmado.label} fue del ${ultimoConfirmado.porcentaje.toLocaleString('es-AR')}%. ${ultimoConfirmado.nota ?? ''}`,
+    a: `Según los cuadros tarifarios que las prepagas informan a la Superintendencia de Servicios de Salud, el aumento promedio de ${ultimoConfirmado.label} fue del ${fmt(ultimoConfirmado.promedio)}%. El detalle por prepaga está en la tabla de arriba.`,
   },
   {
     q: '¿Cuánto acumulan los aumentos de prepagas en 2026?',
     // Sin comparar contra la inflación (15-oct-2026): el dato de inflación
     // cubría otro período (ene-jul) y la comparación confundía.
-    a: `Entre enero y ${ultimoConfirmado.label.split(' ')[0].toLowerCase()} de 2026 los aumentos de prepagas acumulan ${acumulado.toLocaleString('es-AR')}%, según los cuadros tarifarios oficiales de la Superintendencia de Servicios de Salud (promedio del mercado, mes a mes).`,
+    a: `Entre enero y ${mesUltimo} de 2026 los aumentos de prepagas acumulan ${fmt(acumulado)}%, según los cuadros tarifarios oficiales de la Superintendencia de Servicios de Salud (promedio del mercado, mes a mes).`,
   },
   {
     q: '¿Cómo se calculan los aumentos de las prepagas?',
-    a: 'Desde la desregulación del sector, las empresas ajustan sus cuotas mensualmente tomando como referencia la inflación con dos meses de rezago: el aumento de julio refleja la inflación de mayo. Cada empresa comunica su porcentaje, que puede variar algunas décimas respecto del promedio.',
+    a: `Desde la desregulación del sector (DNU 70/2023), cada prepaga fija su aumento y lo informa en el cuadro tarifario que presenta a la SSSalud. Nosotros comparamos ese cuadro con el del mes anterior, plan por plan, y tomamos la mediana de cada prepaga; el promedio del mes es el promedio de esas medianas. En 2026 el promedio mensual fue de entre ${fmt(minMes)}% y ${fmt(maxMes)}%.`,
   },
   {
     q: '¿Qué puedo hacer si el aumento se me hace impagable?',
-    a: 'Tenés cuatro caminos antes de resignar cobertura: derivar tus aportes si estás en relación de dependencia o monotributo (ahorra 30-40%), bajar de plan dentro de tu misma empresa (conservás antigüedad), negociar con el área de retención, o comparar el mercado: el mismo nivel de cobertura tiene precios muy distintos entre empresas.',
+    a: 'Tenés cuatro caminos antes de resignar cobertura: derivar tus aportes si estás en relación de dependencia o monotributo, bajar de plan dentro de tu misma empresa (conservás antigüedad), negociar con el área de retención, o comparar el mercado: el mismo nivel de cobertura tiene precios muy distintos entre empresas.',
   },
   {
     q: '¿Qué prepaga aumenta menos?',
@@ -68,7 +80,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: oficial ? `Aumento de prepagas en ${oficial.label}: cuánto sube cada una` : `Aumentos de prepagas 2026: serie mensual y acumulado`,
-    description: `Registro mensual de los aumentos de medicina prepaga en Argentina durante 2026, con el acumulado del año y la proyección del próximo mes.`,
+    description: `Registro mensual de los aumentos de medicina prepaga en Argentina durante 2026, prepaga por prepaga, según los cuadros tarifarios oficiales (SSSalud), con el acumulado del año.`,
     url: `${SITE_URL}/aumentos`,
     image: `${SITE_URL}/opengraph-image`,
     author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
@@ -89,11 +101,11 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: 'Índice de aumentos de medicina prepaga en Argentina',
-    description: 'Serie mensual de aumentos porcentuales de las cuotas de medicina prepaga en Argentina, con acumulado anual y comparación contra inflación. Actualización mensual con precios de lista relevados.',
+    description: 'Serie mensual de aumentos porcentuales de las cuotas de medicina prepaga en Argentina, calculada a partir de los cuadros tarifarios que las prepagas informan a la Superintendencia de Servicios de Salud, con acumulado anual.',
     url: `${SITE_URL}/aumentos`,
     license: 'https://creativecommons.org/licenses/by/4.0/',
     creator: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    temporalCoverage: '2026-01/..',
+    temporalCoverage: '2025-09/..',
     spatialCoverage: 'Argentina',
     keywords: ['medicina prepaga', 'aumentos', 'salud privada', 'Argentina'],
     dateModified: PRECIOS_UPDATE,
@@ -110,19 +122,6 @@ const jsonLd = [
 ]
 
 export default function AumentosPage() {
-  // Ejemplo de impacto: plan destacado de las 3 prepagas más consultadas
-  const ejemplos = ['swiss-medical', 'osde', 'galeno']
-    .map((s) => prepagas.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    .map((p) => {
-      const plan = p.planes.find((pl) => pl.destacado) ?? [...p.planes].sort((a, b) => a.precio - b.precio)[0]
-      const proximoPrecio = proyeccion ? Math.round(plan.precio * (1 + proyeccion.porcentaje / 100)) : null
-      return { prep: p, plan, proximoPrecio }
-    })
-
-  // Acumulado progresivo para la tabla
-  let factorAcumulado = 1
-
   const medallas = ['🥇', '🥈', '🥉']
 
   return (
@@ -152,8 +151,9 @@ export default function AumentosPage() {
               : <>Aumentos de prepagas <span className="text-[#E8002D]">2026</span>: cuánto sube cada mes</>}
           </h1>
           <p className="text-gray-600 leading-relaxed max-w-3xl mb-8">
-            Seguimos mes a mes los aumentos de las principales prepagas de Argentina: cuánto subieron, cuánto acumulan
-            en el año y cuánto se espera para el mes que viene. Si tu cuota subió más que estos promedios, algo hay que revisar.
+            Seguimos mes a mes los aumentos de las prepagas de Argentina con el dato oficial: los cuadros tarifarios que
+            cada una informa a la Superintendencia de Servicios de Salud. Cuánto subió cada una y cuánto acumulan en el año.
+            Si tu cuota subió más que estos promedios, algo hay que revisar.
           </p>
           <BotonCotizarArriba desde="aumentos" className="-mt-4 mb-8" />
 
@@ -161,20 +161,18 @@ export default function AumentosPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-white rounded-2xl border-2 border-[#E8002D] p-5 text-center shadow-sm">
               <div className="text-3xl font-black text-[#E8002D]">
-                {ultimoConfirmado.porcentaje.toLocaleString('es-AR')}%
+                {fmt(ultimoConfirmado.promedio)}%
               </div>
-              <div className="text-xs text-gray-500 mt-1">Aumento {ultimoConfirmado.label}</div>
+              <div className="text-xs text-gray-500 mt-1">Aumento promedio {ultimoConfirmado.label}</div>
             </div>
             <div className="bg-white rounded-2xl border border-gray-200 p-5 text-center shadow-sm">
-              <div className="text-3xl font-black text-gray-900">{acumulado.toLocaleString('es-AR')}%</div>
-              <div className="text-xs text-gray-500 mt-1">Acumulado 2026 (enero a {ultimoConfirmado.label.split(' ')[0].toLowerCase()}, dato oficial)</div>
+              <div className="text-3xl font-black text-gray-900">{fmt(acumulado)}%</div>
+              <div className="text-xs text-gray-500 mt-1">Acumulado 2026 (enero a {mesUltimo})</div>
             </div>
-            {proyeccion && (
-              <div className="bg-white rounded-2xl border border-dashed border-gray-300 p-5 text-center shadow-sm">
-                <div className="text-3xl font-black text-gray-400">~{proyeccion.porcentaje.toLocaleString('es-AR')}%</div>
-                <div className="text-xs text-gray-500 mt-1">Proyección {proyeccion.label}</div>
-              </div>
-            )}
+            <div className="bg-white rounded-2xl border border-gray-200 p-5 text-center shadow-sm">
+              <div className="text-3xl font-black text-gray-900">{fmt(minMes)}% a {fmt(maxMes)}%</div>
+              <div className="text-xs text-gray-500 mt-1">Aumento promedio de cada mes en 2026</div>
+            </div>
           </div>
         </div>
       </section>
@@ -257,89 +255,34 @@ export default function AumentosPage() {
                 </tr>
               </thead>
               <tbody>
-                {aumentos2026.map((a, i) => {
-                  if (!a.esProyeccion) factorAcumulado *= 1 + a.porcentaje / 100
-                  const acumuladoFila = Math.round((factorAcumulado - 1) * 1000) / 10
+                {serie.map((m, i) => {
+                  const acumuladoFila = acumuladoHasta[i]
                   return (
-                    <tr key={a.mes} className={`${i % 2 === 1 ? 'bg-gray-50/50' : ''} ${a.esProyeccion ? 'text-gray-400' : ''}`}>
+                    <tr key={m.periodo} className={i % 2 === 1 ? 'bg-gray-50/50' : ''}>
                       <td className="p-4 font-medium">
-                        {a.label}
-                        {a.esProyeccion && (
-                          <span className="ml-2 text-[10px] font-bold uppercase tracking-wide bg-gray-100 text-gray-400 px-2 py-0.5 rounded-full">
-                            Proyección
-                          </span>
-                        )}
+                        <Link href={`/aumentos/${slugMesAumento(m.periodo)}`} className="hover:text-[#E8002D] hover:underline">{m.label}</Link>
                       </td>
-                      <td className={`p-4 text-right font-bold tabular-nums ${a.esProyeccion ? 'text-gray-400' : 'text-[#E8002D]'}`}>
-                        {a.esProyeccion ? '~' : '+'}{a.porcentaje.toLocaleString('es-AR')}%
-                      </td>
-                      <td className="p-4 text-right font-semibold tabular-nums text-gray-700">
-                        {a.esProyeccion ? '—' : `${acumuladoFila.toLocaleString('es-AR')}%`}
-                      </td>
+                      <td className="p-4 text-right font-bold tabular-nums text-[#E8002D]">+{fmt(m.promedio)}%</td>
+                      <td className="p-4 text-right font-semibold tabular-nums text-gray-700">{fmt(acumuladoFila)}%</td>
                     </tr>
                   )
                 })}
               </tbody>
             </table>
           </div>
-          {ultimoConfirmado.nota && (
-            <p className="text-xs text-gray-400 mt-3">{ultimoConfirmado.nota}</p>
-          )}
-          <p className="text-xs text-gray-400 mt-1">
-            Promedios del mercado en base a las comunicaciones de aumento de las principales empresas. El porcentaje exacto varía según empresa y plan.
+          <p className="text-xs text-gray-400 mt-3">
+            Fuente: <a href={AUMENTOS_OFICIALES.fuenteUrl} target="_blank" rel="noopener noreferrer" className="underline">{AUMENTOS_OFICIALES.fuente}</a>. Tocá un mes para ver el aumento de cada prepaga. El porcentaje exacto varía según la prepaga y el plan.
           </p>
         </div>
       </section>
 
-
-      {/* Impacto en cuotas reales */}
-      {proyeccion && (
-        <section className="py-10 bg-gray-50 border-t border-gray-100">
-          <div className="container max-w-4xl mx-auto">
-            <h2 className="text-xl font-bold text-gray-900 mb-1">Cómo impacta en cuotas reales</h2>
-            <p className="text-sm text-gray-500 mb-6">
-              Lo que pagarías hoy vs. lo que pagarías con el aumento proyectado de {proyeccion.label} (plan más elegido de cada empresa, 30 años).
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {ejemplos.map(({ prep, plan, proximoPrecio }) => (
-                <Link
-                  key={prep.slug}
-                  href={`/prepagas/${prep.slug}/${plan.slug}`}
-                  className="group bg-white rounded-2xl border border-gray-200 p-5 hover:border-red-200 hover:shadow-sm transition-all"
-                >
-                  <div className="flex items-center gap-2.5 mb-4">
-                    <PrepagaLogo slug={prep.slug} nombre={prep.nombre} colorPrimario={prep.colorPrimario} size="sm" />
-                    <div className="min-w-0">
-                      <div className="text-xs text-gray-400 leading-none">{prep.nombre}</div>
-                      <div className="font-bold text-gray-900 group-hover:text-[#E8002D] transition-colors">{plan.nombre}</div>
-                    </div>
-                  </div>
-                  <div className="flex items-end justify-between">
-                    <div>
-                      <div className="text-[10px] text-gray-400 uppercase tracking-wide">{PRECIO_ACTUALIZADO}</div>
-                      <div className="text-lg font-black text-gray-900 tabular-nums">{formatPrecio(plan.precio)}</div>
-                    </div>
-                    <span className="text-gray-300 pb-1">→</span>
-                    <div className="text-right">
-                      <div className="text-[10px] text-gray-400 uppercase tracking-wide">{proyeccion.label} (est.)</div>
-                      <div className="text-lg font-black text-[#E8002D] tabular-nums">{proximoPrecio ? formatPrecio(proximoPrecio) : '—'}</div>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* CTA de urgencia honesta */}
       <div className="bg-gradient-to-r from-[#E8002D] to-[#B8001F] py-6">
         <div className="container max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 px-4">
           <div>
             <div className="text-white font-bold">
-              {proyeccion
-                ? `Los precios suben ~${proyeccion.porcentaje.toLocaleString('es-AR')}% en ${proyeccion.label.toLowerCase()}`
-                : 'Los precios se ajustan todos los meses'}
+Los precios se ajustan todos los meses
             </div>
             <div className="text-white text-xs">Cotizá hoy con los valores de {PRECIO_ACTUALIZADO} y fijá tu precio de ingreso.</div>
           </div>
@@ -359,9 +302,9 @@ export default function AumentosPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-gray-50 rounded-2xl border border-gray-100 p-5">
               <div className="w-8 h-8 bg-red-50 rounded-lg flex items-center justify-center mb-3 text-sm font-black text-[#E8002D]">1</div>
-              <div className="font-semibold text-gray-900 text-sm mb-1">Inflación con rezago</div>
+              <div className="font-semibold text-gray-900 text-sm mb-1">Un aumento por mes</div>
               <p className="text-xs text-gray-500 leading-relaxed">
-                Las empresas ajustan siguiendo la inflación de dos meses atrás: el índice de mayo define el aumento de julio. Conociendo la inflación de hoy, ya sabés tu aumento de acá a dos meses.
+                Cada prepaga fija su aumento todos los meses y lo informa en su cuadro tarifario a la SSSalud. En 2026 el promedio de cada mes fue de entre {fmt(minMes)}% y {fmt(maxMes)}%.
               </p>
             </div>
             <div className="bg-gray-50 rounded-2xl border border-gray-100 p-5">
@@ -413,11 +356,9 @@ export default function AumentosPage() {
           <h2 className="text-xl font-bold text-gray-900 mb-4">Metodología y uso de estos datos</h2>
           <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 space-y-4">
             <p className="text-sm text-gray-600 leading-relaxed">
-              Este informe se actualiza el primer día hábil de cada mes con los porcentajes de aumento comunicados por
-              las principales empresas de medicina prepaga y los precios de lista relevados directamente por el equipo
-              de {SITE_NAME} para un adulto de 30 años (IVA incluido). El promedio mensual pondera las empresas de mayor
-              cantidad de afiliados. La proyección del mes siguiente se estima con la inflación de dos meses atrás, el
-              mecanismo de ajuste que usa el sector desde la desregulación.
+              Fuente: {AUMENTOS_OFICIALES.fuente}. {AUMENTOS_OFICIALES.metodo} El acumulado del año
+              compone los promedios mensuales de enero a {mesUltimo}. Se actualiza cuando las prepagas publican el cuadro
+              del mes.
             </p>
             <div className="border-t border-gray-200 pt-4">
               <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">¿Sos periodista o investigador?</p>
