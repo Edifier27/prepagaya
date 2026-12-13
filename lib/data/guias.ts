@@ -4,6 +4,7 @@ import { prepagas, PRECIO_ACTUALIZADO } from '@/lib/data/prepagas'
 import { formatPrecio } from '@/lib/utils'
 import { contactos, CONTACTOS_VERIFICADOS } from '@/lib/data/contactos'
 import { SWISS_S1_COPAGOS, SWISS_COPAGOS_VIGENCIA } from '@/lib/data/coseguros-os'
+import { AUMENTOS_OFICIALES, ultimoMesOficial } from '@/lib/data/aumentos'
 import { tarifaHijosSwiss, EDAD_MAX_FAMILIAR_A_CARGO, EDAD_MAX_HIJO_SWISS, EDAD_TARIFA_HIJO } from '@/lib/data/swiss-grupo-familiar'
 
 // Precios de lista oficiales para las guías que dan números (3-oct-2026):
@@ -15,6 +16,40 @@ const lista = (prepaga: string, plan: string, edad = 30) => {
   const r = precioGrupo(prepaga, plan, [edad], 'caba')
   return r ? formatPrecio(r.total) : '—'
 }
+// Cuánto más barato es el plan `a` que el `b` a los 30 años, en % (13-dic-2026:
+// reemplaza rangos escritos a mano como "20-30%" o "15-30%" que no coincidían).
+const menos = (prepaga: string, a: string, b: string) => {
+  const x = precioGrupo(prepaga, a, [30], 'caba')?.total
+  const y = precioGrupo(prepaga, b, [30], 'caba')?.total
+  return x && y ? `${Math.round((1 - x / y) * 100)}%` : '—'
+}
+const pesos = (v?: string) => Number((v ?? '').replace(/\D/g, ''))
+const S1_CONSULTA = SWISS_S1_COPAGOS.find((x) => /consulta/i.test(x.concepto))?.valor ?? '—'
+const S1_GUARDIA = SWISS_S1_COPAGOS.find((x) => /guardia/i.test(x.concepto))?.valor ?? '—'
+// Consultas por mes a partir de las cuales el SMG02 (sin copago) sale más barato que el S1
+const CONSULTAS_EQUILIBRIO = (() => {
+  const s1 = precioGrupo('swiss-medical', 's1', [30], 'caba')?.total
+  const smg02 = precioGrupo('swiss-medical', 'smg02', [30], 'caba')?.total
+  const c = pesos(S1_CONSULTA)
+  return s1 && smg02 && c ? Math.round((smg02 - s1) / c) : null
+})()
+// Aumentos oficiales (cuadros SSSalud): acumulado del año y rango mensual
+const AUM = (() => {
+  const meses = Object.entries(AUMENTOS_OFICIALES.meses).filter(([k]) => k.startsWith('2026')).sort(([a], [b]) => a.localeCompare(b))
+  const acum = (meses.reduce((f, [, m]) => f * (1 + m.promedio / 100), 1) - 1) * 100
+  const prom = meses.map(([, m]) => m.promedio)
+  const fmt = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 })
+  const ultimo = ultimoMesOficial()
+  return {
+    desde: meses[0]?.[1].label.toLowerCase() ?? '—',
+    hasta: meses.at(-1)?.[1].label.toLowerCase() ?? '—',
+    acum: fmt(acum),
+    min: fmt(Math.min(...prom)),
+    max: fmt(Math.max(...prom)),
+    ultimoMes: ultimo?.label.toLowerCase() ?? '—',
+    ultimo: ultimo ? fmt(ultimo.promedio) : '—',
+  }
+})()
 // Edades en las que cambia el precio de un plan: "36, 41, 46, 51, 56 y 61"
 const cortes = (prepaga: string, plan: string) => {
   const xs = (escalaPorEdad(prepaga, plan, 'caba')?.rangos ?? []).slice(1).map((r) => String(r.desde))
@@ -847,7 +882,7 @@ export const guias: GuiaData[] = [
     metaDescripcion: 'Qué estudios y cirugías necesitan autorización previa, cómo pedirla online desde la app o el portal de tu prepaga, cuánto tarda y qué hacer si te la niegan.',
     tiempoLectura: 7,
     categoria: 'Trámites',
-    fechaActualizacion: '2026-09-19',
+    fechaActualizacion: '2026-12-13',
     contenido: {
       intro: 'La autorización previa (también llamada "auditoría médica") es el trámite que más dudas genera una vez que ya sos afiliado: no sabés si tu estudio la necesita, cómo pedirla, ni cuánto vas a tener que esperar. La buena noticia es que hoy casi todo se resuelve online, en minutos, y hay reglas claras (y una ley de tu lado) para lo que tarda más de la cuenta.',
       secciones: [
@@ -872,7 +907,7 @@ export const guias: GuiaData[] = [
           cuerpo: 'Si la prestación es parte del PMO y tenés indicación médica, la prepaga no puede negarla: puede auditarla, pero no rechazarla sin fundamento. Si te dicen que no, o simplemente no te contestan, pedí la negativa por escrito (mail o número de reclamo) y hacé la denuncia en sssalud.gob.ar — la mayoría de estos casos se revierten en esa instancia sin necesidad de llegar a la justicia. Para el detalle completo del circuito de reclamo, ver la guía de cómo reclamar a una prepaga.',
         },
       ],
-      conclusion: 'El 90% de las autorizaciones hoy se resuelven online y sin drama: la clave es pedirla con anticipación (72 horas para lo programado), guardar el número de trámite, y saber que si la prestación es del PMO, la ley está de tu lado si te la niegan sin motivo.',
+      conclusion: 'La mayoría de las autorizaciones hoy se piden online: la clave es pedirla con anticipación (72 horas para lo programado), guardar el número de trámite, y saber que si la prestación es del PMO, la ley está de tu lado si te la niegan sin motivo.',
     },
     faq: [
       { q: '¿Necesito autorización para una consulta médica?', a: 'No. Las consultas con especialistas de cartilla no requieren autorización previa en ninguna prepaga; solo necesitás la orden si tu plan lo pide para reintegro.' },
@@ -1017,9 +1052,9 @@ export const guias: GuiaData[] = [
     metaDescripcion: 'Aprendé cómo funciona la derivación de aportes de tu obra social a una prepaga en Argentina. Qué prepagas lo aceptan, requisitos y diferencia de costos.',
     tiempoLectura: 8,
     categoria: 'Trámites',
-    fechaActualizacion: '2026-09-24',
+    fechaActualizacion: '2026-12-13',
     contenido: {
-      intro: 'La derivación de aportes es el mecanismo más poderoso (y menos entendido) para pagar menos por tu prepaga: si trabajás en relación de dependencia, tus aportes de obra social pueden ir a la prepaga que elijas, descontándose de la cuota, y encima accedés a la lista de precios sin IVA. El mismo plan puede costarte 30-40% menos. Así funciona.',
+      intro: 'La derivación de aportes es el mecanismo más poderoso (y menos entendido) para pagar menos por tu prepaga: si trabajás en relación de dependencia, tus aportes de obra social pueden ir a la prepaga que elijas, descontándose de la cuota, y encima accedés a la lista de precios sin IVA. Cuánto ahorrás depende de tu sueldo. Así funciona.',
       secciones: [
         {
           titulo: 'Qué es exactamente la derivación de aportes',
@@ -1154,13 +1189,13 @@ export const guias: GuiaData[] = [
     metaDescripcion: 'Cómo funcionan los aumentos de cuota de prepaga en Argentina, qué dice la ley, cuánto pueden subir y qué podés hacer si el aumento te parece excesivo.',
     tiempoLectura: 7,
     categoria: 'Precios',
-    fechaActualizacion: '2026-07-14',
+    fechaActualizacion: '2026-12-13',
     contenido: {
-      intro: 'Desde la desregulación del sector, las prepagas ajustan sus cuotas mes a mes siguiendo de cerca la inflación. En 2026 el patrón se estabilizó: aumentos mensuales de entre 1,8% y 2,5%, aplicados con unos dos meses de rezago respecto del índice de precios. Entender la mecánica te permite anticipar tu cuota y saber cuándo un aumento está fuera de lo normal.',
+      intro: `Desde la desregulación del sector, las prepagas ajustan sus cuotas mes a mes. Según los cuadros tarifarios informados a la SSSalud, en 2026 el aumento promedio de cada mes fue de entre ${AUM.min}% y ${AUM.max}%, y el acumulado de ${AUM.desde} a ${AUM.hasta} es de ${AUM.acum}%. Entender la mecánica te permite anticipar tu cuota y saber cuándo un aumento está fuera de lo normal.`,
       secciones: [
         {
           titulo: 'Cómo funcionan los aumentos hoy',
-          cuerpo: 'Tras el DNU 70/2023 los precios quedaron desregulados, con un esquema de monitoreo: las empresas informan sus ajustes y el mercado converge a aumentos mensuales alineados con la inflación de dos meses atrás. En julio 2026 el aumento promedio fue de 2,1% (con topes de 2,3% según empresa), en línea con la inflación de mayo. El acumulado del año ronda el 21%, contra una inflación del 19% en el mismo período. Para agosto se estima un ajuste cercano al 1,8%.',
+          cuerpo: `Tras el DNU 70/2023 los precios quedaron desregulados: cada prepaga fija su aumento y lo informa en el cuadro tarifario que presenta a la SSSalud. En ${AUM.ultimoMes} el aumento promedio fue de ${AUM.ultimo}%, y el acumulado de ${AUM.desde} a ${AUM.hasta} es de ${AUM.acum}%. El detalle por prepaga y por mes está en la página de aumentos.`,
         },
         {
           titulo: 'Tus derechos frente a un aumento',
@@ -1168,7 +1203,7 @@ export const guias: GuiaData[] = [
         },
         {
           titulo: 'Qué hacer cuando la cuota se te va de presupuesto',
-          cuerpo: 'En orden de menor a mayor fricción: primero, verificá tu modalidad de pago (si podés derivar aportes y no lo hacés, ahí hay 30-40% de ahorro inmediato). Segundo, bajá de plan dentro de tu empresa: conservás antigüedad e historia clínica, y la diferencia entre un plan y el inferior suele ser 20-30%. Tercero, compará contra el mercado: el mismo nivel de cobertura puede tener precios muy distintos entre empresas. Cuarto, negociá: las áreas de retención tienen margen para bonificaciones que el call center de facturación no te va a ofrecer espontáneamente.',
+          cuerpo: `En orden de menor a mayor fricción: primero, verificá tu modalidad de pago (si trabajás en relación de dependencia y no derivás tus aportes, estás pagando de más). Segundo, bajá de plan dentro de tu empresa: conservás antigüedad e historia clínica; por ejemplo, a los 30 años el OSDE 210 cuesta ${menos('osde', '210', '310')} menos que el 310 y el Swiss Medical SMG02 ${menos('swiss-medical', 'smg02', 'smg20')} menos que el SMG20. Tercero, compará contra el mercado: el mismo nivel de cobertura puede tener precios muy distintos entre empresas. Cuarto, negociá: las áreas de retención tienen margen para bonificaciones que el call center de facturación no te va a ofrecer espontáneamente.`,
         },
         {
           titulo: 'El momento del año para cambiar',
@@ -1180,7 +1215,7 @@ export const guias: GuiaData[] = [
     faq: [
       {
         q: '¿Cuánto aumentaron las prepagas en 2026?',
-        a: 'El acumulado a julio 2026 ronda el 21%, contra una inflación del 19% en igual período. Los ajustes son mensuales, de entre 1,8% y 2,5% según la empresa, siguiendo la inflación con unos dos meses de rezago.',
+        a: `Según los cuadros tarifarios informados a la SSSalud, el acumulado de ${AUM.desde} a ${AUM.hasta} es de ${AUM.acum}%. Los ajustes son mensuales: el promedio de cada mes estuvo entre ${AUM.min}% y ${AUM.max}%.`,
       },
       {
         q: '¿La prepaga puede aumentarme más que a otros afiliados del mismo plan?',
@@ -1200,17 +1235,17 @@ export const guias: GuiaData[] = [
     metaDescripcion: 'Explicamos qué es el copago en las prepagas argentinas, cuánto cuesta en cada empresa, en qué planes hay copago y cuándo puede convenirte un plan con copago.',
     tiempoLectura: 6,
     categoria: 'Cobertura',
-    fechaActualizacion: '2026-07-14',
+    fechaActualizacion: '2026-12-13',
     contenido: {
-      intro: 'El copago es el monto fijo que pagás cada vez que usás una prestación: una consulta, un estudio, una sesión. Es la variable que explica por qué dos planes de la misma prepaga pueden diferir 30% en la cuota mensual. Bien elegido, un plan con copagos es la forma más inteligente de pagar menos; mal elegido, es una cuota barata que sale cara.',
+      intro: 'El copago es el monto fijo que pagás cada vez que usás una prestación: una consulta, un estudio, una sesión. Es la variable que explica por qué dos planes de la misma prepaga pueden tener cuotas muy distintas. Bien elegido, un plan con copagos es la forma más inteligente de pagar menos; mal elegido, es una cuota barata que sale cara.',
       secciones: [
         {
           titulo: 'Cómo funciona y cuánto se paga en 2026',
-          cuerpo: 'En los planes con copago, la cuota mensual es más baja pero abonás un monto por uso: en 2026, las consultas médicas tienen copagos típicos de $4.000 a $15.000 según empresa y especialidad, los estudios simples montos similares, y las prácticas complejas valores mayores. Las urgencias, la internación, la oncología y el plan materno infantil no llevan copago por ley en ningún plan: el copago aplica a la atención ambulatoria programada.',
+          cuerpo: `En los planes con copago, la cuota mensual es más baja pero abonás un monto por uso. Por ejemplo, en el S1 de Swiss Medical la consulta tiene un copago de ${S1_CONSULTA} y la guardia de ${S1_GUARDIA} (vigencia ${SWISS_COPAGOS_VIGENCIA}). Cada prepaga y cada plan tiene su tabla: pedila antes de contratar. Por el PMO, el plan materno infantil y la oncología no llevan copago.`,
         },
         {
           titulo: 'La cuenta que tenés que hacer',
-          cuerpo: 'La diferencia de cuota entre un plan con copago y su equivalente sin copago ronda el 15-30%. Ejemplo con Swiss Medical (julio 2026): el S2 con copagos tiene un nivel de precio notablemente más bajo que el SMG20 sin copagos. Para que el plan sin copago se justifique económicamente, tendrías que hacer más de 8-10 consultas o prácticas por mes, todos los meses. La mayoría de las personas sanas no llega ni cerca.',
+          cuerpo: `La diferencia de cuota cambia mucho según la prepaga. A los 30 años (${MES}), el S1 de Swiss Medical cuesta ${menos('swiss-medical', 's1', 'smg02')} menos que el SMG02 sin copago, mientras que en Sancor Salud el Plan 1000 con coseguro cuesta apenas ${menos('sancor-salud', 'plan-1000-cc', 'plan-1000')} menos que el Plan 1000. ${CONSULTAS_EQUILIBRIO ? `En el caso de Swiss, para que el SMG02 sin copago te convenga tendrías que hacer más de ${CONSULTAS_EQUILIBRIO} consultas por mes, todos los meses.` : ''}`,
         },
         {
           titulo: 'Para quién conviene cada modalidad',
@@ -1297,7 +1332,7 @@ export const guias: GuiaData[] = [
     metaDescripcion: 'Guía práctica sobre los reintegros de gastos médicos en prepagas argentinas: qué gastos cubren, cómo presentar la solicitud y en cuánto tiempo te devuelven el dinero.',
     tiempoLectura: 6,
     categoria: 'Derechos',
-    fechaActualizacion: '2026-10-15',
+    fechaActualizacion: '2026-12-13',
     contenido: {
       intro: 'El reintegro es lo que separa a los planes de red cerrada de los de red abierta: la posibilidad de atenderte con el profesional que quieras, pagar de tu bolsillo y que la prepaga te devuelva una parte. Es también uno de los beneficios peor utilizados: montos que prescriben sin reclamarse, presentaciones rechazadas por errores de forma y afiliados que pagan planes con reintegro que nunca usan.',
       secciones: [
@@ -1326,7 +1361,7 @@ export const guias: GuiaData[] = [
         },
         {
           titulo: 'Cómo saber si te conviene pagar un plan con reintegros',
-          cuerpo: 'La cuenta es la misma que con los copagos, pero al revés: el plan con reintegros altos cuesta más por mes, y se justifica si efectivamente te atendés fuera de cartilla con frecuencia (tu terapeuta de años, un especialista de renombre, el pediatra que atiende a tus hijos desde siempre). Si en el último año no presentaste reintegros, estás pagando un beneficio que no usás: bajar a un plan de cartilla de la misma empresa suele liberar 20-30% de cuota sin resignar cobertura real.',
+          cuerpo: `La cuenta es la misma que con los copagos, pero al revés: el plan con reintegros altos cuesta más por mes, y se justifica si efectivamente te atendés fuera de cartilla con frecuencia (tu terapeuta de años, un especialista de renombre, el pediatra que atiende a tus hijos desde siempre). Si en el último año no presentaste reintegros, estás pagando un beneficio que no usás: bajar a un plan de cartilla de la misma empresa baja la cuota: a los 30 años, el Swiss Medical SMG20 cuesta ${menos('swiss-medical', 'smg20', 'smg30')} menos que el SMG30, y el Galeno Plata 300 ${menos('galeno', 'plata-300', 'plata-330')} menos que el Plata 330 con reintegros.`,
         },
       ],
       conclusion: 'Los reintegros son plata tuya que requiere método: factura oficial siempre, presentación inmediata por app y seguimiento de los plazos. Y una vez al año, auditá tu propio uso: el cuadro de reintegros que pagás tiene que reflejar cómo te atendés de verdad, no cómo creías que te ibas a atender cuando contrataste.',
@@ -1518,7 +1553,7 @@ export const guias: GuiaData[] = [
       },
       {
         q: '¿En la prepaga argentina se pagan órdenes y tickets como en Uruguay?',
-        a: 'Depende del plan. Con un plan sin copago pagás solo la cuota mensual y la consulta no tiene costo extra (en Swiss Medical, desde el SMG02). Los planes con copago cobran un monto fijo por consulta a cambio de una cuota más baja: en el S1 de Swiss Medical, $14.000 por consulta.',
+        a: `Depende del plan. Con un plan sin copago pagás solo la cuota mensual y la consulta no tiene costo extra (en Swiss Medical, desde el SMG02). Los planes con copago cobran un monto fijo por consulta a cambio de una cuota más baja: en el S1 de Swiss Medical, ${S1_CONSULTA} por consulta (vigencia ${SWISS_COPAGOS_VIGENCIA}).`,
       },
       {
         q: '¿La prepaga argentina me cubre cuando voy a Uruguay?',

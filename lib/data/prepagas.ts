@@ -195,11 +195,10 @@ export const prepagas: Prepaga[] = [
       '380+ centros de atención en todo el país',
       'Cartilla Inteligente con IA para encontrar el especialista',
       'Plan Flux, el plan joven, con psicología sin tope de sesiones',
-      '50+ años de trayectoria — la más reconocida del mercado',
+      'La prepaga con más afiliados del país: 25,5% del total (SSSalud)',
     ],
     contras: [
       'No tiene sanatorios propios (trabaja con red de convenios)',
-      'Burocracia en autorizaciones de alta complejidad',
       'Precios de planes premium entre los más altos del mercado',
     ],
     caracteristicas: {
@@ -271,14 +270,13 @@ export const prepagas: Prepaga[] = [
     logo: '/logos/cemic.svg',
     colorPrimario: '#1B4F9B',
     descripcion:
-      'CEMIC es una asociación civil sin fines de lucro que ofrece atención médica de excelencia. Destaca por sus propias clínicas universitarias y un modelo de atención integral enfocado en la calidad médica.',
+      'CEMIC es una asociación civil sin fines de lucro con hospital universitario y sedes propias en CABA y GBA, ligada al Instituto Universitario CEMIC. Su plan de salud da acceso directo a esos centros.',
     satisfaccion: 71,
     calidadCartilla: 3,
     sanatoriosPropios: 4,
     pros: [
       'Clínicas propias de alta complejidad',
       'Centro universitario de prestigio',
-      'Excelencia en especialidades médicas',
       'Modelo de atención preventiva',
     ],
     contras: [
@@ -346,13 +344,11 @@ export const prepagas: Prepaga[] = [
       'Centro Médico Vitus propio en Córdoba, con 30+ especialidades',
       'Farmavitus y Óptica Vitus: farmacia y óptica propias con descuentos exclusivos',
       'La prepaga más fuerte en el interior (Córdoba, Santa Fe, Entre Ríos)',
-      'Muy buena relación precio-calidad',
       'Amplia cobertura nacional',
     ],
     contras: [
       'Red más pequeña que OSDE en CABA/GBA',
-      'Menor presencia en hospitales de alta complejidad porteños',
-      'App móvil mejorable',
+      'Fuera de AMBA, la cartilla varía mucho según la ciudad: conviene revisarla',
     ],
     caracteristicas: {
       appMovil: true,
@@ -574,7 +570,7 @@ export const prepagas: Prepaga[] = [
     logo: '/logos/premedic.png',
     colorPrimario: '#0066CC',
     descripcion:
-      'Premedic es consistentemente la prepaga más económica de Argentina. Con más de 20 años de trayectoria, ofrece cobertura en Capital Federal, GBA, Córdoba y Tucumán a precios muy competitivos, con red odontológica propia (Smile Group).',
+      'Premedic tiene el plan más barato del mercado según los cuadros tarifarios informados a la SSSalud. Con más de 20 años de trayectoria, ofrece cobertura en Capital Federal, GBA, Córdoba y Tucumán a precios muy competitivos, con red odontológica propia (Smile Group).',
     satisfaccion: 82,
     calidadCartilla: 3,
     sanatoriosPropios: 0,
@@ -582,12 +578,11 @@ export const prepagas: Prepaga[] = [
       'La prepaga más económica del mercado',
       'Smile Group: 7 centros odontológicos propios con hasta 50% off en implantes y ortodoncia',
       'Buena cobertura en CABA y GBA',
-      'Atención personalizada',
     ],
     contras: [
       'Cobertura limitada al interior (solo Córdoba y Tucumán)',
       'Red de prestadores más reducida',
-      'Planes sin cobertura internacional',
+      'Asistencia al viajero solo en países limítrofes (desde el Plan 200)',
     ],
     caracteristicas: {
       appMovil: true, // Premedic Móvil, linkeada desde su web oficial (verificado 22-sep-2026),
@@ -680,7 +675,6 @@ export const prepagas: Prepaga[] = [
     ],
     contras: [
       'Sin sanatorios propios',
-      'Red menor que OSDE en zonas del interior',
       'Planes básicos con copago',
     ],
     caracteristicas: {
@@ -701,7 +695,7 @@ export const prepagas: Prepaga[] = [
         slug: 'medife-plus',
         nombre: 'Medifé+',
         precio: 173648,
-        descripcion: 'El plan más conveniente del mercado. Incluye centro asistencial zonal + Sanatorio Finochietto + Cam Doctor (telemedicina). Ideal para quien usa salud frecuentemente.',
+        descripcion: 'El plan de entrada de Medifé. Incluye centro asistencial zonal, Sanatorio Finochietto y Cam Doctor (telemedicina).',
         cobertura: ['Internación', 'Urgencias', 'Consultas', 'Maternidad', 'Cam Doctor', 'Sanatorio Finochietto'],
         copago: true,
         redAbierta: false,
@@ -711,7 +705,7 @@ export const prepagas: Prepaga[] = [
         slug: 'bronce',
         nombre: 'Plan Bronce',
         precio: 240360,
-        descripcion: 'Excelente relación costo-beneficio. Red nacional extensa y cobertura internacional en países limítrofes (Brasil incluido).',
+        descripcion: 'Red nacional y cobertura internacional en países limítrofes (Brasil incluido).',
         cobertura: ['Internación completa', 'Especialistas', 'Maternidad', 'Salud mental', 'Cobertura Brasil'],
         copago: true,
         redAbierta: true,
@@ -751,7 +745,7 @@ export const prepagas: Prepaga[] = [
     logo: '/logos/omint.png',
     colorPrimario: '#005BAC',
     descripcion:
-      'Omint es una de las prepagas más prestigiosas de Argentina con 3 sanatorios propios de alta complejidad: Clínica Bazterrica, Clínica del Sol y Clínica Santa Isabel. Primera prepaga certificada ISO 9001. Planes desde Smart hasta Premium, con cobertura internacional en todos sus planes.',
+      'Omint tiene 3 sanatorios propios de alta complejidad: Clínica Bazterrica, Clínica del Sol y Clínica Santa Isabel. Informa ser la primera prepaga certificada ISO 9001. Planes desde Smart hasta Premium, con cobertura internacional en todos sus planes.',
     satisfaccion: 79,
     calidadCartilla: 3,
     sanatoriosPropios: 3,
@@ -764,7 +758,6 @@ export const prepagas: Prepaga[] = [
     ],
     contras: [
       'Cobertura principalmente en CABA y GBA (red limitada en interior)',
-      'Precio de entrada más alto que la media',
       'Red de prestadores menor que OSDE o Swiss Medical',
     ],
     caracteristicas: {
@@ -785,7 +778,7 @@ export const prepagas: Prepaga[] = [
         slug: 'smart',
         nombre: 'Plan Smart',
         precio: 262000,
-        descripcion: 'Plan de entrada con copago por consulta a especialistas. Acceso a los 3 sanatorios propios de Omint. Precio ~40% menor que el Global.',
+        descripcion: 'Plan de entrada con copago por consulta a especialistas. Acceso a los 3 sanatorios propios de Omint.',
         cobertura: ['Internación', 'Urgencias', 'Médico de cabecera', 'Clínica Bazterrica', 'Clínica del Sol', 'Santa Isabel'],
         copago: true,
         redAbierta: false,
@@ -838,7 +831,6 @@ export const prepagas: Prepaga[] = [
     ],
     contras: [
       'Red nacional más acotada que OSDE o Sancor',
-      'Precios de entrada más altos que la competencia',
       'Sin presencia en Salta, Santa Cruz, Río Negro',
     ],
     caracteristicas: {
@@ -915,9 +907,7 @@ export const prepagas: Prepaga[] = [
     ],
     contras: [
       'No tiene sanatorios propios: depende de la red de convenio de terceros',
-      'Red más acotada que OSDE en zonas del interior',
       'Planes básicos con copago en consultas',
-      'Menor trayectoria de marca que Swiss Medical u OSDE',
     ],
     caracteristicas: {
       appMovil: true,
@@ -1014,7 +1004,7 @@ export const prepagas: Prepaga[] = [
     logo: '/logos/prevencion-salud.jpg',
     colorPrimario: '#0066A1',
     descripcion:
-      'Prevención Salud es una prepaga de cobertura nacional con presencia en las principales ciudades argentinas. Destaca por su relación precio-calidad, atención personalizada y red de prestadores en todo el país. Planes accesibles para individuos, familias y monotributistas.',
+      'Prevención Salud es una prepaga de cobertura nacional con presencia en las principales ciudades argentinas. Tiene red de prestadores en todo el país. Planes accesibles para individuos, familias y monotributistas.',
     satisfaccion: 71,
     calidadCartilla: 3,
     sanatoriosPropios: 0,
@@ -1022,13 +1012,10 @@ export const prepagas: Prepaga[] = [
       'Buena relación precio-calidad en todas las categorías',
       'Cobertura nacional en 23 provincias',
       'Planes específicos para monotributistas y familias',
-      'Atención personalizada y gestión de turnos ágil',
       'Descuentos en farmacias adheridas a nivel nacional',
     ],
     contras: [
       'Sin sanatorios propios',
-      'Red menor que OSDE o Sancor',
-      'App móvil con funciones limitadas',
       'Menor reconocimiento de marca que las prepagas más grandes',
     ],
     caracteristicas: {
@@ -1104,14 +1091,14 @@ export const prepagas: Prepaga[] = [
     logo: '/logos/hospital-italiano.jpg',
     colorPrimario: '#003087',
     descripcion:
-      'El Plan de Salud del Hospital Italiano es la prepaga propia de uno de los hospitales más prestigiosos de Argentina. Ofrece atención integrada en la red del Hospital Italiano de Buenos Aires, con centros ambulatorios propios en toda el AMBA y acceso a los mejores especialistas del país. Modelo de medicina interna con historia clínica unificada.',
+      'El Plan de Salud del Hospital Italiano es la prepaga propia del Hospital Italiano de Buenos Aires, hospital universitario de alta complejidad. Ofrece atención integrada en la red del Hospital Italiano de Buenos Aires, con centros ambulatorios propios en el AMBA y los médicos de planta del hospital. Modelo de medicina interna con historia clínica unificada.',
     satisfaccion: 81,
     calidadCartilla: 3,
     sanatoriosPropios: 2,
     pros: [
       'Atención integrada en el Hospital Italiano de Buenos Aires (top 5 del país)',
       '2 sedes propias de alta complejidad (Almagro y San Justo) y 15 centros médicos ambulatorios, con historia clínica unificada',
-      'Alta complejidad interna: trasplantes, oncología, neurología de primer nivel',
+      'Alta complejidad dentro del propio hospital: trasplantes, oncología y neurología',
       'Medicina preventiva y gestión de crónicos incluidos',
     ],
     contras: [
@@ -1163,21 +1150,18 @@ export const prepagas: Prepaga[] = [
     logo: '/logos/federada-salud.png',
     colorPrimario: '#C0392B',
     descripcion:
-      'Federada Salud es una de las prepagas más importantes del interior del país, con especial fortaleza en Córdoba, Santa Fe, Entre Ríos, La Rioja y San Juan. Se destaca por su cobertura regional extensa y su relación precio-calidad en el interior argentino.',
+      'Federada Salud es una prepaga con foco en el interior del país, con presencia en Córdoba, Santa Fe, Entre Ríos, La Rioja y San Juan.',
     satisfaccion: 74,
     calidadCartilla: 3,
     sanatoriosPropios: 0,
     pros: [
       'Liderazgo en Córdoba, Santa Fe y Entre Ríos',
       'Presencia en 18 provincias — muy fuerte en el interior',
-      'Buena relación precio-calidad para afiliados del interior',
-      'Fuerte presencia en el interior del país',
       'Red de prestadores con foco en el interior del país',
     ],
     contras: [
       'Menor presencia en CABA y GBA que los grandes nacionales',
       'Sin sanatorios propios',
-      'App móvil con funciones limitadas',
     ],
     caracteristicas: {
       appMovil: true,
@@ -1206,7 +1190,7 @@ export const prepagas: Prepaga[] = [
         slug: 'gold-200',
         nombre: 'Plan Gold 200',
         precio: 274000,
-        descripcion: 'Menor copago y mayor acceso a especialistas. Red extendida con excelente cobertura en el interior del país.',
+        descripcion: 'Menor copago y mayor acceso a especialistas. Red con foco en el interior del país.',
         cobertura: ['Internación completa', 'Especialistas', 'Maternidad', 'Salud mental', 'Óptica básica'],
         copago: true,
         redAbierta: true,
@@ -1229,14 +1213,13 @@ export const prepagas: Prepaga[] = [
     logo: '/logos/hominis.jpg',
     colorPrimario: '#1B5E20',
     descripcion:
-      'Hominis es una prepaga de Buenos Aires con más de 20 años en el mercado. Se destaca por su relación precio-calidad, atención personalizada y acceso a una red de prestadores de calidad en AMBA. Incluye Cam Doctor (videoconsulta médica) en todos sus planes.',
+      'Hominis es una prepaga de Buenos Aires con más de 20 años en el mercado. Tiene red de prestadores en AMBA, incluido el Sanatorio Finochietto. Incluye Cam Doctor (videoconsulta médica) en todos sus planes.',
     satisfaccion: 76,
     calidadCartilla: 3,
     sanatoriosPropios: 0,
     pros: [
       'Precio competitivo para AMBA — muy buena relación costo-beneficio',
       'Cam Doctor (videoconsulta) incluida en todos los planes',
-      'Atención personalizada y trámites ágiles',
       'Acceso a Sanatorio Finochietto y clínicas de primer nivel en AMBA',
       '20+ años de trayectoria',
     ],
@@ -1307,10 +1290,7 @@ export const prepagas: Prepaga[] = [
       'Guardia Inteligente: emergencias con seguimiento en tiempo real',
     ],
     contras: [
-      'Demoras en autorizaciones para procedimientos complejos',
-      'Cobros adicionales (plus) frecuentes de algunos profesionales',
       'Cartilla más reducida en zonas del interior del país',
-      'Precios sin aportes de obra social significativamente más altos',
     ],
     caracteristicas: {
       appMovil: true,
@@ -1376,7 +1356,7 @@ export const prepagas: Prepaga[] = [
         slug: 'oro-440',
         nombre: 'Plan Oro 440',
         precio: 458187,
-        descripcion: 'La versión premium más elegida de Galeno. Reintegros + cartilla Oro, 36 sesiones de psicología, ortodoncia hasta 25 años y cobertura de cirugía estética.',
+        descripcion: 'Versión con reintegros del Oro 400: Reintegros + cartilla Oro, 36 sesiones de psicología, ortodoncia hasta 25 años y cobertura de cirugía estética.',
         cobertura: ['Internación sin límite', 'Especialistas', 'Maternidad VIP', 'Salud mental 36 sesiones', 'Óptica completa', 'Dental + ortodoncia -25 años', 'Cirugía estética', 'Reintegros ampliados'],
         copago: true,
         redAbierta: true,
@@ -1385,7 +1365,7 @@ export const prepagas: Prepaga[] = [
         slug: 'oro-550',
         nombre: 'Plan Oro 550',
         precio: 692113,
-        descripcion: 'El plan más completo y exclusivo de Galeno. Sin copago en consultas, máximos reintegros, habitación individual en internación y cobertura internacional.',
+        descripcion: 'El plan más alto de Galeno. Sin copago en consultas, máximos reintegros, habitación individual en internación y cobertura internacional.',
         cobertura: ['Internación habitación individual', 'Consultas sin copago', 'Especialistas VIP', 'Maternidad completa', 'Salud mental ilimitada', 'Óptica premium', 'Dental completo', 'Cobertura internacional', 'Cirugía estética'],
         copago: false,
         redAbierta: true,
@@ -1442,7 +1422,7 @@ export const prepagas: Prepaga[] = [
         slug: 'n',
         nombre: 'Plan N',
         precio: 195000,
-        descripcion: 'El plan más elegido de Luis Pasteur. Consultas sin copago, odontología general completa, óptica, ortodoncia y habitación individual en internación. Excelente relación precio-valor.',
+        descripcion: 'Consultas sin copago, odontología general completa, óptica, ortodoncia y habitación individual en internación.',
         cobertura: ['Internación habitación individual', 'Consultas SIN copago', 'Estudios sin límite', 'Odontología general completa', 'Ortodoncia', 'Óptica', 'Maternidad completa', '60% descuento farmacias'],
         copago: false,
         redAbierta: true,
@@ -1461,7 +1441,7 @@ export const prepagas: Prepaga[] = [
         slug: 's',
         nombre: 'Plan S',
         precio: 325000,
-        descripcion: 'Plan para afiliados exigentes. Servicios y beneficios exclusivos, mayor cobertura de internación, asistencia al viajero y terapias alternativas.',
+        descripcion: 'Servicios y beneficios exclusivos, mayor cobertura de internación, asistencia al viajero y terapias alternativas.',
         cobertura: ['Internación VIP', 'Consultas sin copago', 'Odontología completa', 'Ortodoncia', 'Óptica premium', 'Salud mental ampliada', 'Asistencia al viajero', 'Terapias alternativas'],
         copago: false,
         redAbierta: true,
@@ -1470,7 +1450,7 @@ export const prepagas: Prepaga[] = [
         slug: 'v',
         nombre: 'Plan V',
         precio: 430000,
-        descripcion: 'El plan más completo de Luis Pasteur. Máxima calidad con altos reintegros, cobertura de acupuntura, botox, cirugía plástica, blanqueamiento dental y aparatos ortodónticos incoloros.',
+        descripcion: 'El plan más completo de Luis Pasteur. Altos reintegros, cobertura de acupuntura, botox, cirugía plástica, blanqueamiento dental y aparatos ortodónticos incoloros.',
         cobertura: ['Internación VIP', 'Consultas sin copago', 'Dental completo + blanqueamiento', 'Ortodoncia incolora', 'Óptica completa', 'Salud mental amplia', 'Acupuntura', 'Cirugía plástica', 'Homeopatía', 'Botox'],
         copago: false,
         redAbierta: true,
