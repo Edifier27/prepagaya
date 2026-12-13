@@ -1,5 +1,7 @@
 import { appsPrepagas, APPS_FECHA } from './apps-prepagas'
-import { prepagas } from './prepagas'
+import { prepagas, PRECIO_ACTUALIZADO } from './prepagas'
+import { precioGrupo } from '@/lib/precios/motor'
+import { formatPrecio } from '@/lib/utils'
 import AF from './afiliados-prepagas.json'
 
 const prepagaNombre = (slug: string) => prepagas.find((p) => p.slug === slug)?.nombre ?? slug
@@ -15,6 +17,36 @@ const unir = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y
 const listaAf = (rs: typeof grandes) => unir(rs.map((r) => `${nombreAf(r)} (${r.variacion! > 0 ? '+' : ''}${pct(r.variacion!)}%)`))
 const crecen = listaAf([...grandes].filter((r) => r.variacion! > 0).sort((a, b) => b.variacion! - a.variacion!).slice(0, 4))
 const bajan = listaAf([...grandes].filter((r) => r.variacion! < 0).sort((a, b) => a.variacion! - b.variacion!))
+
+// Precios oficiales (cuadros SSSalud, CABA/GBA, 1 persona) — 13-dic-2026: los
+// posts tenían precios escritos a mano de mayo/junio que habían quedado viejos.
+const MES_PRECIO = PRECIO_ACTUALIZADO.toLowerCase()
+const FUENTE_PRECIOS = { texto: `Cuadros tarifarios informados a la SSSalud, ${MES_PRECIO}`, url: 'https://www.argentina.gob.ar/sssalud' }
+const valor = (prepaga: string, plan: string, edad = 30) => precioGrupo(prepaga, plan, [edad], 'caba')?.total
+const lista = (prepaga: string, plan: string, edad = 30) => {
+  const v = valor(prepaga, plan, edad)
+  return v ? formatPrecio(v) : '—'
+}
+const nombrePlan = (prepaga: string, plan: string) =>
+  prepagas.find((p) => p.slug === prepaga)?.planes.find((pl) => pl.slug === plan)?.nombre ?? plan
+// El plan más caro de cada prepaga a los 50 años, de mayor a menor
+const MAS_CAROS = prepagas
+  .map((p) => {
+    const planes = p.planes
+      .filter((pl) => pl.fuentePrecio === 'sssalud')
+      .map((pl) => ({ pl, v30: valor(p.slug, pl.slug, 30), v50: valor(p.slug, pl.slug, 50) }))
+      .filter((x) => x.v30 && x.v50 && Number.isFinite(x.v50))
+      .sort((a, b) => b.v50! - a.v50!)
+    return planes[0] ? { p, ...planes[0] } : null
+  })
+  .filter((x) => x !== null)
+  .sort((a, b) => b.v50! - a.v50!)
+  .slice(0, 6)
+// El plan más barato del mercado a los 30 años
+const MAS_BARATO = prepagas
+  .flatMap((p) => p.planes.filter((pl) => pl.fuentePrecio === 'sssalud').map((pl) => ({ p, pl, v: valor(p.slug, pl.slug, 30) })))
+  .filter((x) => x.v && Number.isFinite(x.v))
+  .sort((a, b) => a.v! - b.v!)[0]
 
 export interface BlogPost {
   slug: string
@@ -53,32 +85,49 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'prepagas-mas-caras-lujosas-argentina',
     titulo: '¿Cuáles son las prepagas más caras de Argentina? (2026)',
-    bajada: 'OSDE Plan 510 y Swiss Medical SMG70 superan el millón de pesos. ¿Qué ofrecen a ese precio?',
-    metaDescripcion: 'Las prepagas más caras y lujosas de Argentina en 2026. OSDE, Swiss Medical y Omint en sus planes premium. Precios actualizados y qué incluyen.',
+    get bajada() {
+      return `A los 50 años, el ${nombrePlan(MAS_CAROS[0].p.slug, MAS_CAROS[0].pl.slug)} de ${MAS_CAROS[0].p.nombre} cuesta ${formatPrecio(MAS_CAROS[0].v50!)} por mes. Los planes más caros, con precio oficial de ${MES_PRECIO}.`
+    },
+    metaDescripcion: 'Las prepagas más caras de Argentina en 2026, con el precio oficial informado a la SSSalud: el plan más caro de cada prepaga a los 30 y a los 50 años.',
     categoria: 'Precios',
     fechaPublicacion: '2026-06-15',
-    tiempoLectura: 7,
+    fechaActualizacion: '2026-12-13',
+    tiempoLectura: 5,
     contenido: {
-      intro: 'En Argentina, las prepagas premium pueden superar el millón de pesos mensuales por persona. ¿Qué justifica ese precio? ¿Valen la pena? Analizamos los planes más caros del mercado.',
+      get intro() {
+        const [a, b, c] = MAS_CAROS
+        return `Según los cuadros tarifarios informados a la Superintendencia de Servicios de Salud (${MES_PRECIO}), los planes más caros de Argentina para una persona de 50 años en CABA/GBA son el ${nombrePlan(a.p.slug, a.pl.slug)} de ${a.p.nombre} (${formatPrecio(a.v50!)} por mes), el ${nombrePlan(b.p.slug, b.pl.slug)} de ${b.p.nombre} (${formatPrecio(b.v50!)}) y el ${nombrePlan(c.p.slug, c.pl.slug)} de ${c.p.nombre} (${formatPrecio(c.v50!)}). El precio sube con la edad, así que a los 30 años la cuota es menor.`
+      },
       secciones: [
         {
-          titulo: 'Las prepagas más caras del mercado',
-          cuerpo: 'En el tope de precios encontramos a OSDE (Plan 510 y 610), Swiss Medical (SMG60 y SMG70) y Omint (planes premium). Para una persona de 50 años, estos planes pueden costar entre $800.000 y $1.500.000 por mes. A los 65 años, los precios pueden duplicarse.',
+          titulo: 'El plan más caro de cada prepaga',
+          cuerpo: 'Tomamos el plan de mayor precio de cada prepaga y lo ordenamos por la cuota a los 50 años. Son precios de lista para una persona, sin descuentos ni aportes de obra social.',
+          get tabla() {
+            return {
+              columnas: ['Prepaga y plan', '30 años', '50 años'],
+              filas: MAS_CAROS.map((x) => ({
+                celdas: [`${x.p.nombre} ${nombrePlan(x.p.slug, x.pl.slug)}`, formatPrecio(x.v30!), formatPrecio(x.v50!)],
+                href: `/prepagas/${x.p.slug}/${x.pl.slug}`,
+              })),
+              fuente: FUENTE_PRECIOS,
+            }
+          },
         },
         {
-          titulo: 'OSDE Plan 510: el premium de la red más grande',
-          cuerpo: 'El Plan 510 de OSDE cuesta $1.139.396 mensuales para una persona de 30 años — es el plan privado de mayor precio visible en el mercado argentino. Incluye acceso sin restricciones al 70% de los médicos del país, sin copago, cobertura internacional, habitación en suite, compañero hospitalario ilimitado y cirugía estética anual.',
-        },
-        {
-          titulo: 'Swiss Medical SMG40 y superiores',
-          cuerpo: 'Los planes SMG40, SMG50 y superiores de Swiss Medical tienen acceso exclusivo a los 11 sanatorios propios más modernos del país (Suizo Argentina, Los Arcos, Agote, Zabala y más), con hotelería de primer nivel, médico de cabecera y gestores de salud personales. El SMG40 parte de $390.775 para 30 años.',
+          titulo: 'OSDE 510 y Swiss Medical SMG70',
+          get cuerpo() {
+            return `Son los planes tope de las dos prepagas más grandes. El Plan 510 de OSDE cuesta ${lista('osde', '510')} a los 30 años y ${lista('osde', '510', 50)} a los 50; el SMG70 de Swiss Medical, ${lista('swiss-medical', 'smg70')} y ${lista('swiss-medical', 'smg70', 50)}. Qué incluye cada uno (habitación, reintegros, cobertura en el exterior) está en la página de cada plan.`
+          },
+          enlace: { href: '/prepagas/osde/510', texto: 'Precio y cobertura del OSDE 510' },
         },
         {
           titulo: '¿Vale la pena pagar tanto?',
-          cuerpo: 'La diferencia real entre un plan de $200.000 y uno de $600.000 no es tanto la cobertura médica básica (que el PMO garantiza en todos), sino la experiencia: turnos el mismo día, hotelería de internación de 5 estrellas, menos trámites de autorización, y acceso a especialistas de referencia sin derivaciones. Para quien usa mucho el sistema de salud, puede valer la pena.',
+          cuerpo: 'Todos los planes, del más barato al más caro, tienen que cubrir el Programa Médico Obligatorio (PMO). Lo que cambia en los planes altos es la cartilla (qué sanatorios y médicos entran), la habitación de internación, los copagos y los reintegros por atenderte fuera de cartilla. Si usás poco el sistema de salud, un plan intermedio suele alcanzar; antes de pagar un plan tope, fijate si tus médicos y tu sanatorio ya están en uno más barato.',
         },
       ],
-      conclusion: 'Las prepagas premium tienen sentido para personas que usan frecuentemente el sistema de salud, valoran la comodidad y tienen las posibilidades económicas. Para la mayoría, un plan intermedio (SMG20, OSDE 310) ofrece cobertura más que suficiente a la mitad del precio.',
+      get conclusion() {
+        return `Los planes más caros tienen sentido si vas a usar su cartilla o sus reintegros. Para comparar, un plan intermedio como el OSDE 310 cuesta ${lista('osde', '310')} y el Swiss Medical SMG20 ${lista('swiss-medical', 'smg20')} a los 30 años (${MES_PRECIO}).`
+      },
     },
     prepagasRelacionadas: ['swiss-medical', 'osde'],
     keywords: ['prepagas mas caras argentina', 'prepaga premium argentina', 'osde 510 precio', 'swiss medical smg70'],
@@ -165,17 +214,22 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'swiss-medical-para-jovenes',
     titulo: 'Swiss Medical para jóvenes: ¿qué plan conviene en 2026?',
-    bajada: 'El plan S1 empieza en $185.773 para menores de 30. Analizamos si vale la pena o conviene una alternativa más económica.',
+    get bajada() {
+      return `El plan S1 cuesta ${lista('swiss-medical', 's1')} a los 30 años (${MES_PRECIO}). Analizamos si vale la pena o conviene una alternativa más económica.`
+    },
     metaDescripcion: 'Swiss Medical tiene planes económicos para jóvenes (S1, S2). ¿Vale la pena o conviene Premedic o Sancor? Comparativa honesta para menores de 30 años.',
     categoria: 'Comparativas',
     fechaPublicacion: '2026-05-20',
+    fechaActualizacion: '2026-12-13',
     tiempoLectura: 7,
     contenido: {
       intro: 'Swiss Medical diseñó los planes S1 y S2 especialmente para jóvenes que buscan el respaldo de una prepaga premium sin pagar el precio de los planes SMG. ¿Son una buena opción?',
       secciones: [
         {
           titulo: 'Planes S1 y S2: lo que incluyen',
-          cuerpo: 'El plan S1 ($185.773/mes para 30 años) y S2 ($233.226/mes) cubren internación, urgencias, consultas con copago y maternidad. No se limitan a los Swiss Medical Center: se atienden con la cartilla de prestadores de Swiss (el S1, la misma que el SMG02; el S2 suma el Hospital Italiano y la Fundación Favaloro), según nuestro asesor oficial. El copago es lo que los hace más económicos.',
+          get cuerpo() {
+            return `El plan S1 (${lista('swiss-medical', 's1')} por mes a los 30 años) y el S2 (${lista('swiss-medical', 's2')}) cubren internación, urgencias, consultas con copago y maternidad. No se limitan a los Swiss Medical Center: se atienden con la cartilla de prestadores de Swiss (el S1, la misma que el SMG02; el S2 suma el Hospital Italiano y la Fundación Favaloro), según nuestro asesor oficial. El copago es lo que los hace más económicos. Precios oficiales de ${MES_PRECIO}, CABA/GBA.`
+          },
         },
         {
           titulo: 'La limitación principal: el copago',
@@ -183,14 +237,16 @@ export const blogPosts: BlogPost[] = [
         },
         {
           titulo: '¿Vale más la pena Premedic o Sancor?',
-          cuerpo: 'Si el precio es tu principal criterio: Premedic Plan 200 a $107.044 te da cobertura PMO completa por casi la mitad del precio del S1. Sancor F700 ($257.337) te da red abierta a nivel nacional como entrada, o el F800 ($320.358) con mejor cobertura. La diferencia está en el respaldo institucional y la calidad de la red propia de Swiss.',
+          get cuerpo() {
+            return `Si el precio es tu principal criterio: el Premedic Plan 200 cuesta ${lista('premedic', 'plan-200')} y cubre el PMO, contra ${lista('swiss-medical', 's1')} del S1. En Sancor Salud, el F700 cuesta ${lista('sancor-salud', 'f700')} y el F800 ${lista('sancor-salud', 'f800')}. Todos a los 30 años, ${MES_PRECIO}. La diferencia está en la cartilla: fijate cuál tiene a tus médicos y sanatorios.`
+          },
         },
         {
           titulo: '¿Cuándo conviene el S1 o S2 de Swiss Medical?',
-          cuerpo: 'El S1 y S2 convienen si: querés la cartilla de Swiss pagando menos y aceptás el copago, vivís en CABA/GBA donde la red es amplia, o tu empresa tiene un convenio con Swiss Medical. Para el resto, Premedic o Sancor son más convenientes económicamente.',
+          cuerpo: 'El S1 y S2 convienen si: querés la cartilla de Swiss pagando menos y aceptás el copago, vivís en CABA/GBA donde la red es amplia, o tu empresa tiene un convenio con Swiss Medical. Si buscás el precio más bajo, Premedic cuesta menos.',
         },
       ],
-      conclusion: 'Los planes S de Swiss Medical son la puerta de entrada a la marca Swiss a precio accesible, pero el copago es su gran limitación si vas seguido al médico. Para jóvenes sanos en CABA con buen presupuesto, es una opción. Para jóvenes más ajustados económicamente, Premedic Plan 300 o Sancor Plan 1500 son más convenientes.',
+      conclusion: 'Los planes S de Swiss Medical son la puerta de entrada a la marca Swiss a precio accesible, pero el copago es su gran limitación si vas seguido al médico. Para jóvenes sanos en CABA con buen presupuesto, es una opción. Si el presupuesto es lo que manda, Premedic es la opción más barata.',
     },
     prepagasRelacionadas: ['swiss-medical', 'premedic', 'sancor-salud'],
     keywords: ['swiss medical plan s1 jovenes', 'swiss medical s2 precio', 'swiss medical plan economico', 'prepaga economica jovenes swiss'],
@@ -198,17 +254,34 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'premedic-vale-la-pena',
     titulo: 'Premedic 2026: ¿vale la pena la más barata de Argentina?',
-    bajada: 'Con planes desde $107.044 al mes, Premedic es la más económica del mercado. Analizamos honestamente sus ventajas y límites.',
+    get bajada() {
+      return `Con planes desde ${lista('premedic', 'plan-c100')} al mes a los 30 años (${MES_PRECIO}), Premedic tiene el plan más barato del mercado. Sus ventajas y límites.`
+    },
     metaDescripcion: 'Análisis honesto de Premedic 2026: la prepaga más barata de Argentina. ¿Vale la pena o es muy básica? Opiniones de afiliados, cobertura real y comparativa.',
     categoria: 'Análisis',
     fechaPublicacion: '2026-05-10',
-    tiempoLectura: 8,
+    fechaActualizacion: '2026-12-13',
+    tiempoLectura: 6,
     contenido: {
-      intro: 'Premedic es consistentemente la prepaga más barata de Argentina. Su plan 200 a $107.044/mes llama la atención de miles de personas que buscan cobertura médica sin gastar una fortuna. ¿Pero qué tan buena es realmente?',
+      get intro() {
+        return `Según los cuadros tarifarios informados a la SSSalud (${MES_PRECIO}), el plan más barato de Argentina a los 30 años es el ${nombrePlan(MAS_BARATO.p.slug, MAS_BARATO.pl.slug)} de ${MAS_BARATO.p.nombre}: ${formatPrecio(MAS_BARATO.v!)} por mes en CABA/GBA. ¿Qué tan buena es la cobertura por ese precio?`
+      },
       secciones: [
         {
           titulo: 'Lo bueno: el precio',
-          cuerpo: 'Muchos afiliados destacan la atención personalizada, el trato humano y la accesibilidad de los trámites.',
+          get cuerpo() {
+            return `Premedic tiene cinco planes con precio oficial. A los 30 años, en CABA/GBA y para una persona (${MES_PRECIO}):`
+          },
+          get tabla() {
+            return {
+              columnas: ['Plan', '30 años', '50 años'],
+              filas: ['plan-c100', 'plan-200', 'plan-300', 'plan-400', 'plan-500'].map((pl) => ({
+                celdas: [nombrePlan('premedic', pl), lista('premedic', pl), lista('premedic', pl, 50)],
+                href: `/prepagas/premedic/${pl}`,
+              })),
+              fuente: FUENTE_PRECIOS,
+            }
+          },
         },
         {
           titulo: 'La cobertura es el PMO completo',
@@ -216,7 +289,7 @@ export const blogPosts: BlogPost[] = [
         },
         {
           titulo: 'Las limitaciones reales',
-          cuerpo: 'Premedic solo tiene cobertura en CABA, GBA, Córdoba y Tucumán. Si viajás frecuentemente al interior o vivís fuera de esas zonas, no es una opción. Su red de prestadores es más pequeña que la de los grandes (8.000 profesionales vs 90.000 de OSDE), y no tiene sanatorios propios ni app móvil.',
+          cuerpo: 'Premedic vende sus planes en Buenos Aires (CABA y GBA), Córdoba y Tucumán; no es una prepaga de cobertura nacional como OSDE, Swiss Medical o Sancor Salud. Tampoco tiene sanatorios propios: atiende con prestadores de su cartilla, así que antes de contratar fijate si están tus médicos y la clínica que te queda cerca.',
         },
         {
           titulo: '¿Para quién es ideal?',
@@ -236,15 +309,16 @@ export const blogPosts: BlogPost[] = [
     metaDescripcion: 'Cómo pagar menos por la prepaga en Argentina sin perder cobertura. 5 estrategias reales y efectivas: cambio de plan, negociación, obra social y más.',
     categoria: 'Finanzas',
     fechaPublicacion: '2026-06-12',
+    fechaActualizacion: '2026-12-13',
     tiempoLectura: 7,
     contenido: {
       intro: 'Cuando la cuota de la prepaga empieza a pesar demasiado en el presupuesto, la primera reacción suele ser darse de baja. Pero hay opciones intermedias que pueden reducir el gasto sin quedarte sin cobertura.',
       secciones: [
-        { titulo: '1. Bajá de plan (sin cambiar de empresa)', cuerpo: 'La opción más simple: pedile a tu prepaga cambiar a un plan inferior. La diferencia de precio puede ser del 30-40% entre planes y en muchos casos la cobertura básica es idéntica.' },
+        { titulo: '1. Bajá de plan (sin cambiar de empresa)', get cuerpo() { return `La opción más simple: pedile a tu prepaga cambiar a un plan inferior. Por ejemplo, a los 30 años el OSDE 310 cuesta ${lista('osde', '310')} y el 210 ${lista('osde', '210')}; el Swiss Medical SMG20 ${lista('swiss-medical', 'smg20')} y el SMG02 ${lista('swiss-medical', 'smg02')} (${MES_PRECIO}). Todos cubren el PMO; lo que cambia es la cartilla, los copagos y los reintegros.` } },
         { titulo: '2. Aprovechá la obra social del trabajo', cuerpo: 'Si trabajás en relación de dependencia, tu empleador ya aporta el 6% de tu sueldo a una obra social. Podés derivar esos aportes a una OS de tu elección, reduciendo o eliminando el costo de bolsillo.' },
-        { titulo: '3. Negociá con la empresa', cuerpo: 'Muchas prepagas ofrecen descuentos de 10-20% por pago anual o tienen planes de retención para clientes en riesgo de baja. No tenés nada que perder llamando.' },
-        { titulo: '4. Compará con la competencia', cuerpo: 'El mercado cambia. Hacé la comparación cada 6-12 meses. Cambiarse a Premedic o Sancor puede generar un ahorro de $100.000-$200.000 mensuales con cobertura equivalente.' },
-        { titulo: '5. Evaluá el plan sin adicionales que no usás', cuerpo: 'Si no usás los servicios odontológicos ni de óptica de la prepaga, un plan sin esos adicionales puede ser considerablemente más barato. Hacé el cálculo real de cuánto usás vs cuánto pagás de más.' },
+        { titulo: '3. Negociá con la empresa', cuerpo: 'Antes de darte de baja, preguntá si hay alguna promoción vigente o un plan con copagos que baje la cuota. No tenés nada que perder llamando.' },
+        { titulo: '4. Compará con la competencia', get cuerpo() { return `Los precios cambian todos los meses. Hacé la comparación una vez al año: a los 30 años, el plan más barato del mercado (${nombrePlan(MAS_BARATO.p.slug, MAS_BARATO.pl.slug)} de ${MAS_BARATO.p.nombre}) cuesta ${formatPrecio(MAS_BARATO.v!)}, y un plan intermedio de las grandes, como el OSDE 310, ${lista('osde', '310')} (${MES_PRECIO}). Revisá que la cartilla nueva tenga a tus médicos antes de cambiarte.` } },
+        { titulo: '5. Evaluá un plan con copagos', cuerpo: 'Los planes con copago (pagás un monto fijo por consulta o estudio) tienen una cuota más baja. Si vas poco al médico, sumá cuánto pagarías de copagos en un año y compará con la diferencia de cuota.' },
       ],
       conclusion: 'La clave es no quedarse con el status quo. Revisá tu plan al menos una vez al año y compará precios. El mercado de prepagas en Argentina tiene opciones para todos los presupuestos.',
     },
@@ -274,20 +348,21 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'prepaga-cubre-remedios-cronicos',
     titulo: 'Medicamentos crónicos y prepagas: qué porcentaje te cubren',
-    bajada: 'Diabetes, hipertensión, tiroides: los remedios crónicos pueden costar $150.000 al mes o más. Qué cubren las prepagas y cómo maximizar el descuento.',
+    bajada: 'Diabetes, hipertensión, tiroides: qué porcentaje de los remedios crónicos cubren las prepagas según el PMO y cómo aprovechar el descuento.',
     metaDescripcion: 'Cobertura de medicamentos crónicos en prepagas argentinas 2026. Qué porcentaje cubren, qué remedios incluyen y cómo maximizar el descuento.',
     categoria: 'Coberturas',
     fechaPublicacion: '2026-06-05',
+    fechaActualizacion: '2026-12-13',
     tiempoLectura: 7,
     contenido: {
-      intro: 'Para personas con enfermedades crónicas, el costo de los medicamentos puede ser uno de los factores más importantes al elegir prepaga. Un paciente crónico puede gastar más de $150.000 al mes en remedios.',
+      intro: 'Para personas con enfermedades crónicas, el costo de los medicamentos puede ser uno de los factores más importantes al elegir prepaga. Por eso conviene saber qué te tienen que cubrir por ley y qué depende del plan.',
       secciones: [
         { titulo: 'El PMO y los medicamentos crónicos', cuerpo: 'El PMO establece que las prepagas deben cubrir medicamentos para enfermedades crónicas con descuentos del 40% al 100% según el tipo. Las enfermedades contempladas incluyen diabetes, hipertensión, hipotiroidismo, EPOC y muchas más.' },
-        { titulo: 'Diferencias entre prepagas', cuerpo: 'Swiss Medical y OSDE tienen los programas de medicamentos crónicos más amplios: más medicamentos cubiertos y con mayores descuentos en planes superiores. Sancor Salud y Medifé tienen buena cobertura para patologías comunes. Premedic tiene la cobertura más básica.' },
+        { titulo: 'Diferencias entre prepagas', cuerpo: 'El PMO es el piso para todas las prepagas. Por encima de eso, algunos planes altos suman más medicamentos o un porcentaje mayor de descuento: si tomás un remedio fijo, preguntá antes de contratar qué porcentaje te cubren en ese plan y pedilo por escrito.' },
         { titulo: 'Cómo maximizar el descuento', cuerpo: 'Pedile al médico que recete el genérico cuando existe equivalente, presentá la receta en la farmacia con el carnet de la prepaga, consultá si hay un programa especial de tu prepaga para la patología, y verificá si podés acceder a programas de asistencia del laboratorio fabricante.' },
         { titulo: 'El Programa SUMAR y otros estatales', cuerpo: 'Para afiliados a obras sociales, el Programa SUMAR puede complementar la cobertura. PAMI tiene el programa REMEDIAR para jubilados, con medicamentos gratuitos para patologías crónicas.' },
       ],
-      conclusion: 'Los medicamentos crónicos pueden ser un ítem enorme de gasto. La diferencia de cobertura entre prepagas puede significar $50.000-$100.000 al mes. Si tenés una patología crónica, la cobertura de medicamentos debe ser uno de los criterios principales.',
+      conclusion: 'Los medicamentos crónicos pueden ser un ítem enorme de gasto. Si tenés una patología crónica, la cobertura de medicamentos debe ser uno de los criterios principales.',
     },
     keywords: ['prepaga medicamentos cronicos cobertura', 'descuento remedios prepaga', 'prepaga diabetes medicamentos', 'cobertura farmacia prepaga argentina'],
   },
@@ -356,20 +431,21 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'cemic-para-quien-conviene',
     titulo: 'CEMIC en 2026: ¿para quién es la mejor opción?',
-    bajada: 'CEMIC tiene clínicas propias de excelencia académica y precios más bajos que OSDE. Pero solo cubre Buenos Aires. ¿Es la prepaga para vos?',
+    bajada: 'CEMIC tiene hospital universitario propio y su red está concentrada en Buenos Aires. ¿Es la prepaga para vos?',
     metaDescripcion: 'CEMIC prepaga 2026: análisis completo. Para quién conviene, cobertura, precios, limitaciones y comparativa con OSDE y Swiss Medical.',
     categoria: 'Análisis',
     fechaPublicacion: '2026-05-22',
+    fechaActualizacion: '2026-12-13',
     tiempoLectura: 7,
     contenido: {
-      intro: 'CEMIC es una de las opciones más interesantes del mercado: tiene clínicas universitarias de altísimo nivel académico y precios más accesibles que OSDE. Pero tiene una limitación importante: su cobertura es principalmente en Buenos Aires.',
+      intro: 'CEMIC es una de las opciones más interesantes del mercado: tiene hospital y centros propios ligados a su instituto universitario. Pero tiene una limitación importante: su cobertura es principalmente en Buenos Aires.',
       secciones: [
-        { titulo: 'Las clínicas CEMIC: por qué son únicas', cuerpo: 'CEMIC tiene sus propias clínicas en Palermo, Saavedra y Villa del Parque (Buenos Aires), con médicos de formación académica de altísimo nivel. Para casos complejos (oncología, neurología, cardiología), CEMIC es una referencia nacional.' },
-        { titulo: 'El precio: más accesible que los premium', cuerpo: 'El Plan A de CEMIC parte de $177.000/mes para una persona de 30 años, lo que lo hace más accesible que planes equivalentes de OSDE o Swiss Medical.' },
+        { titulo: 'Las clínicas CEMIC: por qué son únicas', cuerpo: 'CEMIC tiene su propio hospital universitario y sedes ambulatorias en la Ciudad de Buenos Aires y el GBA, donde atienden sus médicos de planta. Si querés atenderte ahí, la prepaga de CEMIC te da acceso directo.' },
+        { titulo: 'El precio', cuerpo: 'No tenemos el cuadro tarifario oficial de CEMIC cargado, así que no publicamos un precio: pedí la cotización y compará la cuota con la de un plan intermedio de OSDE o Swiss Medical para la misma edad.' },
         { titulo: 'La limitación: principalmente Buenos Aires', cuerpo: 'CEMIC tiene su fortaleza en la Ciudad de Buenos Aires y el GBA. Si viajás mucho o vivís en el interior, la red fuera de Buenos Aires es muy limitada.' },
-        { titulo: '¿Para quién es ideal CEMIC?', cuerpo: 'Conviene para: personas que viven en AMBA, que valoran la excelencia médica académica, con presupuesto intermedio, y que tienen sus médicos de cabecera en la red CEMIC.' },
+        { titulo: '¿Para quién es ideal CEMIC?', cuerpo: 'Conviene para: personas que viven en AMBA, que valoran la excelencia médica académica, y que tienen sus médicos de cabecera en la red CEMIC.' },
       ],
-      conclusion: 'CEMIC es una excelente opción para residentes de Buenos Aires que quieren calidad médica de primer nivel a precio razonable. No es la opción si vivís o viajás al interior del país. Su especialidad son los casos complejos y la medicina académica.',
+      conclusion: 'CEMIC es una excelente opción para residentes de Buenos Aires que quieren atenderse en sus centros propios. No es la opción si vivís o viajás seguido al interior del país.',
     },
     prepagasRelacionadas: ['cemic', 'osde', 'swiss-medical'],
     keywords: ['cemic prepaga conviene', 'cemic analisis 2026', 'cemic vs osde calidad', 'cemic clinicas universitarias'],
@@ -381,16 +457,32 @@ export const blogPosts: BlogPost[] = [
     metaDescripcion: 'Medifé prepaga 2026: en qué provincias conviene, cuál es su red de prestadores y comparativa con Sancor y OSDE para el interior de Argentina.',
     categoria: 'Análisis',
     fechaPublicacion: '2026-05-18',
+    fechaActualizacion: '2026-12-13',
     tiempoLectura: 6,
     contenido: {
       intro: 'Medifé es una de las prepagas menos conocidas en Buenos Aires pero muy valorada en el interior del país. Su fortaleza está en la red de prestadores en ciudades medianas y pequeñas donde otras empresas tienen menos presencia.',
       secciones: [
-        { titulo: 'La fortaleza de Medifé: el interior profundo', cuerpo: 'Medifé tiene prestadores en ciudades medianas del NOA, NEA, Cuyo y Patagonia donde otras prepagas tienen cobertura muy limitada. En ciudades como Resistencia, Posadas, La Rioja, San Luis o Neuquén, puede tener mejor cartilla que OSDE o Swiss Medical.' },
-        { titulo: 'Los precios', cuerpo: 'El Plan M200 parte desde $138.000/mes para 30 años, mientras que el M500 llega a $260.000. Son precios similares a Sancor y más bajos que OSDE en planes equivalentes.' },
-        { titulo: 'Limitaciones en Buenos Aires', cuerpo: 'En Buenos Aires, la red de Medifé es más pequeña que OSDE o Swiss Medical. Si vivís en AMBA, no es necesariamente la mejor opción a menos que tengas un médico específico que sea prestador Medifé.' },
-        { titulo: 'Comparando con Sancor Salud', cuerpo: 'Sancor tiene más prestadores en volumen total (30.000+), pero Medifé tiene mejor penetración en ciudades específicas del interior profundo. Lo mejor es verificar la cartilla para tu ciudad específica.' },
+        { titulo: 'La fortaleza de Medifé: el interior profundo', cuerpo: 'Medifé tiene prestadores en buena parte del interior. En ciudades medianas, donde la cartilla de cada prepaga varía mucho, puede tener prestadores que otras no tienen: la única forma de saberlo es buscar tus médicos y la clínica más cercana en la cartilla de tu ciudad.' },
+        {
+          titulo: 'Los precios',
+          get cuerpo() {
+            return `A los 30 años, en CABA/GBA y para una persona (${MES_PRECIO}), Medifé va de ${lista('medife', 'medife-plus')} (${nombrePlan('medife', 'medife-plus')}) a ${lista('medife', 'platinum')} (${nombrePlan('medife', 'platinum')}).`
+          },
+          get tabla() {
+            return {
+              columnas: ['Plan', '30 años', '50 años'],
+              filas: ['medife-plus', 'bronce', 'plata', 'oro', 'platinum'].map((pl) => ({
+                celdas: [nombrePlan('medife', pl), lista('medife', pl), lista('medife', pl, 50)],
+                href: `/prepagas/medife/${pl}`,
+              })),
+              fuente: FUENTE_PRECIOS,
+            }
+          },
+        },
+        { titulo: 'Limitaciones en Buenos Aires', cuerpo: 'En Buenos Aires compite con OSDE y con Swiss Medical y Galeno, que tienen sanatorios propios en AMBA. Si vivís en AMBA, compará la cartilla de tu zona antes de elegir.' },
+        { titulo: 'Comparando con Sancor Salud', cuerpo: 'Sancor Salud y Medifé son dos prepagas con mucha presencia en el interior. Cuál conviene depende de tu ciudad: buscá en la cartilla de cada una tus médicos y la clínica más cercana antes de elegir.' },
       ],
-      conclusion: 'Medifé es una excelente opción si vivís en el interior de Argentina, especialmente en ciudades medianas. Su precio competitivo y buena cobertura en el interior hacen que sea difícil de ignorar si no vivís en AMBA.',
+      conclusion: 'Medifé es una excelente opción si vivís en el interior de Argentina, especialmente en ciudades medianas. Compará su precio con el de Sancor Salud para tu edad y revisá la cartilla de tu ciudad.',
     },
     prepagasRelacionadas: ['medife', 'sancor-salud'],
     keywords: ['medife prepaga conviene', 'medife interior argentina', 'medife vs sancor interior', 'medife prepaga analisis 2026'],
