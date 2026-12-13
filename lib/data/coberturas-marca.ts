@@ -204,9 +204,9 @@ const swiss: CoberturaMarca[] = [
     prepagaSlug: 'swiss-medical',
     prepagaNombre: 'Swiss Medical',
     pregunta: '¿Swiss Medical tiene cobertura en el exterior?',
-    title: '¿Swiss Medical cubre en el exterior? Asistencia al viajero por plan (2026)',
+    title: 'Swiss Medical asistencia al viajero: qué planes la incluyen (2026)',
     description: 'Swiss Medical incluye asistencia al viajero internacional desde el SMG30 (accidentes y enfermedades agudas, viajes de hasta 60 días). S1, S2, SMG02 y SMG20 no la incluyen. Datos oficiales 2026.',
-    keywords: ['swiss medical cobertura en el exterior', 'swiss medical cobertura internacional', 'swiss medical cubre en brasil', 'swiss medical asistencia al viajero', 'swiss medical paises limitrofes'],
+    keywords: ['swiss medical asistencia al viajero', 'asistencia al viajero swiss medical', 'swiss medical asistencia al viajero internacional', 'swiss medical cobertura internacional', 'swiss medical cobertura en el exterior', 'swiss medical cubre en brasil', 'swiss medical paises limitrofes'],
     respuesta: 'Desde el SMG30. Del SMG30 al SMG70 incluyen asistencia al viajero internacional ("Swiss Medical Internacional") para el grupo familiar. S1, S2, SMG02 y SMG20 no la incluyen.',
     planes: [
       SW('S1 y S2', S1S2, false),
