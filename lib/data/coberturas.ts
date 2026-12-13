@@ -608,6 +608,12 @@ export const coberturas: CoberturaData[] = [
         q: '¿Qué empresa de asistencia al viajero usa cada prepaga?',
         a: 'Swiss Medical, OSDE, Sancor Salud y Medifé trabajan con Universal Assistance (Swiss Medical tiene una alianza con esa empresa desde julio de 2023). Universal Assistance da cobertura en todo el mundo, incluida Europa, que es el destino donde la asistencia tiene el costo más alto. Medicus trabaja con Pax Assistance y Premedic, con Cardinal Assistance (según su web oficial). Qué incluye cada plan (países, topes y días) cambia según el plan: confirmalo antes de viajar.',
       },
+      // Universal Assistance, páginas para socios de OSDE y de SanCor Salud
+      // (universal-assistance.com/ar/osde y /ar/sancor-salud, 13-dic-2026).
+      {
+        q: '¿Cómo uso la asistencia al viajero de OSDE o Sancor Salud?',
+        a: 'Según Universal Assistance, la asistencia para socios de OSDE y de SanCor Salud se gestiona desde la app de Universal Assistance (Google Play o App Store): ahí pedís asistencia médica, teleasistencia, asistencia odontológica, ayuda con el equipaje y reintegros online. También podés contratar una cobertura más amplia para ese viaje. Los países, topes y días que incluye tu plan los confirma tu prepaga.',
+      },
       {
         q: '¿Qué prepaga cubre en Uruguay, Brasil o Chile?',
         a: 'Los planes con cobertura en países limítrofes (por ejemplo, Avalian Integral y Premedic 200 a 500 según sus fichas oficiales) cubren esos países. Los planes con cobertura internacional, como Avalian Superior y Selecta, cubren además el resto del mundo. Confirmá topes y condiciones antes de viajar.',
