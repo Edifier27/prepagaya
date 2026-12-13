@@ -36,7 +36,7 @@ export const coberturas: CoberturaData[] = [
     intro: 'La salud mental es una de las coberturas más buscadas en prepagas. Todas tienen que cubrir el piso del PMO: hasta 30 consultas por año, con un máximo de 4 por mes. Pero hay grandes diferencias en cuántas sesiones cubre cada plan, si tienen copago, la calidad de la red y el acceso a psiquiatras.',
     queEstableceLaLey: 'El PMO cubre la atención ambulatoria de salud mental hasta 30 consultas por año calendario, con un máximo de 4 por mes: entrevista psicológica y psiquiátrica, psicopedagogía, psicoterapia individual, grupal, de familia y de pareja, y psicodiagnóstico. La internación por cuadros agudos se cubre hasta 30 días por año (Res. 201/2002, Anexo I, punto 4). La reglamentación de la Ley 26.657 de Salud Mental ordena adecuar esa cobertura a los principios de la ley, y para acceder no se exige certificado de discapacidad (Decreto 603/2013, art. 37).',
     prepagasRecomendadas: [
-      { slug: 'swiss-medical', razon: 'La red de profesionales de salud mental de Swiss Medical es la más amplia del país. Tienen psicólogos, psiquiatras y centros especializados en todas las zonas. Del SMG20 al SMG60 cubre 30 sesiones de psicología sin cargo por año y el SMG70, 36 (comparativo oficial de Swiss Medical, julio 2026).', planSlug: 'smg20' },
+      { slug: 'swiss-medical', razon: 'Swiss Medical tiene psicólogos y psiquiatras en cartilla y en sus Swiss Medical Center. Del SMG20 al SMG60 cubre 30 sesiones de psicología sin cargo por año y el SMG70, 36 (comparativo oficial de Swiss Medical, julio 2026).', planSlug: 'smg20' },
       { slug: 'osde', razon: 'OSDE tiene +90.000 profesionales adheridos, incluyendo una amplia red de psicólogos en todo el país. El Plan 310 cubre psicología y psiquiatría con copago razonable. Ideal si querés tener muchas opciones de profesionales.', planSlug: '310' },
       { slug: 'sancor-salud', razon: 'Sancor Salud tiene muy buena relación precio-calidad en salud mental. El Plan 3000 incluye cobertura de psicología con copago estándar y buena disponibilidad de profesionales en el interior del país.', planSlug: 'plan-3000' },
       { slug: 'avalian', razon: 'Según el diagrama de cobertura oficial de Avalian, el plan Selecta (AS400/AS500) cubre 48 sesiones de psicoterapia por año sin copago; Integral y Superior, 30 por año con copago (las virtuales por E-doc, sin copago).' },
@@ -107,7 +107,7 @@ export const coberturas: CoberturaData[] = [
       },
       {
         q: '¿La prepaga cubre si tengo un embarazo gemelar o de alto riesgo?',
-        a: 'Sí, el PMO obliga a cubrir embarazos de alto riesgo. La diferencia entre prepagas está en la calidad de los centros de neonatología y UCI neonatal a los que tenés acceso. Swiss Medical y CEMIC tienen los mejores centros de referencia.',
+        a: 'Sí, el PMO obliga a cubrir embarazos de alto riesgo. La diferencia entre prepagas está en la calidad de los centros de neonatología y UCI neonatal a los que tenés acceso. Fijate qué maternidades con neonatología de alta complejidad entran en la cartilla de tu plan.',
       },
     ],
     relacionadas: ['psicologia', 'medicamentos', 'urgencias'],
@@ -208,7 +208,7 @@ export const coberturas: CoberturaData[] = [
     intro: 'El diagnóstico de cáncer es uno de los momentos más críticos para evaluar la cobertura de una prepaga. En Argentina, la Ley 23.661 y el PMO ampliado establecen coberturas mínimas, pero las diferencias entre prepagas en acceso a centros de oncología, medicación de alto costo y velocidad de autorización pueden ser determinantes.',
     queEstableceLaLey: 'El PMO cubre quimioterapia, radioterapia, cirugía oncológica e internaciones. La Ley de Medicamentos de Alto Costo (Ley 26.689) y la cobertura de patologías poco frecuentes obligan a cubrir medicamentos de alto costo oncológicos. Las prepagas no pueden dar de baja a un afiliado por tener cáncer.',
     prepagasRecomendadas: [
-      { slug: 'swiss-medical', razon: 'Swiss Medical tiene los mejores centros oncológicos privados en convenio (Instituto Alexander Fleming, Centro Oncológico de Excelencia). Sus planes SMG20 en adelante cubren oncología con acceso rápido a especialistas y medicación de alto costo.', planSlug: 'smg20' },
+      { slug: 'swiss-medical', razon: 'La oncología y su medicación se cubren al 100% por PMO en todos los planes. En Swiss Medical, fijate en la cartilla de tu plan qué centros oncológicos te corresponden.', planSlug: 'smg20' },
       { slug: 'osde', razon: 'OSDE tiene la red oncológica más amplia en términos de cantidad de centros adheridos. Plan 310 en adelante cubre oncología integral. Su fortaleza es el acceso a tratamientos en centros de excelencia en todo el país.', planSlug: '310' },
       { slug: 'cemic', razon: 'CEMIC es un centro oncológico universitario de referencia. Sus planes cubren tratamientos oncológicos con acceso a profesores universitarios y protocolos de última generación. Ideal para segunda opinión médica.', planSlug: 'plan-individual' },
     ],
@@ -247,12 +247,12 @@ export const coberturas: CoberturaData[] = [
     emoji: '💊',
     titulo: 'Descuento en medicamentos en prepagas: qué cubre cada una',
     metaDescripcion: 'Comparativa de cobertura de medicamentos en prepagas argentinas. Descuentos en farmacia, medicación crónica, alto costo. Swiss Medical, OSDE, Sancor y más.',
-    intro: 'La cobertura de medicamentos puede representar un ahorro de $10.000 a $50.000 por mes para quienes toman medicación crónica. Todas las prepagas tienen cobertura farmacéutica, pero los porcentajes de descuento, los medicamentos incluidos y los límites varían significativamente.',
+    intro: 'Por el PMO, la prepaga cubre el 40% de los medicamentos ambulatorios y el 70% de los de uso crónico. Todas las prepagas tienen cobertura farmacéutica, pero los porcentajes de descuento, los medicamentos incluidos y los límites varían significativamente.',
     queEstableceLaLey: 'El PMO establece cobertura al 40% en medicamentos genéricos del vademécum básico. Para enfermedades crónicas (hipertensión, diabetes, hipotiroidismo), el descuento mínimo es del 70%. Los medicamentos de alto costo para enfermedades poco frecuentes deben ser cubiertos al 100% bajo la Ley 26.689.',
     prepagasRecomendadas: [
       { slug: 'swiss-medical', razon: 'Swiss Medical cubre el 40% en medicamentos en farmacia en todos sus planes estándar (de S1/S2 a SMG70), según su comparativo oficial de julio 2026.', planSlug: 'smg20' },
-      { slug: 'osde', razon: 'OSDE tiene convenio con la mayor red de farmacias del país. Sus descuentos en medicación crónica (diabetes, hipertensión, colesterol) son del 70% en el vademécum OSDE. También tienen programa de entrega a domicilio.', planSlug: '310' },
-      { slug: 'sancor-salud', razon: 'Sancor Salud ofrece muy buenos descuentos en farmacia para el interior del país, donde tiene más farmacias adheridas que la competencia. El Plan 3000 incluye cobertura al 40-70% según diagnóstico.', planSlug: 'plan-3000' },
+      { slug: 'osde', razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional, así que tiene farmacias adheridas en todo el país. La medicación crónica se cubre al 70% como fija el PMO.', planSlug: '310' },
+      { slug: 'sancor-salud', razon: 'Sancor Salud tiene mucha presencia en el interior. El Plan 3000 cubre medicamentos al 40% o al 70% según sean ambulatorios o crónicos, como fija el PMO.', planSlug: 'plan-3000' },
     ],
     prepagasRestrictivas: [],
     quePreguntar: [
@@ -269,11 +269,11 @@ export const coberturas: CoberturaData[] = [
       },
       {
         q: '¿La prepaga cubre insulina y medicamentos para diabetes?',
-        a: 'Sí. Los medicamentos para diabetes (insulina, metformina, análogos) deben cubrirse al 70% como mínimo por PMO. Swiss Medical y OSDE tienen programas especiales de diabetes con descuentos mayores y entrega de insumos (tiras reactivas, lancetas).',
+        a: 'Sí. La Ley de Diabetes (26.914) obliga a cubrir al 100% los medicamentos y los reactivos de autocontrol (tiras reactivas) indicados por el médico, en todas las prepagas.',
       },
       {
         q: '¿Puedo comprar los medicamentos en cualquier farmacia?',
-        a: 'Depende del plan. Los planes de red cerrada solo dan descuento en farmacias adheridas. Los de red abierta permiten comprar en cualquier farmacia y pedir reintegro, aunque el descuento inmediato solo aplica en la red. OSDE tiene la red de farmacias más amplia del país.',
+        a: 'Depende del plan. Los planes de red cerrada solo dan descuento en farmacias adheridas. Los de red abierta permiten comprar en cualquier farmacia y pedir reintegro, aunque el descuento inmediato solo aplica en la red.',
       },
     ],
     relacionadas: ['oncologia', 'psicologia', 'urgencias'],
@@ -289,7 +289,7 @@ export const coberturas: CoberturaData[] = [
     intro: 'Las urgencias y emergencias son la cobertura más crítica de cualquier prepaga. Cuando hay una emergencia no hay tiempo para comparar: necesitás saber de antemano si tu prepaga te cubre en la clínica más cercana, si el traslado en ambulancia está incluido y si podés internarte sin papeles previos.',
     queEstableceLaLey: 'El PMO garantiza cobertura de urgencias y emergencias las 24 horas en todo el territorio nacional, incluyendo en clínicas y hospitales que no son de la red de la prepaga si es una emergencia real. La prepaga no puede negarse a cubrir una emergencia real por motivos de red.',
     prepagasRecomendadas: [
-      { slug: 'swiss-medical', razon: 'Swiss Medical tiene el servicio de emergencias más completo: Swiss Medical Emergencias atiende en todo AMBA y CABA con ambulancias propias. Los Swiss Medical Centers son guardias propias con médicos de guardia 24/7. Para el interior tienen convenios con las principales clínicas.', planSlug: 'smg20' },
+      { slug: 'swiss-medical', razon: 'Swiss Medical tiene servicio de emergencias propio: Swiss Medical Emergencias atiende en todo AMBA y CABA con ambulancias propias. Los Swiss Medical Centers son guardias propias con médicos de guardia 24/7. Para el interior tienen convenios con las principales clínicas.', planSlug: 'smg20' },
       { slug: 'osde', razon: 'OSDE tiene convenio con las principales clínicas y sanatorios en todo el país. Su ventaja es la cobertura en el interior: en ciudades donde otras prepagas tienen poca red, OSDE casi siempre tiene clínicas adheridas.', planSlug: '310' },
       { slug: 'sancor-salud', razon: 'Sancor Salud tiene buena cobertura de urgencias en el interior con sus propios centros médicos en varias provincias. El Plan 3000 incluye ambulancias y traslado cubiertos.', planSlug: 'plan-3000' },
       { slug: 'avalian', razon: 'Todos los planes que Avalian vende online (Integral, Superior y Selecta) incluyen servicio de urgencias y emergencias las 24 hs, los 7 días, y telemedicina (E-doc), según sus fichas oficiales.' },
@@ -352,7 +352,7 @@ export const coberturas: CoberturaData[] = [
       },
       {
         q: '¿La prepaga cubre cirugía láser de ojos?',
-        a: 'Generalmente no, a menos que haya indicación médica específica (por ejemplo, intolerancia al uso de lentes de contacto con afección corneal). Swiss Medical SMG40 y OSDE 510 tienen los mejores beneficios para procedimientos oftalmológicos incluyendo algunos casos de cirugía refractiva.',
+        a: 'Generalmente no, a menos que haya indicación médica específica (por ejemplo, intolerancia al uso de lentes de contacto con afección corneal). Si te interesa, preguntá antes de contratar si tu plan cubre o reintegra la cirugía refractiva.',
       },
     ],
     relacionadas: ['odontologia', 'rehabilitacion', 'medicamentos'],
@@ -368,7 +368,7 @@ export const coberturas: CoberturaData[] = [
     queEstableceLaLey: 'El PMO cubre kinesiología, fisioterapia, fonoaudiología y terapia ocupacional cuando están indicadas médicamente. El piso es de hasta 25 sesiones por año (Programa Médico Obligatorio, según el Ministerio de Justicia); muchos planes dan más. Con Certificado Único de Discapacidad, la rehabilitación entra en la Ley 24.901, al 100% y sin ese tope.',
     prepagasRecomendadas: [
       { slug: 'swiss-medical', razon: 'Swiss Medical tiene centros de rehabilitación propios con equipamiento de última generación. Cubre kinesiología, hidroterapia, fonoaudiología y terapia ocupacional. Los planes SMG20 en adelante tienen cobertura amplia con pocos requisitos de auditoría.', planSlug: 'smg20' },
-      { slug: 'osde', razon: 'OSDE tiene la red de kinesiólogos adheridos más grande del país. Muy buena opción si querés elegir tu propio kinesiólogo. El Plan 310 cubre sesiones con copago razonable.', planSlug: '310' },
+      { slug: 'osde', razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: es más fácil encontrar kinesiólogo en cartilla cerca de tu casa. El Plan 310 cubre sesiones con copago razonable.', planSlug: '310' },
       { slug: 'sancor-salud', razon: 'Sancor Salud cubre kinesiología con buena disponibilidad en el interior del país. El Plan 3000 es competitivo en precio para quienes necesitan rehabilitación regular.', planSlug: 'plan-3000' },
     ],
     prepagasRestrictivas: [],
@@ -404,7 +404,7 @@ export const coberturas: CoberturaData[] = [
     intro: 'La cirugía bariátrica (manga gástrica, bypass gástrico) tiene una cobertura obligatoria en prepagas argentinas desde 2013. Sin embargo, los requisitos para acceder, los tiempos de espera y la calidad de los cirujanos en convenio varían enormemente.',
     queEstableceLaLey: 'La Ley 26.396 (Ley de Trastornos Alimentarios) y la Resolución 904/2010 de SSSalud establecen que las prepagas deben cubrir cirugía bariátrica cuando el paciente cumple los criterios médicos: IMC ≥ 40 o IMC ≥ 35 con comorbilidades. La cobertura incluye la cirugía, internación y seguimiento postoperatorio.',
     prepagasRecomendadas: [
-      { slug: 'swiss-medical', razon: 'Swiss Medical tiene los mejores cirujanos bariátricos del país en convenio y centros propios con programas integrales de obesidad. Cubre manga gástrica y bypass con seguimiento nutricional y psicológico incluido.', planSlug: 'smg20' },
+      { slug: 'swiss-medical', razon: 'La cirugía bariátrica está en el PMO cuando hay indicación médica (Ley 26.396 de trastornos alimentarios). Swiss Medical cubre manga gástrica y bypass con seguimiento nutricional y psicológico incluido.', planSlug: 'smg20' },
       { slug: 'osde', razon: 'OSDE tiene convenio con los principales centros bariátricos del país. El Plan 310 en adelante cubre la cirugía con programa de seguimiento. La ventaja es la disponibilidad de centros en todo el territorio nacional.', planSlug: '310' },
     ],
     prepagasRestrictivas: [

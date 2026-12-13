@@ -39,22 +39,22 @@ export const condiciones: CondicionData[] = [
     titulo: 'Mejor prepaga para diabéticos en Argentina 2026',
     metaDescripcion: 'Cuál es la mejor prepaga si tenés diabetes en Argentina. Cobertura de insulina, tiras reactivas, bombas de insulina, endocrinólogos. Comparativa completa.',
     intro: 'La diabetes es una de las condiciones crónicas más relevantes al elegir una prepaga. Las diferencias entre prepagas no están solo en los precios: están en el acceso a endocrinólogos, la cobertura de insumos (tiras reactivas, lancetas, bombas de insulina), los descuentos en medicación y la calidad del seguimiento de la enfermedad.',
-    queCubreElPMO: 'El PMO cubre: consultas con endocrinólogo, insulinas (humanas y análogos), hipoglucemiantes orales con 70% de descuento, tiras reactivas (cantidad según tipo de diabetes), hemoglobina glicosilada (HbA1c) cada 3 meses, fondo de ojo anual y evaluación podológica. La Ley 23.753 (Ley de Diabetes) amplía la cobertura obligatoria.',
+    queCubreElPMO: 'El PMO cubre: consultas con endocrinólogo, insulinas (humanas y análogos), hipoglucemiantes orales y tiras reactivas (cantidad según tipo de diabetes) al 100% por la Ley 26.914, hemoglobina glicosilada (HbA1c) cada 3 meses, fondo de ojo anual y evaluación podológica. La Ley 23.753 (Ley de Diabetes) amplía la cobertura obligatoria.',
     prepagasRecomendadas: [
       {
         slug: 'swiss-medical',
         planSlug: 'smg20',
-        razon: 'Swiss Medical tiene el programa de diabetes más completo del mercado: seguimiento por equipo multidisciplinario (endocrinólogo, nutricionista, podólogo, oftalmólogo), cobertura de bombas de insulina bajo indicación médica, y descuentos del 70-100% en insulinas análogas. Sus centros Swiss Medical tienen consultorios de diabetes especializados.',
+        razon: 'Swiss Medical tiene sanatorios y centros médicos propios (Swiss Medical Center) en AMBA para el seguimiento con endocrinólogo, nutricionista y oftalmólogo. Como toda prepaga, cubre al 100% los medicamentos y las tiras reactivas que indica la Ley de Diabetes (26.914); preguntá qué insumos extra (sensores, bomba de insulina) autoriza tu plan.',
       },
       {
         slug: 'osde',
         planSlug: '310',
-        razon: 'OSDE tiene el programa OSDE Diabetes con cobertura amplia de insumos, educación diabetológica y seguimiento. Su red de endocrinólogos es la más grande del país. El Plan 310 cubre tiras reactivas (hasta 100/mes para insulinodependientes), hemoglobinas cada 3 meses y consultas sin restricciones.',
+        razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional, así que es fácil encontrar endocrinólogo en cartilla aunque te mudes. Por la Ley de Diabetes (26.914) cubre al 100% los medicamentos y las tiras reactivas indicadas.',
       },
       {
         slug: 'sancor-salud',
         planSlug: 'plan-3000',
-        razon: 'Sancor Salud tiene buena cobertura para diabetes en el interior del país, donde OSDE y Swiss tienen menos endocrinólogos. El Plan 3000 cubre medicación con 70% de descuento y tiene convenios con los principales laboratorios de análisis.',
+        razon: 'Sancor Salud nació en Sunchales (Santa Fe) y tiene mucha presencia en el interior: si vivís fuera de AMBA, fijate en su cartilla los endocrinólogos de tu ciudad. Por la Ley de Diabetes (26.914) cubre al 100% los medicamentos y las tiras reactivas indicadas.',
       },
     ],
     preguntasAntesDeFirmar: [
@@ -144,12 +144,12 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'swiss-medical',
         planSlug: 'smg20',
-        razon: 'Swiss Medical tiene los mejores cardiólogos en convenio y acceso a sus sanatorios propios para estudios de alta complejidad. Sus descuentos en medicación antihipertensiva son del 70% para los medicamentos del vademécum. Programa preventivo cardiovascular incluido.',
+        razon: 'Swiss Medical tiene sanatorios propios para estudios de alta complejidad (ecocardiograma, holter, ergometría) y Swiss Medical Center en AMBA para los controles. La medicación antihipertensiva de uso crónico se cubre al 70%, como fija el PMO.',
       },
       {
         slug: 'osde',
         planSlug: '310',
-        razon: 'OSDE tiene la red de cardiólogos más grande del país. Para hipertensos que necesitan controles frecuentes, la variedad de profesionales disponibles es una ventaja clave. El Plan 310 cubre todos los estudios de seguimiento cardiovascular.',
+        razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: para hipertensos que necesitan controles frecuentes, tener cardiólogos en cartilla en cualquier ciudad es una ventaja. El Plan 310 cubre los estudios de seguimiento del PMO.',
       },
       {
         slug: 'premedic',
@@ -166,7 +166,7 @@ export const condiciones: CondicionData[] = [
     faq: [
       {
         q: '¿Cuánto descuento hace la prepaga en medicación para hipertensión?',
-        a: 'Por PMO, el mínimo es 70% para medicamentos antihipertensivos en enfermos crónicos. OSDE y Swiss Medical pueden llegar al 80-100% en sus propios programas. El descuento aplica en las farmacias de su red.',
+        a: 'Por PMO, el mínimo es 70% para medicamentos antihipertensivos en enfermos crónicos. Algunos planes altos dan un porcentaje mayor: preguntalo antes de contratar. El descuento aplica en las farmacias adheridas a tu prepaga.',
       },
       {
         q: '¿La hipertensión es una preexistencia que puede rechazar una prepaga?',
@@ -324,7 +324,7 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'swiss-medical',
         planSlug: 'smg20',
-        razon: 'Swiss Medical tiene los mejores reumatólogos en convenio y acceso ágil a medicación biológica. Sus centros propios tienen laboratorios para seguimiento de enfermedades autoinmunes. El proceso de autorización de biológicos es el más rápido del mercado.',
+        razon: 'Swiss Medical tiene sanatorios y centros propios con laboratorio para el seguimiento de enfermedades autoinmunes. La medicación biológica requiere autorización previa en todas las prepagas: preguntá cuánto demora y qué documentación piden.',
       },
       {
         slug: 'osde',
@@ -346,7 +346,7 @@ export const condiciones: CondicionData[] = [
       },
       {
         q: '¿Las prótesis de cadera o rodilla están cubiertas?',
-        a: 'Sí, las cirugías de reemplazo articular están cubiertas por el PMO cuando están indicadas médicamente. La cobertura incluye la prótesis, la cirugía y la rehabilitación post-operatoria. Swiss Medical y OSDE tienen los mejores centros ortopédicos para estas cirugías.',
+        a: 'Sí, las cirugías de reemplazo articular están cubiertas por el PMO cuando están indicadas médicamente. La cobertura incluye la prótesis, la cirugía y la rehabilitación post-operatoria. Antes de operarte, confirmá que el cirujano y el sanatorio estén en la cartilla de tu plan.',
       },
     ],
     coberturasRelacionadas: ['medicamentos', 'rehabilitacion', 'urgencias'],
@@ -410,7 +410,7 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'swiss-medical',
         planSlug: 'smg20',
-        razon: 'Swiss Medical tiene los mejores centros de hemodinamia y cirugía cardíaca del país en convenio (Sanatorio de la Trinidad, Sanatorio Güemes). Sus sanatorios propios tienen unidades coronarias de alta complejidad. Atención de urgencias cardiovasculares de primer nivel.',
+        razon: 'Swiss Medical tiene sanatorios propios en AMBA con unidad coronaria y guardia 24 horas. Fijate en la cartilla de tu plan qué centros de hemodinamia y cirugía cardíaca te corresponden.',
       },
       {
         slug: 'cemic',
@@ -433,7 +433,7 @@ export const condiciones: CondicionData[] = [
     faq: [
       {
         q: '¿La prepaga cubre un stent o una angioplastia?',
-        a: 'Sí. La angioplastia con stent (incluyendo stents medicados) está cubierta por el PMO. La prepaga debe cubrir el procedimiento, el stent, la internación y el seguimiento. Swiss Medical y CEMIC tienen los mejores centros de hemodinamia.',
+        a: 'Sí. La angioplastia con stent (incluyendo stents medicados) está cubierta por el PMO. La prepaga debe cubrir el procedimiento, el stent, la internación y el seguimiento. Fijate en la cartilla de tu plan qué centros de hemodinamia te corresponden.',
       },
       {
         q: '¿Puedo contratar una prepaga después de haber tenido un infarto?',
@@ -455,7 +455,7 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'osde',
         planSlug: '310',
-        razon: 'La red más grande del país juega a favor en discapacidad: más variedad de centros de rehabilitación, escuelas de integración y transporte especial habilitados cerca de donde vivís, algo clave cuando las terapias son varias veces por semana.',
+        razon: 'Ser la prepaga con más afiliados (25,5% según la SSSalud) y cobertura nacional juega a favor en discapacidad: más variedad de centros de rehabilitación, escuelas de integración y transporte especial habilitados cerca de donde vivís, algo clave cuando las terapias son varias veces por semana.',
       },
       {
         slug: 'swiss-medical',
@@ -497,7 +497,7 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'osde',
         planSlug: '310',
-        razon: 'La red más grande del país es una ventaja concreta acá: más centros de diálisis habilitados en más ciudades, lo que reduce la distancia que tenés que viajar tres veces por semana.',
+        razon: 'Tener cobertura nacional es una ventaja concreta acá: más centros de diálisis habilitados en más ciudades, lo que reduce la distancia que tenés que viajar tres veces por semana.',
       },
       {
         slug: 'swiss-medical',
