@@ -71,11 +71,11 @@ export const condiciones: CondicionData[] = [
       },
       {
         q: '¿La prepaga cubre la bomba de insulina?',
-        a: 'La Ley 23.753 obliga a cubrir bombas de insulina para pacientes con diabetes tipo 1 cuando existe indicación médica. Swiss Medical y OSDE tienen los procesos más ágiles de autorización. El proceso puede llevar entre 30 y 90 días en obtener la autorización.',
+        a: 'La Ley 23.753 obliga a cubrir bombas de insulina para pacientes con diabetes tipo 1 cuando existe indicación médica. Pasa por auditoría médica en todas las prepagas: pedí por escrito qué documentación necesitan y el plazo de respuesta.',
       },
       {
         q: '¿Cuántas tiras reactivas cubre la prepaga por mes?',
-        a: 'El PMO establece cobertura de tiras según el tipo: diabetes tipo 1 con insulina → hasta 100 tiras/mes; diabetes tipo 2 con insulina → hasta 50/mes; diabetes tipo 2 sin insulina → hasta 30/mes. Swiss Medical y OSDE respetan estos estándares; algunas prepagas menores pueden ser más restrictivas.',
+        a: 'La Ley 26.914 obliga a cubrir al 100% los reactivos de autocontrol según la prescripción médica, y la cantidad depende del tipo de diabetes y del tratamiento. Si tu médico indica más tiras de las que te autorizan, pedí la negativa por escrito y reclamá.',
       },
     ],
     coberturasRelacionadas: ['medicamentos', 'urgencias', 'optica'],
@@ -106,7 +106,7 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'sancor-salud',
         planSlug: 'plan-3000',
-        razon: 'Buena relación precio-cobertura en el interior del país, con gastroenterólogos y nutricionistas en su cartilla.',
+        razon: 'Sancor Salud nació en Sunchales (Santa Fe) y tiene mucha presencia en el interior. Si vivís fuera de AMBA, buscá en su cartilla gastroenterólogos y nutricionistas de tu ciudad.',
       },
     ],
     preguntasAntesDeFirmar: [
@@ -273,17 +273,17 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'swiss-medical',
         planSlug: 'smg20',
-        razon: 'Swiss Medical tiene la red de psiquiatras y psicólogos más amplia y con las esperas más cortas. Sus centros atienden patologías complejas incluyendo trastornos severos.',
+        razon: 'Swiss Medical tiene psicólogos y psiquiatras en cartilla y en sus Swiss Medical Center, y sanatorios propios. Del SMG20 al SMG60 cubre 30 sesiones de psicología sin cargo por año y el SMG70, 36 (comparativo oficial de Swiss Medical, julio 2026).',
       },
       {
         slug: 'osde',
         planSlug: '310',
-        razon: 'OSDE tiene la mayor variedad de profesionales de salud mental adheridos. Para quienes buscan elegir su propio psicólogo o psiquiatra, OSDE ofrece la mayor libertad de elección. El Plan 310 cubre internaciones en clínicas psiquiátricas con red amplia.',
+        razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: es más fácil encontrar psicólogo o psiquiatra en cartilla cerca de tu casa. Por PMO, todas cubren hasta 30 consultas ambulatorias de salud mental por año.',
       },
       {
         slug: 'cemic',
         planSlug: 'plan-individual',
-        razon: 'CEMIC tiene un departamento de salud mental universitario de excelencia. Ideal para casos complejos que necesitan diagnóstico diferencial o segunda opinión psiquiátrica. Sus clínicas propias tienen servicios de internación psiquiátrica.',
+        razon: 'CEMIC tiene hospital universitario propio con servicio de salud mental e internación. Si querés atenderte con sus equipos, su plan de salud te da acceso directo.',
       },
       {
         slug: 'avalian',
@@ -329,7 +329,7 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'osde',
         planSlug: '310',
-        razon: 'OSDE tiene la mayor cantidad de reumatólogos adheridos y acceso a los principales centros de reumatología del país. Para quienes viven en el interior, OSDE es la única opción que garantiza reumatólogos en ciudades medianas.',
+        razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: si vivís en una ciudad mediana, es más probable encontrar reumatólogo en su cartilla. Revisalo antes de contratar.',
       },
     ],
     preguntasAntesDeFirmar: [
@@ -342,7 +342,7 @@ export const condiciones: CondicionData[] = [
     faq: [
       {
         q: '¿La prepaga cubre los medicamentos biológicos para artritis?',
-        a: 'Sí. Los medicamentos biológicos (adalimumab, etanercept, baricitinib, etc.) deben cubrirse al 100% bajo la Ley 26.689 (enfermedades poco frecuentes) o por el PMO para artritis reumatoidea. El proceso de autorización varía: Swiss Medical y OSDE son los más ágiles.',
+        a: 'Sí. Los medicamentos biológicos (adalimumab, etanercept, baricitinib, etc.) deben cubrirse al 100% bajo la Ley 26.689 (enfermedades poco frecuentes) o por el PMO para artritis reumatoidea. En todas las prepagas requieren autorización previa con el informe del reumatólogo.',
       },
       {
         q: '¿Las prótesis de cadera o rodilla están cubiertas?',
@@ -364,17 +364,17 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'osde',
         planSlug: '310',
-        razon: 'OSDE tiene la red de profesionales especializados en TEA más amplia: terapistas ABA, fonoaudiólogos con especialización en TEA, psicólogos con experiencia en autismo. Su Plan 310 cubre las terapias intensivas sin restricciones arbitrarias de horas.',
+        razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: es más probable encontrar terapeutas de TEA (fonoaudiología, terapia ocupacional, psicología) cerca de tu casa. Por la Ley 27.043 y la Ley 24.901, todas las prepagas tienen que cubrir el abordaje integral.',
       },
       {
         slug: 'swiss-medical',
         planSlug: 'smg20',
-        razon: 'Swiss Medical tiene centros especializados en neurodesarrollo y TEA. Su equipo interdisciplinario (neuropediatra, psicólogo, fonoaudiólogo, TO) trabaja coordinadamente. Buen proceso de autorización para terapias ABA.',
+        razon: 'Swiss Medical tiene sanatorios y centros propios en AMBA con neuropediatría. Por la Ley 27.043 y la Ley 24.901 tiene que cubrir el abordaje integral del TEA; pedí por escrito qué prestadores de terapias te asignan.',
       },
       {
         slug: 'sancor-salud',
         planSlug: 'plan-3000',
-        razon: 'Sancor Salud tiene buena cobertura de TEA en el interior del país. Cumple la Ley 27.043 con acceso a profesionales en ciudades donde OSDE y Swiss tienen menos presencia.',
+        razon: 'Sancor Salud nació en Sunchales (Santa Fe) y tiene mucha presencia en el interior: si vivís fuera de AMBA, buscá en su cartilla los terapeutas de TEA de tu ciudad. Cumple la Ley 27.043 como todas las prepagas.',
       },
     ],
     preguntasAntesDeFirmar: [
@@ -387,7 +387,7 @@ export const condiciones: CondicionData[] = [
     faq: [
       {
         q: '¿Cuántas horas de terapia ABA cubre la prepaga?',
-        a: 'La Ley 27.043 no establece un límite de horas; la cobertura debe ser según indicación médica y plan terapéutico. En la práctica, las prepagas más grandes cubren entre 10 y 25 horas semanales de ABA. OSDE y Swiss Medical tienen los procesos más favorables para los pacientes.',
+        a: 'La Ley 27.043 no establece un límite de horas; la cobertura debe ser según indicación médica y plan terapéutico. Si la prepaga autoriza menos horas de las indicadas, pedí la negativa por escrito: es reclamable ante la SSSalud.',
       },
       {
         q: '¿La prepaga puede limitar la cobertura de TEA si mi hijo es mayor de 18 años?',
@@ -404,7 +404,7 @@ export const condiciones: CondicionData[] = [
     emoji: '🫀',
     titulo: 'Mejor prepaga si tenés enfermedad cardiovascular: infarto, arritmia, stent',
     metaDescripcion: 'Cuál es la mejor prepaga para enfermedades cardiovasculares en Argentina. Cobertura de cateterismo, stent, bypass, marcapasos y cardiología especializada.',
-    intro: 'Las enfermedades cardiovasculares requieren acceso inmediato a cardiología de alta complejidad, hemodinamia y cirugía cardíaca. No todas las prepagas tienen convenio con centros de hemodinamia o cirugía cardíaca de excelencia, y esa diferencia puede ser literalmente vital.',
+    intro: 'Las enfermedades cardiovasculares requieren acceso inmediato a cardiología de alta complejidad, hemodinamia y cirugía cardíaca. Lo que cambia entre prepagas y planes es qué centros de hemodinamia y cirugía cardíaca tenés en cartilla: revisalo antes de contratar.',
     queCubreElPMO: 'El PMO cubre cardiología, ECG, ecocardiograma, holter, ergometría, cateterismo diagnóstico, angioplastia con stent, cirugía cardíaca (bypass, reemplazo valvular), marcapasos y desfibriladores implantables, y rehabilitación cardíaca.',
     prepagasRecomendadas: [
       {
@@ -415,12 +415,12 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'cemic',
         planSlug: 'plan-individual',
-        razon: 'CEMIC tiene un servicio de cardiología universitario de excelencia con acceso a todos los procedimientos de alta complejidad. Ideal para pacientes cardíacos que necesitan seguimiento por cardiólogos de alto nivel académico.',
+        razon: 'CEMIC tiene hospital universitario propio con servicio de cardiología. Si querés atenderte con sus equipos, su plan de salud te da acceso directo.',
       },
       {
         slug: 'osde',
         planSlug: '410',
-        razon: 'OSDE Plan 410 tiene acceso sin copago a cardiología y todos los estudios cardiovasculares. Su red incluye los principales sanatorios cardiovasculares del país. Mejor opción para quienes viven en el interior.',
+        razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: si vivís en el interior, es más probable encontrar cardiólogos y centros cardiovasculares en su cartilla. El Plan 410 suma habitación individual en internación.',
       },
     ],
     preguntasAntesDeFirmar: [
@@ -460,12 +460,12 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'swiss-medical',
         planSlug: 'smg20',
-        razon: 'Cartilla amplia con proceso de autorizaciones digitalizado, que en la práctica agiliza la aprobación mensual de las prestaciones de Ley 24.901 frente a circuitos más manuales.',
+        razon: 'Swiss Medical tiene sanatorios y centros propios en AMBA. Las prestaciones de la Ley 24.901 (discapacidad) requieren autorización: pedí por escrito qué prestadores te asignan y cada cuánto hay que renovarla.',
       },
       {
         slug: 'sancor-salud',
         planSlug: 'plan-3000',
-        razon: 'Buena opción si estás en el interior del país, donde la red de prestadores de discapacidad de las nacionales premium suele ser más chica que la de las regionales fuertes.',
+        razon: 'Sancor Salud nació en Sunchales (Santa Fe) y tiene mucha presencia en el interior: si vivís fuera de AMBA, buscá en su cartilla los centros de rehabilitación de tu ciudad.',
       },
     ],
     preguntasAntesDeFirmar: [
@@ -502,12 +502,12 @@ export const condiciones: CondicionData[] = [
       {
         slug: 'swiss-medical',
         planSlug: 'smg20',
-        razon: 'Sanatorios propios con servicio de nefrología y diálisis integrado, y buena coordinación entre el nefrólogo de cabecera y el centro donde te dializás.',
+        razon: 'Swiss Medical tiene sanatorios propios en AMBA. La diálisis está cubierta al 100% por PMO: fijate en la cartilla de tu plan qué centros de diálisis te corresponden y cuál te queda más cerca.',
       },
       {
         slug: 'sancor-salud',
         planSlug: 'plan-3000',
-        razon: 'Buena opción si vivís en el interior del país: su red en ciudades medianas suele tener centros de diálisis donde las nacionales premium tienen menos presencia.',
+        razon: 'Sancor Salud nació en Sunchales (Santa Fe) y tiene mucha presencia en el interior: si vivís fuera de AMBA, buscá en su cartilla los centros de diálisis de tu ciudad.',
       },
     ],
     preguntasAntesDeFirmar: [

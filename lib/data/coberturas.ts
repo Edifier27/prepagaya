@@ -37,8 +37,8 @@ export const coberturas: CoberturaData[] = [
     queEstableceLaLey: 'El PMO cubre la atención ambulatoria de salud mental hasta 30 consultas por año calendario, con un máximo de 4 por mes: entrevista psicológica y psiquiátrica, psicopedagogía, psicoterapia individual, grupal, de familia y de pareja, y psicodiagnóstico. La internación por cuadros agudos se cubre hasta 30 días por año (Res. 201/2002, Anexo I, punto 4). La reglamentación de la Ley 26.657 de Salud Mental ordena adecuar esa cobertura a los principios de la ley, y para acceder no se exige certificado de discapacidad (Decreto 603/2013, art. 37).',
     prepagasRecomendadas: [
       { slug: 'swiss-medical', razon: 'Swiss Medical tiene psicólogos y psiquiatras en cartilla y en sus Swiss Medical Center. Del SMG20 al SMG60 cubre 30 sesiones de psicología sin cargo por año y el SMG70, 36 (comparativo oficial de Swiss Medical, julio 2026).', planSlug: 'smg20' },
-      { slug: 'osde', razon: 'OSDE tiene +90.000 profesionales adheridos, incluyendo una amplia red de psicólogos en todo el país. El Plan 310 cubre psicología y psiquiatría con copago razonable. Ideal si querés tener muchas opciones de profesionales.', planSlug: '310' },
-      { slug: 'sancor-salud', razon: 'Sancor Salud tiene muy buena relación precio-calidad en salud mental. El Plan 3000 incluye cobertura de psicología con copago estándar y buena disponibilidad de profesionales en el interior del país.', planSlug: 'plan-3000' },
+      { slug: 'osde', razon: 'OSDE informa más de 125.000 prestadores en todo el país, así que es más fácil encontrar psicólogo en cartilla cerca de tu casa. Por PMO, todas cubren hasta 30 consultas de salud mental por año.', planSlug: '310' },
+      { slug: 'sancor-salud', razon: 'Sancor Salud tiene mucha presencia en el interior: si vivís fuera de AMBA, buscá en su cartilla psicólogos de tu ciudad. El Plan 3000 no tiene coseguro.', planSlug: 'plan-3000' },
       { slug: 'avalian', razon: 'Según el diagrama de cobertura oficial de Avalian, el plan Selecta (AS400/AS500) cubre 48 sesiones de psicoterapia por año sin copago; Integral y Superior, 30 por año con copago (las virtuales por E-doc, sin copago).' },
     ],
     prepagasRestrictivas: [
@@ -62,7 +62,7 @@ export const coberturas: CoberturaData[] = [
       },
       {
         q: '¿Puedo ir a un psicólogo fuera de la cartilla de la prepaga?',
-        a: 'Depende del plan. Los planes de red abierta permiten consultar con cualquier profesional y luego pedir reintegro parcial. Los de red cerrada solo cubren profesionales de la cartilla. Swiss Medical SMG40 y OSDE 410/510 tienen las mejores políticas de reintegro.',
+        a: 'Depende del plan. Los planes de red abierta permiten consultar con cualquier profesional y luego pedir reintegro parcial. Los de red cerrada solo cubren profesionales de la cartilla. Los topes de reintegro suben con el plan: pedí la tabla de valores antes de contratar.',
       },
       {
         q: '¿Las prepagas cubren psicología online (telepsalud)?',
@@ -82,9 +82,9 @@ export const coberturas: CoberturaData[] = [
     intro: 'La cobertura de maternidad es una de las más consultadas antes de contratar una prepaga. El PMO garantiza un piso de cobertura, pero hay diferencias importantes entre prepagas en calidad de maternidades, obstetricia privada y atención del recién nacido.',
     queEstableceLaLey: 'El PMO cubre controles prenatales, ecografías, análisis, parto (vaginal o cesárea) e internación conjunta madre-bebé. La Ley 23.798 y el PMO ampliado incluyen también el plan SUMAR y controles del recién nacido. Las prepagas no pueden discriminar por embarazo preexistente si la cobertura de maternidad estaba incluida desde el inicio.',
     prepagasRecomendadas: [
-      { slug: 'swiss-medical', razon: 'Swiss Medical tiene maternidad propia de alta complejidad: la Clínica y Maternidad Suizo Argentina. Cubre parto, cesárea, internación conjunta, neonatología y atención ambulatoria completa del embarazo. Es la opción premium para maternidad.', planSlug: 'smg20' },
-      { slug: 'cemic', razon: 'CEMIC tiene una de las mejores maternidades universitarias del país. Sus planes cubren controles, ecografías y parto con acceso a profesores universitarios. Ideal para embarazos de alto riesgo.', planSlug: 'plan-individual' },
-      { slug: 'sancor-salud', razon: 'Sancor Salud tiene excelente cobertura de maternidad para el interior del país. El Plan 3000 cubre parto y controles con buena red de obstetras en todas las provincias.', planSlug: 'plan-3000' },
+      { slug: 'swiss-medical', razon: 'Swiss Medical tiene maternidad propia de alta complejidad: la Clínica y Maternidad Suizo Argentina. Cubre parto, cesárea, internación conjunta, neonatología y atención ambulatoria completa del embarazo.', planSlug: 'smg20' },
+      { slug: 'cemic', razon: 'CEMIC tiene hospital universitario propio con maternidad. Si querés atender el embarazo y el parto con sus equipos, su plan de salud te da acceso directo.', planSlug: 'plan-individual' },
+      { slug: 'sancor-salud', razon: 'Sancor Salud tiene mucha presencia en el interior: si vivís fuera de AMBA, buscá en su cartilla obstetras y maternidades de tu ciudad. El plan materno infantil del PMO cubre embarazo, parto y el primer año del bebé al 100%.', planSlug: 'plan-3000' },
     ],
     prepagasRestrictivas: [
       { slug: 'premedic', detalle: 'Cobertura PMO básica. Red de obstetras más limitada, sin maternidad propia.' },
@@ -127,7 +127,7 @@ export const coberturas: CoberturaData[] = [
     prepagasRecomendadas: [
       { slug: 'swiss-medical', razon: 'Swiss Medical incluye odontología general en todos sus planes estándar (de S1/S2 a SMG70). Ortodoncia desde el SMG20 (hasta 15 años), hasta 18 años en SMG30 y SMG40 y sin límite de edad desde el SMG50; implantes desde el SMG50 (por reintegro en S1/S2), según su comparativo oficial de julio 2026.', planSlug: 'smg20' },
       { slug: 'osde', razon: 'Según OSDE, sus planes binarios cubren al 100% con prestadores contratados consultas, endodoncia, cirugía bucal, radiología, odontopediatría y periodoncia. Desde el 410 suma ortodoncia de por vida e implantes con tope anual.', planSlug: '310' },
-      { slug: 'sancor-salud', razon: 'Sancor Salud Plan 3000 incluye cobertura dental con buena relación precio-calidad. Red amplia en el interior del país, donde otras prepagas tienen menos odontólogos adheridos.', planSlug: 'plan-3000' },
+      { slug: 'sancor-salud', razon: 'Sancor Salud incluye odontología general desde la Línea FAM; el F800 y los planes de la Línea Clásica suman ortodoncia y el Plan 3000, prótesis dental, según sus fichas oficiales.', planSlug: 'plan-3000' },
       { slug: 'premedic', razon: 'Todos los planes de Premedic incluyen su red odontológica propia (Smile Group), y los planes 400 y 500 suman descuentos en implantes, ortodoncia y estética dental, según sus fichas oficiales.', planSlug: 'plan-400' },
     ],
     prepagasRestrictivas: [
@@ -209,8 +209,8 @@ export const coberturas: CoberturaData[] = [
     queEstableceLaLey: 'El PMO cubre quimioterapia, radioterapia, cirugía oncológica e internaciones. La Ley de Medicamentos de Alto Costo (Ley 26.689) y la cobertura de patologías poco frecuentes obligan a cubrir medicamentos de alto costo oncológicos. Las prepagas no pueden dar de baja a un afiliado por tener cáncer.',
     prepagasRecomendadas: [
       { slug: 'swiss-medical', razon: 'La oncología y su medicación se cubren al 100% por PMO en todos los planes. En Swiss Medical, fijate en la cartilla de tu plan qué centros oncológicos te corresponden.', planSlug: 'smg20' },
-      { slug: 'osde', razon: 'OSDE tiene la red oncológica más amplia en términos de cantidad de centros adheridos. Plan 310 en adelante cubre oncología integral. Su fortaleza es el acceso a tratamientos en centros de excelencia en todo el país.', planSlug: '310' },
-      { slug: 'cemic', razon: 'CEMIC es un centro oncológico universitario de referencia. Sus planes cubren tratamientos oncológicos con acceso a profesores universitarios y protocolos de última generación. Ideal para segunda opinión médica.', planSlug: 'plan-individual' },
+      { slug: 'osde', razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: si vivís en el interior, es más probable encontrar centros oncológicos en su cartilla. La oncología se cubre al 100% por PMO en todos los planes.', planSlug: '310' },
+      { slug: 'cemic', razon: 'CEMIC tiene hospital universitario propio con servicio de oncología. Si querés atenderte con sus equipos, su plan de salud te da acceso directo.', planSlug: 'plan-individual' },
     ],
     prepagasRestrictivas: [
       { slug: 'premedic', detalle: 'PMO básico. Para tratamientos oncológicos complejos puede requerir derivación a centros fuera de su red.' },
@@ -230,7 +230,7 @@ export const coberturas: CoberturaData[] = [
       },
       {
         q: '¿Las prepagas cubren medicamentos oncológicos de alto costo como inmunoterapia?',
-        a: 'La ley obliga a cubrir los tratamientos indicados médicamente, incluyendo inmunoterapia y terapias blanco. Sin embargo, la velocidad de autorización varía mucho. Swiss Medical y OSDE tienen los procesos más ágiles para medicación oncológica de alto costo.',
+        a: 'La ley obliga a cubrir los tratamientos indicados médicamente, incluyendo inmunoterapia y terapias blanco. Requieren autorización previa con el informe del oncólogo: si te la demoran o niegan, pedí la respuesta por escrito y reclamá ante la SSSalud.',
       },
       {
         q: '¿Puedo contratar una prepaga si ya tengo diagnóstico de cáncer?',
@@ -289,9 +289,9 @@ export const coberturas: CoberturaData[] = [
     intro: 'Las urgencias y emergencias son la cobertura más crítica de cualquier prepaga. Cuando hay una emergencia no hay tiempo para comparar: necesitás saber de antemano si tu prepaga te cubre en la clínica más cercana, si el traslado en ambulancia está incluido y si podés internarte sin papeles previos.',
     queEstableceLaLey: 'El PMO garantiza cobertura de urgencias y emergencias las 24 horas en todo el territorio nacional, incluyendo en clínicas y hospitales que no son de la red de la prepaga si es una emergencia real. La prepaga no puede negarse a cubrir una emergencia real por motivos de red.',
     prepagasRecomendadas: [
-      { slug: 'swiss-medical', razon: 'Swiss Medical tiene servicio de emergencias propio: Swiss Medical Emergencias atiende en todo AMBA y CABA con ambulancias propias. Los Swiss Medical Centers son guardias propias con médicos de guardia 24/7. Para el interior tienen convenios con las principales clínicas.', planSlug: 'smg20' },
-      { slug: 'osde', razon: 'OSDE tiene convenio con las principales clínicas y sanatorios en todo el país. Su ventaja es la cobertura en el interior: en ciudades donde otras prepagas tienen poca red, OSDE casi siempre tiene clínicas adheridas.', planSlug: '310' },
-      { slug: 'sancor-salud', razon: 'Sancor Salud tiene buena cobertura de urgencias en el interior con sus propios centros médicos en varias provincias. El Plan 3000 incluye ambulancias y traslado cubiertos.', planSlug: 'plan-3000' },
+      { slug: 'swiss-medical', razon: 'Swiss Medical tiene servicio de emergencias propio: Swiss Medical Emergencias atiende en todo AMBA y CABA con ambulancias propias. Los Swiss Medical Centers son guardias propias con médicos de guardia 24/7. En el interior atienden con las clínicas de su cartilla.', planSlug: 'smg20' },
+      { slug: 'osde', razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: si viajás o vivís en el interior, es más probable encontrar una guardia de cartilla cerca.', planSlug: '310' },
+      { slug: 'sancor-salud', razon: 'Sancor Salud tiene mucha presencia en el interior y su Centro Médico Vitus propio en Córdoba. Las urgencias y emergencias están cubiertas por PMO en todos los planes.', planSlug: 'plan-3000' },
       { slug: 'avalian', razon: 'Todos los planes que Avalian vende online (Integral, Superior y Selecta) incluyen servicio de urgencias y emergencias las 24 hs, los 7 días, y telemedicina (E-doc), según sus fichas oficiales.' },
     ],
     prepagasRestrictivas: [
@@ -333,7 +333,7 @@ export const coberturas: CoberturaData[] = [
     prepagasRecomendadas: [
       { slug: 'swiss-medical', razon: 'Swiss Medical cubre un par de anteojos o lentes de contacto standard por año y por persona en todos sus planes estándar excepto el SMG02, y también cirugía refractiva, según su comparativo oficial de julio 2026.', planSlug: 'smg20' },
       { slug: 'osde', razon: 'Según OSDE, desde el plan 410 cubre un par de anteojos completos con armazón estándar o un par de lentes de contacto cada dos años (excluye bifocales y multifocales). En los planes 210 y 310 rige lo del PMO: un par por año para menores de 15.', planSlug: '410' },
-      { slug: 'sancor-salud', razon: 'Sancor Salud Plan 3000 incluye beneficio óptico con cobertura parcial. Buena relación precio-calidad para quienes necesitan renovar anteojos cada 2 años.', planSlug: 'plan-3000' },
+      { slug: 'sancor-salud', razon: 'Según sus fichas oficiales, Sancor Salud incluye óptica (cristales y armazón) desde el Plan 1000; el 1500 suma bifocales, multifocales y lentes de contacto. También tiene ópticas propias (Óptica Vitus).', planSlug: 'plan-3000' },
     ],
     prepagasRestrictivas: [
       { slug: 'premedic', detalle: 'Sus fichas oficiales no informan anteojos sin cargo; en los planes C-100 y Simple ofrece descuentos del 20% al 40% en su red de ópticas.' },
@@ -367,9 +367,9 @@ export const coberturas: CoberturaData[] = [
     intro: 'La kinesiología y rehabilitación son esenciales después de cirugías, accidentes o para tratamiento de enfermedades crónicas. El PMO incluye cobertura básica, pero las diferencias entre prepagas en cantidad de sesiones, acceso a especialidades y copago son muy grandes.',
     queEstableceLaLey: 'El PMO cubre kinesiología, fisioterapia, fonoaudiología y terapia ocupacional cuando están indicadas médicamente. El piso es de hasta 25 sesiones por año (Programa Médico Obligatorio, según el Ministerio de Justicia); muchos planes dan más. Con Certificado Único de Discapacidad, la rehabilitación entra en la Ley 24.901, al 100% y sin ese tope.',
     prepagasRecomendadas: [
-      { slug: 'swiss-medical', razon: 'Swiss Medical tiene centros de rehabilitación propios con equipamiento de última generación. Cubre kinesiología, hidroterapia, fonoaudiología y terapia ocupacional. Los planes SMG20 en adelante tienen cobertura amplia con pocos requisitos de auditoría.', planSlug: 'smg20' },
+      { slug: 'swiss-medical', razon: 'Según su ficha, el SMG20 cubre kinesiología y fonoaudiología sin copago. Swiss Medical tiene sanatorios y centros propios en AMBA.', planSlug: 'smg20' },
       { slug: 'osde', razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: es más fácil encontrar kinesiólogo en cartilla cerca de tu casa. El Plan 310 cubre sesiones con copago razonable.', planSlug: '310' },
-      { slug: 'sancor-salud', razon: 'Sancor Salud cubre kinesiología con buena disponibilidad en el interior del país. El Plan 3000 es competitivo en precio para quienes necesitan rehabilitación regular.', planSlug: 'plan-3000' },
+      { slug: 'sancor-salud', razon: 'Sancor Salud tiene mucha presencia en el interior: si vivís fuera de AMBA, buscá kinesiólogos de tu ciudad en su cartilla. Desde el Plan 1500, la kinesiología y la fisiatría no tienen tope de sesiones, según su ficha oficial.', planSlug: 'plan-3000' },
     ],
     prepagasRestrictivas: [],
     quePreguntar: [
@@ -405,7 +405,7 @@ export const coberturas: CoberturaData[] = [
     queEstableceLaLey: 'La Ley 26.396 (Ley de Trastornos Alimentarios) y la Resolución 904/2010 de SSSalud establecen que las prepagas deben cubrir cirugía bariátrica cuando el paciente cumple los criterios médicos: IMC ≥ 40 o IMC ≥ 35 con comorbilidades. La cobertura incluye la cirugía, internación y seguimiento postoperatorio.',
     prepagasRecomendadas: [
       { slug: 'swiss-medical', razon: 'La cirugía bariátrica está en el PMO cuando hay indicación médica (Ley 26.396 de trastornos alimentarios). Swiss Medical cubre manga gástrica y bypass con seguimiento nutricional y psicológico incluido.', planSlug: 'smg20' },
-      { slug: 'osde', razon: 'OSDE tiene convenio con los principales centros bariátricos del país. El Plan 310 en adelante cubre la cirugía con programa de seguimiento. La ventaja es la disponibilidad de centros en todo el territorio nacional.', planSlug: '310' },
+      { slug: 'osde', razon: 'OSDE es la prepaga con más afiliados del país (25,5% del total según la SSSalud) y tiene cobertura nacional: es más probable encontrar un centro bariátrico de cartilla cerca. La cirugía está en el PMO cuando hay indicación médica, en todos los planes.', planSlug: '310' },
     ],
     prepagasRestrictivas: [
       { slug: 'premedic', detalle: 'Cubre por ley pero la red de cirujanos especializados es más acotada.' },
@@ -440,7 +440,7 @@ export const coberturas: CoberturaData[] = [
     intro: 'La ortodoncia es una de las coberturas dentales con más variación entre prepagas: no es parte del PMO, así que cada empresa decide si la incluye, en qué planes y con qué límite de edad. La diferencia entre un plan y otro puede ser la diferencia entre pagar un tratamiento completo de tu bolsillo o tenerlo cubierto.',
     queEstableceLaLey: 'La ortodoncia NO está en el PMO: es una prestación "superadora" que cada prepaga cubre a discreción, plan por plan. Al no ser obligatoria, las prepagas pueden aplicar límites de edad, topes de reintegro y períodos de carencia, que por ley no pueden superar los 12 meses (Decreto 1993/2011, artículo 10). En la práctica, la ortodoncia suele tener una carencia de alrededor de 6 meses.',
     prepagasRecomendadas: [
-      { slug: 'osde', razon: 'El Plan 410 de OSDE cubre ortodoncia sin límite de edad, además de implantes dentales y cirugía estética cada 3 años. Es de los pocos planes que no restringe la ortodoncia a menores.', planSlug: '410' },
+      { slug: 'osde', razon: 'El Plan 410 de OSDE cubre ortodoncia sin límite de edad, además de implantes dentales y cirugía estética cada 3 años.', planSlug: '410' },
       { slug: 'medife', razon: 'El Plan Platinum de Medifé cubre ortodoncia sin límite de edad, sumado a cobertura internacional en el Tratado Schengen. Es la opción más completa de Medifé para tratamientos prolongados.', planSlug: 'platinum' },
       { slug: 'swiss-medical', razon: 'El Plan SMG30 de Swiss Medical cubre ortodoncia hasta los 18 años en un escalón más accesible que el tope de línea, sin necesidad de ir directo al plan más caro para tener esta cobertura.', planSlug: 'smg30' },
     ],
