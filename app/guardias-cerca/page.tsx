@@ -25,6 +25,13 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESCRIPCION, url: URL, type: 'website', images: [OG_IMAGE] },
 }
 
+const AMBA: [string, string][] = [['caba', 'CABA'], ['gba-zona-norte', 'zona norte'], ['gba-zona-sur', 'zona sur'], ['gba-zona-oeste', 'zona oeste']]
+function zonasAmba(slug: string) {
+  const zonas = CARTILLAS[slug]?.zonas ?? []
+  return AMBA.filter(([z]) => zonas.some((x) => x.slug === z && x.centros.some((c) => c.guardia.length > 0)))
+    .map(([z, texto]) => ({ slug: z, texto }))
+}
+
 const faqs = [
   {
     q: '¿A qué guardia puedo ir con mi prepaga?',
@@ -112,6 +119,15 @@ export default function GuardiasCercaPage() {
                 <p className="mt-1 text-sm text-gray-600">{r.guardias} lugares con guardia y {r.internacion} con internación.</p>
                 <p className="mt-0.5 text-xs text-gray-400">{CARTILLAS[r.slug] ? textoFecha(CARTILLAS[r.slug]) : ''}</p>
                 <Link href={`/guardias-cerca?prepaga=${r.slug}`} className="mt-2 inline-block text-sm font-semibold text-[#E8002D] hover:underline">Guardias de {r.nombre} cerca tuyo</Link>
+                {/* Guardias con teléfono por zona del AMBA (13-dic-2026): la URL dueña de "guardia [prepaga] [zona]" es la cartilla de la zona */}
+                {zonasAmba(r.slug).length > 0 && (
+                  <p className="mt-1 text-sm text-gray-600">
+                    Guardias y teléfonos:{' '}
+                    {zonasAmba(r.slug).map((z, i) => (
+                      <span key={z.slug}>{i > 0 && ' · '}<Link href={`/cartillas/${r.slug}/${z.slug}#guardias`} className="text-[#E8002D] hover:underline">{z.texto}</Link></span>
+                    ))}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

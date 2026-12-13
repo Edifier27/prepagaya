@@ -8,6 +8,7 @@ import { odontologiaDeSede } from '@/lib/data/swiss-medical-odontologia'
 import { BreadcrumbSchema } from '@/components/ui/BreadcrumbSchema'
 import { BotonCotizarArriba } from '@/components/ui/BotonCotizarArriba'
 import { ldJson } from '@/lib/jsonld'
+import { CARTILLAS } from '@/lib/data/cartilla-zonas'
 
 // Una página por sede del Swiss Medical Center (11-dic-2026). Responde
 // "swiss medical center [barrio]" (+ teléfono, dirección, especialidades).
@@ -73,6 +74,8 @@ export default async function SedeSMCPage({ params }: Props) {
       : null
   const cercanas = SEDES_SMC.filter((x) => x.zona === s.zona && x.slug !== s.slug)
   const otras = cercanas.length ? cercanas : SEDES_SMC.filter((x) => x.slug !== s.slug).slice(0, 6)
+  // Guardias de la cartilla en la zona del centro, con teléfono (13-dic-2026)
+  const zonaCartilla = CARTILLAS['swiss-medical']?.zonas.find((z) => z.nombre === s.zona && z.centros.some((c) => c.guardia.length > 0))
 
   const faqs = [
     { q: `¿Dónde queda el ${s.nombre}?`, a: (o ? o.direccion : s.ubicaciones.map((u) => `${u.direccion}, ${u.localidad}`).join('; ')) + ` (${s.zona}).${o?.direccionCartilla ? ` La cartilla oficial lo lista en ${o.direccionCartilla}.` : ''}` },
@@ -316,6 +319,9 @@ export default async function SedeSMCPage({ params }: Props) {
           <ul className="text-sm space-y-1.5">
             <li><Link href="/swiss-medical-center" className="text-[#E8002D] hover:underline">Todas las sedes del Swiss Medical Center y sus especialidades</Link></li>
             <li><Link href="/prepagas-con-sanatorios-propios/swiss-medical" className="text-[#E8002D] hover:underline">Clínicas y sanatorios de Swiss Medical</Link></li>
+            {zonaCartilla && (
+              <li><Link href={`/cartillas/swiss-medical/${zonaCartilla.slug}#guardias`} className="text-[#E8002D] hover:underline">Guardias de Swiss Medical en {s.zona}, con teléfono</Link></li>
+            )}
             <li><Link href="/guardias-cerca" className="text-[#E8002D] hover:underline">Guardias de Swiss Medical cerca tuyo</Link></li>
           </ul>
         </section>

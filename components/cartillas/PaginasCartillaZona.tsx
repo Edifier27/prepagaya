@@ -16,6 +16,7 @@ import {
   type ZonaCartilla,
 } from '@/lib/data/cartilla-zonas'
 import type { PlanCartilla } from '@/lib/cartilla-zonas-geo'
+import { GuardiasUrgencia, guardiasPediatricas } from './GuardiasUrgencia'
 import { CentrosLista, UpsellPlanes, centrosConPlanSuperior } from '@/components/cartillas/CentrosLista'
 import { BuscadorCartillaZona } from '@/components/cartillas/BuscadorCartillaZona'
 import { ContratarPlanButton } from '@/components/prepagas/ContratarPlanButton'
@@ -301,6 +302,14 @@ export function faqsZona(c: CartillaPrepaga, z: ZonaCartilla) {
       a: `En ${nombreZonaTexto(c.prepagaSlug, z)} figuran ${gua.length} centro${gua.length === 1 ? '' : 's'} con ${c.labelGuardia.toLowerCase()}: ${listaNombres(gua)}.`,
     })
   }
+  // "guardia pediatrica swiss medical zona sur" (autocompletado, 13-dic-2026): solo Swiss y Premedic detallan el tipo
+  const ped = guardiasPediatricas(z.centros)
+  if (ped.length > 0) {
+    faqs.push({
+      q: `¿Dónde hay guardia pediátrica de ${c.prepagaNombre} en ${corto}?`,
+      a: `Según ${textoFechaConArticulo(c)}, en ${nombreZonaTexto(c.prepagaSlug, z)} tienen guardia pediátrica: ${listaNombres(ped, 8)}.${c.prepagaSlug === 'swiss-medical' && z.slug === 'caba' ? ' Además, el Swiss Medical Center Barrio Norte (Av. Santa Fe 2479) tiene guardia pediátrica propia las 24 horas, según la web oficial de Swiss Medical.' : ''} Llamá antes de ir: el servicio puede no estar las 24 horas.`,
+    })
+  }
   if (max && min && max.p.id !== min.p.id) {
     faqs.push({
       q: `¿Qué plan de ${c.prepagaNombre} tiene más sanatorios en ${corto}?`,
@@ -363,6 +372,12 @@ export function PaginaZona({ c, z }: { c: CartillaPrepaga; z: ZonaCartilla }) {
             . Para cada uno te mostramos la dirección, el teléfono y qué planes lo incluyen
             {z.filial ? ` (filial ${z.filial} de ${c.prepagaNombre})` : ''}.
           </p>
+          {/* Quien busca "guardia [prepaga] [zona]" tiene apuro: la sección está abajo de todo (13-dic-2026) */}
+          {cuenta.guardia > 0 && (
+            <a href="#guardias" className="inline-block mb-5 text-sm font-semibold text-[#E8002D] hover:underline">
+              ¿Urgencia? {c.labelGuardia} y teléfonos de {c.prepagaNombre} en {corto} ↓
+            </a>
+          )}
           <div className="flex flex-wrap items-center gap-3">
             <Cta c={c} zonaCorta={corto} grande />
             <Link href={base} className="inline-flex items-center gap-2 px-6 py-3 bg-white border-2 border-gray-200 hover:border-gray-300 text-gray-600 font-semibold rounded-xl transition-all text-sm">
@@ -424,10 +439,11 @@ export function PaginaZona({ c, z }: { c: CartillaPrepaga; z: ZonaCartilla }) {
       )}
 
       {cuenta.guardia > 0 && (
-        <section className="py-10 bg-gray-50 border-t border-gray-100">
+        <section id="guardias" className="py-10 bg-gray-50 border-t border-gray-100 scroll-mt-20">
           <div className="container max-w-4xl mx-auto">
             <h2 className="text-xl font-bold text-gray-900 mb-1">{c.labelGuardia} de {c.prepagaNombre} en {corto}</h2>
-            <p className="text-sm text-gray-500 mb-5">Centros con {c.labelGuardia.toLowerCase()} que figuran en la cartilla, y con qué planes.</p>
+            <p className="text-sm text-gray-500 mb-5">Centros con {c.labelGuardia.toLowerCase()} que figuran en la cartilla, con su teléfono y con qué planes.</p>
+            <GuardiasUrgencia c={c} centros={z.centros} lugar={corto} zonaSlug={z.slug} />
             <CentrosLista centros={z.centros} seccion="guardia" planes={planes} prepagaSlug={c.prepagaSlug} />
           </div>
         </section>
@@ -758,9 +774,10 @@ export function PaginaPlanZona({ c, p, z }: { c: CartillaPrepaga; p: PlanCartill
       )}
 
       {n.guardia > 0 && (
-        <section className="py-10 bg-gray-50 border-t border-gray-100">
+        <section id="guardias" className="py-10 bg-gray-50 border-t border-gray-100 scroll-mt-20">
           <div className="container max-w-4xl mx-auto">
-                        <h2 className="text-xl font-bold text-gray-900 mb-5">{c.labelGuardia} del {c.prepagaNombre} {pc} en {corto}</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-5">{c.labelGuardia} del {c.prepagaNombre} {pc} en {corto}</h2>
+            <GuardiasUrgencia c={c} centros={lista} lugar={corto} zonaSlug={z.slug} nombre={`${c.prepagaNombre} ${pc}`} propias={false} />
             <CentrosLista centros={lista} seccion="guardia" planes={planes} prepagaSlug={c.prepagaSlug} />
           </div>
         </section>
