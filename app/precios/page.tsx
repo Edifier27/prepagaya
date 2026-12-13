@@ -175,7 +175,8 @@ export default function PreciosPage(): React.ReactElement {
             Precios visibles sin formularios. Referencia: persona de 30 años, contratación individual.{' '}
             Fuente: cuadros tarifarios oficiales de la{' '}
             <a href={PRECIOS_FUENTE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-800">Superintendencia de Servicios de Salud</a>
-            {' '}para las prepagas que los declaran; el resto, precio de referencia.
+            {' '}para las prepagas que los declaran; el resto, precio de referencia.{' '}
+            Para el precio de tu grupo y tu zona, <Link href="/comparador" className="font-semibold text-[#E8002D] hover:underline">cotizá tu prepaga online</Link>.
           </p>
 
           <BotonCotizarArriba desde="precios" className="mb-6" />

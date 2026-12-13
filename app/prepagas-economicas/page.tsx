@@ -171,7 +171,7 @@ export default function PrepagasEconomicasPage() {
           <p className="text-gray-600 max-w-2xl leading-relaxed">
             La prepaga más barata por precio oficial es{' '}
             <strong>{masBarata.prep.nombre} {masBarata.planMinimo.nombre}</strong>, a{' '}
-            <strong>{formatPrecio(masBarata.planMinimo.precio)}/mes</strong> para una persona de 30 años en CABA y GBA ({PRECIO_ACTUALIZADO.toLowerCase()}, cuadro de la Superintendencia de Servicios de Salud). Todas cubren el PMO completo, el mismo piso legal que el plan más caro del mercado: la diferencia está en la cartilla, los sanatorios y los copagos, no en la cobertura que exige la ley.
+            <strong>{formatPrecio(masBarata.planMinimo.precio)}/mes</strong> para una persona de 30 años en CABA y GBA ({PRECIO_ACTUALIZADO.toLowerCase()}, cuadro de la Superintendencia de Servicios de Salud). Todas cubren el PMO completo, el mismo piso legal que el plan más caro del mercado: la diferencia está en la cartilla, los sanatorios y los copagos, no en la cobertura que exige la ley. Para el precio exacto de tu grupo, <Link href="/comparador" className="font-semibold text-[#E8002D] hover:underline">cotizá tu prepaga online</Link>.
           </p>
           <BotonCotizarArriba desde="economicas" className="mt-5" />
         </div>
