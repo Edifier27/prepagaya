@@ -1621,7 +1621,70 @@ export const guias: GuiaData[] = [
       },
     ],
     keywords: ['prepaga cubre en uruguay', 'osde cobertura en uruguay', 'swiss medical cobertura uruguay', 'prepaga punta del este', 'cobertura medica punta del este argentinos', 'asistencia al viajero uruguay prepaga'],
-    relacionadas: ['prepaga-para-uruguayos-en-argentina', 'seguro-medico-obligatorio-extranjeros'],
+    relacionadas: ['prepaga-para-uruguayos-en-argentina', 'prepaga-cobertura-en-brasil', 'seguro-medico-obligatorio-extranjeros'],
+    prepagasRelacionadas: ['swiss-medical', 'premedic', 'avalian'],
+  },
+  // 13-dic-2026 (temporada de verano): "prepaga cubre en brasil", "osde 210
+  // cobertura en brasil", "swiss medical cubre en brasil"… Mismos datos
+  // oficiales que /coberturas/exterior y la guía de Uruguay; Brasil es país
+  // limítrofe, así que entra también en los planes con cobertura regional.
+  {
+    slug: 'prepaga-cobertura-en-brasil',
+    titulo: '¿Mi prepaga me cubre en Brasil? Asistencia al viajero plan por plan (2026)',
+    metaDescripcion: 'Qué planes de prepaga cubren en Brasil: Swiss Medical desde el SMG30, Premedic 200 a 500 y Avalian Integral, Superior y Selecta, según sus fichas oficiales. Días, alcance y qué hacer si tu plan no cubre.',
+    tiempoLectura: 4,
+    categoria: 'Cobertura',
+    fechaActualizacion: '2026-12-13',
+    contenido: {
+      intro: 'Depende del plan: la ley no obliga a las prepagas a cubrir fuera del país, pero muchos planes incluyen asistencia al viajero y Brasil, como país limítrofe, entra tanto en los planes con cobertura regional como en los internacionales. Según sus fichas oficiales, cubren en Brasil Swiss Medical desde el SMG30, Premedic en los planes 200 a 500 y Avalian en los planes Integral, Superior y Selecta.',
+      secciones: [
+        {
+          titulo: 'Qué cubre la asistencia al viajero en Brasil',
+          cuerpo: 'Es para accidentes y enfermedades repentinas y agudas que aparecen durante el viaje: la atención de la urgencia, con un tope por evento. No cubre tratamientos programados, controles ni enfermedades que ya tenías antes de salir, y tiene un límite de días por viaje (en Swiss Medical, hasta 60 días corridos desde la salida de Argentina). Antes de viajar, guardá en el celular el teléfono de la asistencia de tu plan y llevá la credencial.',
+        },
+        {
+          titulo: 'Florianópolis, Río o el nordeste: lo que cambia es el plan, no la playa',
+          cuerpo: 'Brasil es país limítrofe, así que un plan con cobertura en limítrofes te cubre en todo Brasil, no solo en la frontera. Lo que tenés que mirar es otra cosa: el tope por evento, los días por viaje y si hay que avisar o registrar el viaje antes de salir. Esos datos están en el reglamento de tu plan o en la app de la empresa de asistencia.',
+        },
+        {
+          titulo: '¿Tu plan no cubre fuera del país? Subí de plan antes de las vacaciones',
+          cuerpo: 'Si tenés un plan sin cobertura en el exterior, podés pasarte a uno que la tenga. En Swiss Medical, pasar del SMG20 al SMG30 suma la cobertura internacional para todo el grupo familiar; cotizando online tenés 15% OFF. Chequeá desde qué fecha rige el plan nuevo para que te tome el viaje.',
+          cta: { texto: 'Cotizá un plan con cobertura en Brasil y en el exterior.', boton: 'Cotizar Swiss Medical con 15% OFF', href: '/prepagas/swiss-medical/smg30' },
+        },
+      ],
+      conclusion: 'Para un viaje a Brasil, fijate si tu plan incluye países limítrofes o cobertura internacional y cuántos días cubre. Si no la incluye, cotizá un plan que sí o sacá una asistencia al viajero aparte para ese viaje.',
+    },
+    tabla: {
+      titulo: 'Qué planes cubren en Brasil',
+      columnas: ['Prepaga', 'Planes con cobertura en Brasil', 'Alcance', 'Asistencia'],
+      filas: [
+        { celdas: ['Swiss Medical', 'SMG30, SMG40, SMG50, SMG60 y SMG70', 'Internacional (Brasil incluido); viajes de hasta 60 días', 'Universal Assistance'], slug: 'swiss-medical' },
+        { celdas: ['Premedic', 'Planes 200, 300, 400 y 500', 'Argentina y países limítrofes', 'Cardinal Assistance'], slug: 'premedic' },
+        { celdas: ['Avalian', 'Integral (limítrofes); Superior y Selecta (internacional)', 'Según el plan', 'Universal Assistance'], slug: 'avalian' },
+        { celdas: ['OSDE, Sancor Salud y Medifé', 'Consultá tu plan', 'Según el plan', 'Universal Assistance'] },
+      ],
+      nota: 'Fuentes: comparativo de coberturas (julio 2026) y alcance de cobertura (agosto-septiembre 2026) de Swiss Medical, cotizador oficial de Avalian y fichas oficiales de Premedic. En Swiss Medical, S1, S2, SMG02 y SMG20 no incluyen cobertura en el exterior.',
+    },
+    faq: [
+      {
+        q: '¿Swiss Medical me cubre en Brasil?',
+        a: 'Sí desde el SMG30: SMG30, SMG40, SMG50, SMG60 y SMG70 incluyen asistencia al viajero internacional (Universal Assistance) para accidentes y enfermedades repentinas, en viajes de hasta 60 días corridos. S1, S2, SMG02 y SMG20 no la incluyen.',
+      },
+      {
+        q: '¿OSDE me cubre en Brasil?',
+        a: 'OSDE trabaja con Universal Assistance para la asistencia al viajero. Qué países, topes y días incluye depende del plan: confirmalo con OSDE antes de viajar.',
+      },
+      {
+        q: '¿Necesito una asistencia al viajero aparte para ir a Brasil?',
+        a: 'Solo si tu plan no cubre fuera del país, si te quedás más días de los que cubre o si querés topes más altos. Con un plan que incluye países limítrofes o cobertura internacional, las urgencias del viaje están cubiertas dentro de los topes del plan.',
+      },
+      {
+        q: '¿La prepaga cubre una enfermedad que ya tenía antes de viajar?',
+        a: 'En general no: la asistencia al viajero cubre accidentes y enfermedades repentinas y agudas que aparecen después de salir. En Swiss Medical, el alcance oficial lo dice así. Si tenés un tratamiento en curso, llevá la medicación y la receta para todo el viaje.',
+      },
+    ],
+    keywords: ['prepaga cubre en brasil', 'osde cobertura en brasil', 'osde 210 cobertura en brasil', 'swiss medical cubre en brasil', 'asistencia al viajero brasil prepaga', 'cobertura medica en brasil para argentinos', 'sancor salud cobertura en brasil'],
+    relacionadas: ['prepaga-cobertura-en-uruguay'],
     prepagasRelacionadas: ['swiss-medical', 'premedic', 'avalian'],
   },
   {

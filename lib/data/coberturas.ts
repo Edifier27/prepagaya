@@ -612,9 +612,19 @@ export const coberturas: CoberturaData[] = [
         q: '¿Qué prepaga cubre en Uruguay, Brasil o Chile?',
         a: 'Los planes con cobertura en países limítrofes (por ejemplo, Avalian Integral y Premedic 200 a 500 según sus fichas oficiales) cubren esos países. Los planes con cobertura internacional, como Avalian Superior y Selecta, cubren además el resto del mundo. Confirmá topes y condiciones antes de viajar.',
       },
+      // 13-dic-2026 (temporada): destinos fuera de la región.
+      {
+        q: '¿Qué prepaga me cubre en Europa o Estados Unidos?',
+        a: 'Solo los planes con cobertura internacional: según sus fichas oficiales, Swiss Medical del SMG30 al SMG70 (viajes de hasta 60 días) y Avalian Superior y Selecta. Los planes que cubren solo países limítrofes, como Avalian Integral y Premedic 200 a 500, no cubren Europa ni Estados Unidos. Revisá el tope por evento de tu plan antes de viajar.',
+      },
+      {
+        q: '¿La asistencia al viajero de la prepaga cubre enfermedades preexistentes?',
+        a: 'En general no. En Swiss Medical, el alcance oficial dice que rige solo para accidentes y enfermedades repentinas y agudas contraídas después de la fecha de inicio del viaje. Si tenés un tratamiento en curso, llevá la medicación y la receta para todo el viaje.',
+      },
     ],
+    guiasRelacionadas: ['prepaga-cobertura-en-brasil', 'prepaga-cobertura-en-uruguay'],
     relacionadas: ['urgencias', 'medicamentos', 'odontologia'],
-    keywords: ['prepaga con cobertura en el exterior', 'asistencia al viajero prepaga', 'cobertura medica internacional prepaga', 'prepaga cubre en uruguay', 'prepaga cubre en brasil', 'cobertura medica en el exterior', 'swiss medical cobertura internacional', 'osde universal assistance', 'sancor salud asistencia al viajero', 'medife universal assistance', 'medicus pax assistance'],
+    keywords: ['prepaga con cobertura en el exterior', 'asistencia al viajero prepaga', 'cobertura medica internacional prepaga', 'prepaga cubre en uruguay', 'prepaga cubre en brasil', 'prepaga cubre en europa', 'prepaga cubre en estados unidos', 'cobertura medica en el exterior', 'swiss medical cobertura internacional', 'osde universal assistance', 'sancor salud asistencia al viajero', 'medife universal assistance', 'medicus pax assistance'],
   },
 ]
 
