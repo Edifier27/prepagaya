@@ -55,7 +55,7 @@ const guiaLinks: { slug: string; label: string; href?: string }[] = [
   { slug: 'opcion-de-cambio-obra-social', label: 'Cambiar de obra social' },
   { slug: 'unificar-aportes-obra-social', label: 'Unificar aportes' },
   { slug: 'hijos-21-a-25-anos-obra-social', label: 'Hijos: hasta qué edad cubre' },
-  { slug: 'osde-plan-flux-que-es', label: 'OSDE Plan Flux: qué es', href: '/blog/osde-plan-flux-que-es' },
+  { slug: 'osde-plan-flux-que-es', label: 'OSDE Plan Flux: qué es', href: '/prepagas/osde/flux' },
 ]
 
 // ── SVG Icons ──────────────────────────────────────────────────────────────────
