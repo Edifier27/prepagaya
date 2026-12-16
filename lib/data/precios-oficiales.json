@@ -12,11 +12,11 @@
     "sancor-salud": 202612,
     "prevencion-salud": 202612,
     "avalian": 202612,
-    "galeno": 202611,
+    "galeno": 202612,
     "luis-pasteur": 202612,
     "hospital-italiano": 202612
   },
-  "generado": "2026-12-09",
+  "generado": "2026-12-16",
   "precios": {
     "swiss-medical": {
       "smg02": 296862,
@@ -91,13 +91,13 @@
       "as500": 1062239
     },
     "galeno": {
-      "azul-200": 296893,
-      "azul-220": 326441,
-      "plata-300": 375429,
-      "plata-330": 420476,
-      "oro-400": 481857,
-      "oro-440": 558851,
-      "oro-550": 844171
+      "azul-200": 303722,
+      "azul-220": 333949,
+      "plata-300": 384064,
+      "plata-330": 430147,
+      "oro-400": 492940,
+      "oro-440": 571705,
+      "oro-550": 863587
     },
     "luis-pasteur": {
       "novo": 357369,
