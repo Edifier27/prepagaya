@@ -782,9 +782,9 @@ export function ComparadorWizard({ zonasSEO, initialZona, initialProvincia, orig
   // Clarity (8-oct-2026): el "Ver precios" deshabilitado recibía clics muertos
   // y el "+" se tocaba decenas de veces. Ahora el botón siempre responde.
   const [faltaEdad, setFaltaEdad] = useState(false)
-  // Mayores de 66 (Darío, 27-oct-2026): no ven precios, pero pueden dejar
+  // 66 años o más (Darío, 27-oct-2026; corte 17-dic-2026): no ven precios, pero pueden dejar
   // nombre y celular. El lead no va al CRM (lib/procesar-leads-kommo.ts) y
-  // queda en la solapa "Mayores de 66 años" del panel.
+  // queda en la solapa "66 años o más" del panel.
   const [mayorEstado, setMayorEstado] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
 
   // Modo enfocado: apenas se elige la zona y se avanza, se oculta el
@@ -1335,13 +1335,13 @@ export function ComparadorWizard({ zonasSEO, initialZona, initialProvincia, orig
         )}
 
         {hayMayor && (
-          <div className="mb-6 rounded-2xl border-2 border-gray-200 bg-white p-5" role="region" aria-label="Datos para mayores de 66 años">
+          <div className="mb-6 rounded-2xl border-2 border-gray-200 bg-white p-5" role="region" aria-label="Datos para personas de 66 años o más">
             {mayorEstado === 'ok' ? (
               <p className="text-sm font-semibold text-emerald-700">Listo, recibimos tus datos.</p>
             ) : (
               <>
-                <p className="font-bold text-gray-900">Las prepagas aceptan ingresos nuevos hasta los {EDAD_MAX_INGRESO} años</p>
-                <p className="mt-1 text-sm text-gray-600">Por eso no podemos mostrarte precios. Si querés, dejanos tus datos y un asesor los revisa.</p>
+                <p className="font-bold text-gray-900">El plan integral se contrata hasta los {EDAD_MAX_INGRESO} años y 11 meses</p>
+                <p className="mt-1 text-sm text-gray-600">Desde los {EDAD_MAX_INGRESO + 1} hay planes parciales de Swiss Medical (AMBU 1 e INTER 1) que complementan tu PAMI u otra obra social y se contratan en forma presencial. Por eso no podemos mostrarte precios en línea. Si querés, dejanos tus datos y un asesor los revisa.</p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <label className="flex flex-col gap-1 text-xs font-semibold text-gray-700">Nombre
                     <input id="mayor-nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="name"
@@ -1368,7 +1368,7 @@ export function ComparadorWizard({ zonasSEO, initialZona, initialProvincia, orig
             quedaba en el borde o abajo de la pantalla, y más con 2 o más integrantes. */}
         <div className="flex flex-col items-end gap-2 lg:sticky lg:bottom-4 lg:z-10">
           {faltaEdad && (
-            <p role="alert" className="text-sm font-semibold text-[#E8002D]">{hayMayor ? `Con alguien de más de ${EDAD_MAX_INGRESO} años no hay precios: dejá tus datos arriba.` : 'Elegí la edad de cada integrante para ver los precios.'}</p>
+            <p role="alert" className="text-sm font-semibold text-[#E8002D]">{hayMayor ? `Con alguien de ${EDAD_MAX_INGRESO + 1} años o más no hay precios en línea: dejá tus datos arriba.` : 'Elegí la edad de cada integrante para ver los precios.'}</p>
           )}
           <button
             onClick={() => {

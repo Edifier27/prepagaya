@@ -135,9 +135,10 @@ export const IVA_PREPAGA = 0.105
 // de dependencia). Se aporta 9% (3% trabajador + 6% empleador) y entre 10% y
 // 15% de eso va al Fondo Solidario de Redistribución: 7,5% es un valor
 // conservador. Lo usan el cotizador y la calculadora de aportes.
-/** Edad máxima para afiliarse a una prepaga: 66 años inclusive (Darío, 27-oct-2026).
- *  El sitio no muestra precios ni cotiza de 67 años en adelante. */
-export const EDAD_MAX_INGRESO = 66
+/** Edad máxima del plan integral: 65 años y 11 meses, o sea 65 años cumplidos (Darío, 17-dic-2026; antes 66
+ *  inclusive, 27-oct-2026). Desde los 66 solo hay planes parciales de Swiss Medical (AMBU 1 e INTER 1), que se
+ *  contratan en forma presencial. El sitio no muestra precios ni cotiza de 66 años en adelante. */
+export const EDAD_MAX_INGRESO = 65
 
 export const APORTE_DERIVABLE = 0.075
 

@@ -1,13 +1,15 @@
-// Leads de personas mayores (Darío, 27-oct-2026): hasta los 66 años entran
-// al CRM como siempre; con alguien de 67 o más el lead no se manda (ni CRM,
-// ni mail, ni portal: nadie le escribe) y queda en la solapa "Mayores de 66
-// años" del panel. Sin dependencias de servidor: lo usan el envío
+// Leads de personas mayores (Darío, 27-oct-2026; corte movido a 66 el 17-dic-2026:
+// el plan integral llega hasta los 65 años y 11 meses y desde los 66 solo hay planes
+// parciales, que se contratan en forma presencial): hasta los 65 años entran al CRM
+// como siempre; con alguien de 66 o más el lead no se manda (ni CRM, ni mail, ni
+// portal: nadie le escribe) y queda en la solapa "66 años o más" del panel. Sin dependencias de servidor: lo usan el envío
 // (lib/procesar-leads-kommo.ts) y el panel.
 
 /** Edad máxima con la que un lead va al CRM */
-export const EDAD_MAX_CRM = 66
+export const EDAD_MAX_CRM = 65
 
-/** kommo_estado de los leads que no se mandan por la edad */
+/** kommo_estado de los leads que no se mandan por la edad. El texto ("Mayor de 66") quedó guardado en los leads
+ *  que ya existen: no se cambia para no tener que migrar la base. Ahora aplica a 66 años o más. */
 export const ESTADO_MAYOR_66 = 'Mayor de 66: no se envía'
 
 /**
@@ -22,7 +24,7 @@ export function edadMaximaLead(edades: string | null | undefined): number | null
   return numeros.length ? Math.max(...numeros) : null
 }
 
-/** ¿Hay alguien de más de 66 años en el lead? */
+/** ¿Hay alguien de 66 años o más en el lead? */
 export function esLeadMayor(edades: string | null | undefined): boolean {
   const max = edadMaximaLead(edades)
   return max !== null && max > EDAD_MAX_CRM

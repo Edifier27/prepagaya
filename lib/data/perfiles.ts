@@ -175,8 +175,9 @@ export const perfiles: PerfilData[] = [
     emoji: '👴',
     // Search Console (3-oct-2026): "prepaga para mayores de 60". La página
     // muestra los precios oficiales por edad (components/perfiles/PreciosMayores.tsx).
-    // 27-oct-2026 (Darío): el ingreso es hasta los 66 años inclusive; no
-    // se muestra nada de 66 en adelante.
+    // 27-oct-2026 (Darío): el ingreso era hasta los 66 años inclusive. 17-dic-2026 (Darío): el plan
+    // integral llega hasta los 65 años y 11 meses; desde los 66 solo hay planes parciales de Swiss
+    // Medical (AMBU 1 e INTER 1), que se contratan en forma presencial. No se muestra nada de 66 en adelante.
     // 20-oct-2026: suma "jubilados" (Google Ads: "prepagas para jubilados"
     // 260/mes, +23 %). Es la misma intención: una sola URL, sin página aparte.
     titulo: 'Prepagas para jubilados y mayores de 60: precios por edad y cuál conviene',
@@ -204,11 +205,15 @@ export const perfiles: PerfilData[] = [
       // La pregunta "¿Cuánto cuesta…?" se arma con los precios oficiales en la página
       {
         q: '¿Qué prepaga acepta jubilados?',
-        a: 'Todas, si tenés 66 años o menos: las prepagas aceptan ingresos nuevos hasta los 66. Lo que cambia es el precio por edad: más abajo están los precios oficiales a los 55, 60 y 65 de cada una.',
+        a: 'Para un plan integral, hasta los 65 años y 11 meses (en Swiss Medical; confirmá el límite de cada prepaga). Desde los 66 hay planes parciales que complementan tu PAMI u otra obra social y se contratan en forma presencial. Lo que cambia entre prepagas es el precio por edad: más abajo están los precios oficiales a los 55, 60 y 65 de cada una.',
       },
       {
         q: '¿Hasta qué edad me puedo afiliar a una prepaga?',
-        a: 'Hasta los 66 años inclusive: para afiliarte por primera vez tenés que tener 66 o menos. El precio depende de los rangos de edad que cada prepaga declara ante la Superintendencia de Servicios de Salud. Por una preexistencia pueden cobrarte una cuota diferencial autorizada por la Superintendencia, pero no rechazarte.',
+        a: 'El plan integral se contrata hasta los 65 años y 11 meses. Desde los 66 hay planes parciales de Swiss Medical (AMBU 1 e INTER 1) que complementan tu PAMI u otra obra social; se contratan en forma presencial, no en línea. El precio depende de los rangos de edad que cada prepaga declara ante la Superintendencia de Servicios de Salud. Por una preexistencia pueden cobrarte una cuota diferencial autorizada por la Superintendencia, pero no rechazarte.',
+      },
+      {
+        q: '¿Qué son los planes parciales AMBU 1 e INTER 1 de Swiss Medical?',
+        a: 'Son los planes para quienes tienen 66 años o más y ya no pueden ingresar a un plan integral. Complementan tu PAMI u otra obra social de convenio: el AMBU 1 cubre consultas, tratamientos y estudios (la internación va por PAMI o tu obra social) y el INTER 1 cubre guardias, internación y cirugía (lo ambulatorio va por PAMI o tu obra social). Se contratan en forma presencial: no se pueden hacer en línea.',
       },
       {
         q: '¿Me pueden aumentar la cuota por cumplir 65?',

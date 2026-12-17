@@ -160,7 +160,7 @@ export default function PanelLeads({ leadsIniciales }: { leadsIniciales: LeadRow
   const [filtros, setFiltros] = useState<Filtros>(FILTROS_VACIOS)
   // Pestañas del panel: leads o moderación de reseñas (23-sep-2026)
   const [vista, setVista] = useState<'leads' | 'mayores' | 'resenas' | 'anterior'>('leads')
-  // Mayores de 66 (27-oct-2026): van en su propia solapa y no se mezclan con
+  // 66 años o más (27-oct-2026; corte 17-dic-2026): van en su propia solapa y no se mezclan con
   // los leads ni con sus números
   const esMayor = (l: LeadRow) => l.kommo_estado === ESTADO_MAYOR_66 || esLeadMayor(l.edades)
   const cantidadMayores = useMemo(() => leads.filter(esMayor).length, [leads])
@@ -674,7 +674,7 @@ Los leads de prueba se llaman "PRUEBA PrepagaYa": borralos del CRM.`)
 
       <div className="max-w-3xl mx-auto p-4">
         <div className="flex gap-1.5 mb-3">
-          {([['leads', 'Leads'], ['mayores', 'Mayores de 66 años'], ['resenas', 'Reseñas'], ['anterior', 'Base anterior']] as const).map(([id, label]) => (
+          {([['leads', 'Leads'], ['mayores', '66 años o más'], ['resenas', 'Reseñas'], ['anterior', 'Base anterior']] as const).map(([id, label]) => (
             <button key={id} onClick={() => setVista(id)}
               className={`text-sm font-semibold rounded-xl px-4 py-2 transition-colors ${vista === id ? 'bg-gray-900 text-white' : 'bg-white border border-gray-200 text-gray-600 hover:text-gray-900'}`}>
               {label}

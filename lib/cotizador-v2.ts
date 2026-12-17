@@ -149,8 +149,8 @@ export function centrosPropiosSwiss(zona: ZonaV2): string {
 export function errorDeEdad(edades: (number | null)[]): string {
   if (edades.some((e) => e === null || !Number.isFinite(e) || e < 0)) return 'Completá la edad de cada integrante.'
   const e = edades as number[]
-  // Ingreso hasta los 66 años inclusive (Darío, 27-oct-2026)
-  if (e.some((n) => n > EDAD_MAX_INGRESO)) return `Para afiliarte a una prepaga cada integrante tiene que tener ${EDAD_MAX_INGRESO} años o menos.`
+  // Plan integral hasta los 65 años y 11 meses (Darío, 17-dic-2026)
+  if (e.some((n) => n > EDAD_MAX_INGRESO)) return `El plan integral se contrata hasta los ${EDAD_MAX_INGRESO} años y 11 meses. Desde los ${EDAD_MAX_INGRESO + 1} hay planes parciales, que se contratan en forma presencial.`
   return ''
 }
 

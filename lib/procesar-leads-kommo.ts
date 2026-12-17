@@ -47,9 +47,9 @@ export async function procesarLeadsPendientesDeKommo(): Promise<{ procesados: nu
     const fuenteMail = detalleOrigen(lead)
     const fecha = new Date(lead.creado_en).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })
 
-    // Mayores de 66 (Darío, 27-oct-2026): con alguien de 67 años o más el
+    // 66 años o más (Darío, 27-oct-2026; corte 17-dic-2026): con alguien de 66 años o más el
     // lead no va a ningún lado (ni CRM, ni mail, ni portal), así nadie le
-    // manda mensajes. Queda en el panel, en la solapa "Mayores de 66 años".
+    // manda mensajes. Queda en el panel, en la solapa "66 años o más".
     if (esLeadMayor(edades)) {
       await marcarResultadoKommo(lead.id, ESTADO_MAYOR_66, '')
       ok++
