@@ -687,7 +687,7 @@ Los leads de prueba se llaman "PRUEBA PrepagaYa": borralos del CRM.`)
         {vista === 'resenas' ? <PanelResenas onPendientes={setResenasPendientes} /> : (<>
         {vista === 'mayores' && (
           <p className="mb-3 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-600">
-            Leads con alguien de <strong className="text-gray-900">67 años o más</strong>: no se mandan al CRM ni reciben mensajes. Quedan acá para consultarlos.
+            Leads con alguien de <strong className="text-gray-900">66 años o más</strong>: no se mandan al CRM ni reciben mensajes. Quedan acá para consultarlos.
           </p>
         )}
         {vista === 'anterior' && (

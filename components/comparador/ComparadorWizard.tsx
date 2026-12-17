@@ -1148,7 +1148,7 @@ export function ComparadorWizard({ zonasSEO, initialZona, initialProvincia, orig
     try {
       await sendEmail({
         nombre: nombre.trim(), celular: celular.trim(), email: emailFinal, provincia: provinciaNombre,
-        personas: resumenEdadesNatural(), fuente: 'cotizacion-wizard', prepaga_interes: 'Mayores de 66: sin precios',
+        personas: resumenEdadesNatural(), fuente: 'cotizacion-wizard', prepaga_interes: '66 años o más: sin precios',
         fecha: new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' }),
         ...((origen?.desde ?? desde) ? { origen: (origen?.desde ?? desde)! } : {}),
       })
