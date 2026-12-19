@@ -689,7 +689,9 @@ export const sanatorios: Sanatorio[] = [
     aliases: ['instituto superior de otorrinolaringologia'],
     zonas: ['caba'],
     planesQueLoCubren: [
-      { prepagaSlug: 'swiss-medical', prepagaNombre: 'Swiss Medical', planSlug: 's2', planNombre: 'Plan S2', precio: 247743, nota: 'No incluido en S1/SMG02 (cartilla Nubial). Suma desde S2/SMG20 (cartilla Global).' },
+      { prepagaSlug: 'swiss-medical', prepagaNombre: 'Swiss Medical', planSlug: 's1', planNombre: 'Plan S1', precio: 197336, nota: 'Incluido también en la cartilla Nubial (S1 y SMG02), según nuestro asesor oficial de Swiss Medical (19-dic-2026).' },
+      { prepagaSlug: 'swiss-medical', prepagaNombre: 'Swiss Medical', planSlug: 'smg02', planNombre: 'Plan SMG02', precio: 277558 },
+      { prepagaSlug: 'swiss-medical', prepagaNombre: 'Swiss Medical', planSlug: 's2', planNombre: 'Plan S2', precio: 247743 },
       { prepagaSlug: 'swiss-medical', prepagaNombre: 'Swiss Medical', planSlug: 'smg20', planNombre: 'Plan SMG20', precio: 346404 },
       { prepagaSlug: 'swiss-medical', prepagaNombre: 'Swiss Medical', planSlug: 'sport-s', planNombre: 'Plan Sport-S', precio: 307805 },
       { prepagaSlug: 'swiss-medical', prepagaNombre: 'Swiss Medical', planSlug: 'sport', planNombre: 'Plan Sport', precio: 405293 },
