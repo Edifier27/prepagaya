@@ -85,6 +85,11 @@
 "descripcion": "AMSTERDAM SALUD SA"
 },
 {
+"rnemp": 317478,
+"nombre_comercial": "AMTA",
+"descripcion": "ASOCIACION MUTUAL TRANSPORTE AUTOMOTOR"
+},
+{
 "rnemp": 311036,
 "nombre_comercial": "AMUR",
 "descripcion": "ASOCIACION MUTUAL RURALISTA"
@@ -685,6 +690,11 @@
 "descripcion": "OBRA SOCIAL DE EJECUTIVOS Y DEL PERSONAL DE DIRECCION DE EMPRESAS"
 },
 {
+"rnemp": 616411,
+"nombre_comercial": "OSDEM",
+"descripcion": "OBRA SOCIAL DE MUSICOS"
+},
+{
 "rnemp": 614869,
 "nombre_comercial": "OSDEPYM",
 "descripcion": "OBRA SOCIAL DE EMPRESARIOS PROFESIONALES Y MONOTRIBUTISTAS"
@@ -810,6 +820,11 @@
 "descripcion": "REYLES S.A."
 },
 {
+"rnemp": 117757,
+"nombre_comercial": "S/D",
+"descripcion": "EMERGENCIAS DEL SUR S.R.L."
+},
+{
 "rnemp": 116608,
 "nombre_comercial": "S/D",
 "descripcion": "FISHERTON SALUD S.R.L."
@@ -818,11 +833,6 @@
 "rnemp": 316338,
 "nombre_comercial": "S/D",
 "descripcion": "ASOCIACION MUTUAL PREVINOR"
-},
-{
-"rnemp": 117757,
-"nombre_comercial": "S/D",
-"descripcion": "EMERGENCIAS DEL SUR S.R.L."
 },
 {
 "rnemp": 112660,
@@ -1000,14 +1010,14 @@
 "descripcion": "VITA`S S.A."
 },
 {
-"rnemp": 113052,
-"nombre_comercial": "VITTAL",
-"descripcion": "SOCORRO MEDICO PRIVADO S.A."
-},
-{
 "rnemp": 112981,
 "nombre_comercial": "VITTAL",
 "descripcion": "MPE S.A."
+},
+{
+"rnemp": 113052,
+"nombre_comercial": "VITTAL",
+"descripcion": "SOCORRO MEDICO PRIVADO S.A."
 },
 {
 "rnemp": 110183,
@@ -1025,11 +1035,6 @@
 "descripcion": "OBRA SOCIAL DE DIRECCION OSDO                                                                                                                                                                                                                             "
 },
 {
-"rnemp": 118538,
-"nombre_comercial": null,
-"descripcion": "BONMED S.A.                                                                                                                                                                                                                                               "
-},
-{
 "rnemp": 118521,
 "nombre_comercial": null,
 "descripcion": "ANDESALUD S.A.                                                                                                                                                                                                                                            "
@@ -1038,5 +1043,10 @@
 "rnemp": 118514,
 "nombre_comercial": null,
 "descripcion": "SANITAS SALUD S.R.L.                                                                                                                                                                                                                                      "
+},
+{
+"rnemp": 118538,
+"nombre_comercial": null,
+"descripcion": "BONMED S.A.                                                                                                                                                                                                                                               "
 }
 ]
