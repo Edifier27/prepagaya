@@ -5,6 +5,7 @@ import { cartillasInfo } from '@/lib/data/cartillas'
 import { prepagas, PRECIO_ACTUALIZADO, nivelPrecio, periodoTextoDe } from '@/lib/data/prepagas'
 import { sanatorios } from '@/lib/data/sanatorios'
 import { SITE_NAME, SITE_URL, formatPrecio } from '@/lib/utils'
+import { conVistaPreviaCartilla } from '@/lib/og/datos'
 import { PrepagaLogo } from '@/components/ui/PrepagaLogo'
 import { NivelPrecioBadge } from '@/components/ui/NivelPrecioBadge'
 import { ContratarPlanButton } from '@/components/prepagas/ContratarPlanButton'
@@ -29,7 +30,13 @@ export async function generateStaticParams() {
   return cartillasInfo.map((c) => ({ slug: c.slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+// Vista previa propia (10-dic-2026): imagen y etiquetas sociales de la cartilla, ver lib/og/datos.ts
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { slug } = await props.params
+  return conVistaPreviaCartilla(await metadataCartilla(props), slug)
+}
+
+async function metadataCartilla({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const info = cartillasInfo.find((c) => c.slug === slug)
   const prep = prepagas.find((p) => p.slug === slug)
