@@ -16,7 +16,8 @@ const PEDIATRICA = /pediátric|pediatric/i
 
 function Tel({ tel }: { tel: string }) {
   const href = telHref(tel)
-  return href ? <a href={href} className="font-semibold text-[#E8002D] hover:underline whitespace-nowrap">{tel}</a> : <span>{tel}</span>
+  // Algunas cartillas traen varios números en el mismo campo: esos tienen que poder cortar de línea.
+  return href ? <a href={href} className={`font-semibold text-[#E8002D] hover:underline ${tel.length <= 22 ? 'whitespace-nowrap' : ''}`}>{tel}</a> : <span>{tel}</span>
 }
 
 interface FilaGuardia {
