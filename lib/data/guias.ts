@@ -3119,8 +3119,8 @@ export const guiasPreguntas: GuiaData[] = [
   },
   {
     slug: 'prepaga-sigue-cobrando-despues-de-la-baja',
-    titulo: 'La prepaga me sigue cobrando después de la baja: cómo frenar el débito y recuperar la plata',
-    metaDescripcion: 'Si la prepaga te sigue cobrando después de la baja: comparar fechas, reclamo escrito, stop debit y reversión del débito (30 días), Superintendencia y Defensa del Consumidor.',
+    titulo: 'La prepaga me sigue cobrando después de la baja: qué hacer',
+    metaDescripcion: 'Si la prepaga te sigue cobrando después de la baja: reclamo escrito, stop debit, reversión del débito (30 días), Superintendencia y Defensa del Consumidor.',
     tiempoLectura: 6,
     categoria: 'Trámites',
     fechaActualizacion: '2026-10-17',

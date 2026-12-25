@@ -7,7 +7,7 @@ import { ldJson } from '@/lib/jsonld'
 
 export const metadata: Metadata = {
   title: 'Trámites de Prepaga 2026: Autorizaciones, Alta, Baja y Traspaso',
-  description: 'Guía completa de trámites de medicina prepaga en Argentina: cómo pedir autorizaciones, afiliarte, dar de baja, cambiar de prepaga y derivar los aportes de tu obra social. Paso a paso, actualizado 2026.',
+  description: 'Trámites de prepaga paso a paso: pedir autorizaciones, afiliarte, darte de baja, cambiar de prepaga y derivar los aportes de tu obra social.',
   alternates: { canonical: `${SITE_URL}/tramites` },
   keywords: [
     'tramites prepaga', 'autorizacion prepaga', 'alta prepaga', 'baja prepaga',
