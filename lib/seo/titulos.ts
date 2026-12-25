@@ -39,6 +39,14 @@ export const pesosTitulo = (n: number) => `$${Math.round(n).toLocaleString('es-A
  * noviembre); su SMG20 sí entra.
  */
 export const FICHAS_TITULO_PRECIO = ['osde', 'sancor-salud']
+
+/**
+ * Fichas que suman el "desde $X" SOLO al título, con la descripción como estaba (25-dic-2026, auditoría de "swiss medical
+ * planes precios" en docs/seo/swiss-medical-planes-precios-2026-12-25.md: puesto 7,4 y CTR 0,65 % contra 2 % de las
+ * variantes con "2026"). Swiss era el control de la prueba de títulos, que cerró el 21-dic. La descripción se cambia en
+ * un segundo paso para medir cada cosa por separado. Medir a las 2 y 4 semanas las 7 consultas de la auditoría.
+ */
+export const FICHAS_SOLO_TITULO_PRECIO = ['swiss-medical']
 export const PLANES_TITULO_PRECIO = ['osde/210', 'osde/310', 'swiss-medical/smg20']
 
 /**
