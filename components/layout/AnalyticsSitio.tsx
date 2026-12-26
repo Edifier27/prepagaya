@@ -24,6 +24,12 @@ function VisitaIA() {
       }
       if (!canal || sessionStorage.getItem('pya_visita_ia')) return
       sessionStorage.setItem('pya_visita_ia', canal)
+      // track() descarta el evento si window.va todavía no existe, y esa cola la crea <Analytics> en su propio efecto: al
+      // montar la página este efecto corría antes y casi todas las visitas se perdían (diciembre 2026: 1 evento "Visita IA"
+      // contra unas 50 visitas de chatgpt.com). Es la misma cola que arma inject() de @vercel/analytics: el script de
+      // Vercel la vacía al cargar.
+      const w = window as unknown as { va?: (...p: unknown[]) => void; vaq?: unknown[][] }
+      if (!w.va) w.va = (...p: unknown[]) => { (w.vaq = w.vaq ?? []).push(p) }
       track('Visita IA', { canal, pagina: window.location.pathname.slice(0, 100) })
     } catch { /* sin storage o sin referrer válido: no se registra */ }
   }, [])
