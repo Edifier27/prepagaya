@@ -1505,6 +1505,16 @@ export const PRECIOS_FUENTE_URL = preciosOficiales.fuenteUrl
 export const PRECIO_ACTUALIZADO = preciosOficiales.periodoTexto
 export const PRECIO_REFERENCIA = '30 años, contratación individual'
 
+// Fecha en que el workflow "Cuadros SSSalud" cargó estos precios (campo "generado" de precios-oficiales.json, 'AAAA-MM-DD').
+// Se muestra en las fichas como "Datos cargados el ..." y va como dateModified en el JSON-LD: sale del mismo archivo que
+// los precios, así se actualiza sola cada vez que el workflow corre (días 1 y 15) y nunca queda una fecha escrita a mano.
+export const PRECIOS_CARGADOS_ISO: string = preciosOficiales.generado
+export function preciosCargadosTexto(): string {
+  const [y, m, d] = PRECIOS_CARGADOS_ISO.split('-').map(Number)
+  const mes = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1]
+  return `${d} de ${mes} de ${y}`
+}
+
 // Mes del cuadro oficial de CADA prepaga (3-dic-2026). No todas publican en el mismo mes: Avalian y Premedic están
 // en septiembre y Medifé en octubre mientras el resto está en noviembre, y rotular todo con el mes global ("Noviembre
 // 2026") le ponía una fecha equivocada a esos precios. Para las que están al día da lo mismo que PRECIO_ACTUALIZADO.

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { prepagasEnSanatorio } from '@/lib/data/sanatorios-seo'
 import { BotonCotizarArriba } from '@/components/ui/BotonCotizarArriba'
 import { notFound } from 'next/navigation'
-import { prepagas, periodoTextoDe, PRECIOS_FUENTE_URL, nivelPrecio } from '@/lib/data/prepagas'
+import { prepagas, periodoTextoDe, PRECIOS_FUENTE_URL, PRECIOS_CARGADOS_ISO, nivelPrecio } from '@/lib/data/prepagas'
 import { ciudadesDestacadas, getProvinciaSEO, provinciasSEO } from '@/lib/data/zonas'
 import { getCambiosPorOrigen, getCambiosPorDestino } from '@/lib/data/cambios'
 import { getComparativasByPrepaga } from '@/lib/data/comparativas'
@@ -14,6 +14,7 @@ import { compararPlanes, type ComparacionPlanes as DatosComparacion } from '@/li
 import { ComparacionPlanes } from '@/components/prepagas/ComparacionPlanes'
 import { CartillasSwiss, faqCartillasSwiss } from '@/components/prepagas/CartillasSwiss'
 import { LineasPlanes, faqLineasPlanes } from '@/components/prepagas/LineasPlanes'
+import { TablaPrecioPorPlan } from '@/components/prepagas/TablaPrecioPorPlan'
 import { OG_SIZE, urlOgPrepaga, altOgPrepaga } from '@/lib/og/datos'
 import { NIVEL_PRECIO_LABEL, SITE_NAME, SITE_URL, formatPrecio, PRECIO_VALIDO_HASTA, PARTNERS_OFICIALES_SLUGS, TIEMPO_RESPUESTA, precioDesde } from '@/lib/utils'
 import { guias } from '@/lib/data/guias'
@@ -630,6 +631,15 @@ export default async function PrepagaSlugPage({ params }: Props) {
         priceValidUntil: PRECIO_VALIDO_HASTA,
       } } : {}),
     },
+    // dateModified = día en que el workflow "Cuadros SSSalud" cargó los precios (se actualiza solo, días 1 y 15)
+    ...(prep.planes.some((pl) => pl.fuentePrecio === 'sssalud') ? [{
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      url: `${SITE_URL}/prepagas/${slug}`,
+      name: `${prep.nombre}: planes y precios ${periodoTextoDe(prep.slug).toLowerCase()}`,
+      dateModified: PRECIOS_CARGADOS_ISO,
+      inLanguage: 'es-AR',
+    }] : []),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -1019,6 +1029,8 @@ export default async function PrepagaSlugPage({ params }: Props) {
           {prep.slug === 'swiss-medical' && (
             <p className="text-xs text-gray-500 mt-3">Tachado, el precio de lista; abajo, con el 15% OFF cotizando online (25% para monotributistas).</p>
           )}
+          {/* Un plan por fila, con período, referencia, fuente y fecha de carga (ver TablaPrecioPorPlan): lo que las IA citan */}
+          {FICHAS_PRECIOS_PRIMERO.includes(prep.slug) && <TablaPrecioPorPlan prep={prep} />}
 
           <div className="mt-6 bg-gradient-to-r from-[#E8002D] to-[#B8001F] rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-center sm:text-left">

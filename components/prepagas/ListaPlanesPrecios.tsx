@@ -8,7 +8,7 @@ import { getGrupoCartilla } from '@/lib/data/cartilla-grupos'
 // tarjeta "Los planes a tu edad" que tuvo arriba la ficha de Swiss, en todas
 // las prepagas. Precio a los 30 años; en Swiss, el de lista tachado y el
 // final con 15% OFF online (la promo es solo de Swiss).
-const DESCUENTO_SWISS = 0.15
+export const DESCUENTO_SWISS = 0.15
 
 export function ListaPlanesPrecios({ prep, destacado }: { prep: Prepaga; destacado: Plan }) {
   const conPromo = prep.slug === 'swiss-medical'
