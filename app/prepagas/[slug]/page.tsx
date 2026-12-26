@@ -38,7 +38,7 @@ import { ldJson } from '@/lib/jsonld'
 import { ComparaPlanesHero } from '@/components/prepagas/ComparaPlanesHero'
 import { ListaPlanesPrecios } from '@/components/prepagas/ListaPlanesPrecios'
 import { PLANES_PRECIO_ARRIBA, FICHAS_PRECIOS_PRIMERO } from '@/lib/seo/titulos'
-import { elegir, anioPrecios, nombreCortoPrepaga, codigoCorto, MAX_DESCRIPCION, pesosTitulo, FICHAS_TITULO_PRECIO } from '@/lib/seo/titulos'
+import { elegir, anioPrecios, nombreCortoPrepaga, codigoCorto, MAX_DESCRIPCION, pesosTitulo, FICHAS_TITULO_PRECIO, FICHAS_SOLO_TITULO_PRECIO } from '@/lib/seo/titulos'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -184,7 +184,7 @@ function tituloFicha(prep: Prepaga) {
   // salud" (3.120 impresiones, pos. 10,5, CTR 0,1%) se repartía entre la ficha y
   // las páginas "en CABA" y "en Buenos Aires". La ficha es la dueña y lo dice.
   if (prep.slug === 'hospital-italiano') return `Plan de Salud Hospital Italiano: planes y precios ${y}`
-  if (FICHAS_TITULO_PRECIO.includes(prep.slug) && Number.isFinite(precioDesde(prep))) {
+  if ((FICHAS_TITULO_PRECIO.includes(prep.slug) || FICHAS_SOLO_TITULO_PRECIO.includes(prep.slug)) && Number.isFinite(precioDesde(prep))) {
     const mes = periodoTextoDe(prep.slug).toLowerCase()
     const desde = pesosTitulo(precioDesde(prep))
     const plan = codigoCorto([...prep.planes].sort((a, b) => a.precio - b.precio)[0].nombre)
