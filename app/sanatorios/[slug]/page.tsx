@@ -108,12 +108,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Si también hay obras sociales con el sanatorio en su cartilla oficial, el
   // título lo dice: "qué obra social atiende el X" se busca mucho (1-oct-2026)
   const os = obrasSocialesEnSanatorio(slug)
+  // Título ≤65 y descripción ≤160 (control diario 21-dic-2026): si la versión
+  // completa se pasa, se usa una más corta con la misma intención.
+  const tituloLargo = os.length
+    ? `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}`
+    : `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}: desde qué plan`
+  const titulo = tituloLargo.length <= 65
+    ? tituloLargo
+    : os.length
+      ? `Prepagas y obras sociales en ${art(s.nombre)} ${s.nombre}`
+      : `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}`
+  const descCompleta = `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} (desde qué plan, para internación y guardia) y las obras sociales ${os.map((o) => o.osNombre).join(', ')}, según sus cartillas oficiales. Cotizá gratis.`
+  const descMedia = `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} y obras sociales como ${os[0]?.osNombre ?? ''}, según sus cartillas oficiales. Cotizá gratis.`
+  const descCorta = `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}, según sus cartillas oficiales. Cotizá gratis.`
+  const descripcionConOs = [descCompleta, descMedia, descCorta].find((d) => d.length <= 160) ?? descCorta
   return {
-    title: os.length
-      ? `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}`
-      : `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}: desde qué plan`,
+    title: titulo,
     description: os.length
-      ? `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} (desde qué plan, para internación y guardia) y las obras sociales ${os.map((o) => o.osNombre).join(', ')}, según sus cartillas oficiales. Cotizá gratis.`
+      ? descripcionConOs
       : `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${nombres.join(', ')}. Desde qué plan lo cubre cada una para internación y guardia, según sus cartillas oficiales. Cotizá gratis.`,
     alternates: { canonical: `${SITE_URL}/sanatorios/${slug}` },
     keywords: [
