@@ -664,8 +664,8 @@ export const guias: GuiaData[] = [
     // total, no por año: Decreto 956/2013, art. 8) y salud mental (el PMO fija
     // un piso de 30 consultas por año, no "sin límite").
     slug: 'que-cubre-la-prepaga',
-    titulo: '¿Qué cubre la prepaga? Buscador de coberturas por ley y por plan (2026)',
-    metaDescripcion: 'Buscá psicólogo, ortodoncia, anteojos, fertilización o lo que necesites: si la prepaga lo cubre por ley, con qué porcentaje o límite y qué planes lo incluyen, con la norma oficial.',
+    titulo: '¿Qué cubre la prepaga? Coberturas por ley y por plan (2026)',
+    metaDescripcion: 'Buscá psicólogo, ortodoncia, anteojos o fertilización: si la prepaga lo cubre por ley, con qué límite y qué planes lo incluyen, con la norma oficial.',
     tiempoLectura: 12,
     categoria: 'Cobertura',
     fechaActualizacion: '2026-09-27',
@@ -2888,8 +2888,8 @@ export const guiasPreguntas: GuiaData[] = [
   {
     slug: 'como-dar-de-baja-omint',
     captarBaja: true,
-    titulo: 'Cómo dar de baja Omint: el botón de baja de Autogestión y qué conviene tener a mano',
-    metaDescripcion: 'Omint tiene un "Botón de baja de servicios" en su web que te lleva a Autogestión (documento, usuario y contraseña). Paso a paso, canales de atención y qué guardar como constancia.',
+    titulo: 'Cómo dar de baja Omint: botón de baja y qué tener a mano',
+    metaDescripcion: 'Omint tiene un "Botón de baja de servicios" en su web que lleva a Autogestión. Paso a paso, canales de atención y qué guardar como constancia.',
     tiempoLectura: 4,
     categoria: 'Trámites',
     fechaActualizacion: '2026-10-17',
