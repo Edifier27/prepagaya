@@ -99,6 +99,13 @@ function planComparador(prepagaSlug: string, comparadorSlug?: string) {
   return plan ?? null
 }
 
+/** Descripción de hasta 160 caracteres: saca nombres del final de la lista (Swiss Medical queda primero) hasta que entre. */
+function descripcionCorta(armar: (nombres: string[]) => string, nombres: string[]): string {
+  let n = nombres
+  while (n.length > 1 && armar(n).length > 160) n = n.slice(0, -1)
+  return armar(n)
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const s = SANATORIOS_SEO.find((x) => x.slug === slug)
@@ -110,11 +117,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const os = obrasSocialesEnSanatorio(slug)
   return {
     title: os.length
-      ? `Qué prepagas y obras sociales atienden en ${art(s.nombre)} ${s.nombre}`
+      ? `Prepagas y obras sociales en ${art(s.nombre)} ${s.nombre}`
       : `Prepagas que atienden en ${art(s.nombre)} ${s.nombre}: desde qué plan`,
-    description: os.length
-      ? `${s.nombre}: lo tienen en cartilla ${nombres.join(', ')} (desde qué plan, para internación y guardia) y las obras sociales ${os.map((o) => o.osNombre).join(', ')}, según sus cartillas oficiales. Cotizá gratis.`
-      : `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${nombres.join(', ')}. Desde qué plan lo cubre cada una para internación y guardia, según sus cartillas oficiales. Cotizá gratis.`,
+    description: descripcionCorta(
+      (n) => os.length
+        ? `${s.nombre}: lo tienen en cartilla ${n.join(', ')} y obras sociales según sus cartillas oficiales. Cotizá gratis.`
+        : `Prepagas con ${art(s.nombre)} ${s.nombre} en cartilla: ${n.join(', ')}. Desde qué plan lo cubre cada una, según sus cartillas oficiales. Cotizá gratis.`,
+      nombres,
+    ),
     alternates: { canonical: `${SITE_URL}/sanatorios/${slug}` },
     keywords: [
       `prepagas ${s.nombre.toLowerCase()}`,
