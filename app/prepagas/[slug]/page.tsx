@@ -966,7 +966,7 @@ export default async function PrepagaSlugPage({ params }: Props) {
               ...(prep.slug === 'swiss-medical' ? [{ href: '/swiss-medical-center', label: 'Swiss Medical Center' }] : []),
               ...(totalSucursales(prep.slug) ? [{ href: '#sucursales', label: 'Sucursales' }] : []),
               ...(contacto ? [{ href: '#telefonos', label: 'Teléfonos' }] : []),
-              ...(conv?.codigoAfip?.codigos.length ? [{ href: '#convenios', label: 'Código AFIP' }] : []),
+              ...(conv?.codigoAfip?.codigos.length ? [{ href: '#convenios', label: 'Código ARCA' }] : []),
               { href: '#opiniones', label: 'Opiniones' },
               { href: '#preguntas', label: 'Preguntas' },
             ].map((x) => (
