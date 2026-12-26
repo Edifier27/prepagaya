@@ -23,6 +23,7 @@ export function ComparacionCruzadaPage({ c }: { c: Comp }) {
     edadesA.length ? `Por precio, el ${a.nombre} sale menos a los ${listaEdades(edadesA)} años.` : '',
     edadesB.length ? `El ${b.nombre} sale menos a los ${listaEdades(edadesB)} años, según su cuadro oficial.` : '',
     a.plan.copago === false && b.plan.copago ? `Además, el ${a.nombre} no tiene copago en consultas y el ${b.nombre} sí.` : '',
+    a.plan.copago && b.plan.copago === false ? `Tené en cuenta que el ${a.nombre} tiene copago en consultas y estudios, y el ${b.nombre} no.` : '',
     'Antes de decidir, fijate que tus sanatorios estén en la cartilla del plan: el link de cada uno lleva a la cartilla oficial por zona.',
   ].filter(Boolean).join(' ')
   const comparadorHref = `/comparador?${new URLSearchParams({ prepaga: b.prep.slug, plan: b.plan.slug, desde: 'comparativa' })}`
@@ -118,6 +119,11 @@ export function ComparacionCruzadaPage({ c }: { c: Comp }) {
             </table>
           </div>
           <p className="text-xs text-gray-500 mt-2">El 15% OFF online (25% si sos monotributista) aplica solo a Swiss Medical; las demás se cotizan al precio de lista.</p>
+          {c.tramosA.ultimoDesde !== null && c.tramosB.ultimoDesde !== null && c.tramosA.ultimoDesde > c.tramosB.ultimoDesde && (
+            <p className="text-sm text-gray-700 leading-relaxed mt-4">
+              <strong>Por qué cambia cuál sale menos según la edad:</strong> el {b.nombre} tiene {c.tramosB.cantidad} tramos de edad y su último aumento es a los {c.tramosB.ultimoDesde} años: desde ahí su precio no sube más en el cuadro. El {a.nombre} tiene {c.tramosA.cantidad} tramos y sigue subiendo hasta los {c.tramosA.ultimoDesde} años. Por eso el orden de precios cambia a lo largo de las edades (mirá la tabla de arriba). Fuente: cuadros tarifarios de la Superintendencia de Servicios de Salud ({mes}).
+            </p>
+          )}
         </div>
       </section>
 

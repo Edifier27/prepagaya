@@ -27,6 +27,9 @@ export const PARES_CRUZADOS: ParCruzado[] = [
   { slug: 'swiss-medical-smg20-vs-osde-210', a: ['swiss-medical', 'smg20'], b: ['osde', '210'] },
   { slug: 'swiss-medical-smg30-vs-osde-310', a: ['swiss-medical', 'smg30'], b: ['osde', '310'] },
   { slug: 'swiss-medical-smg50-vs-osde-410', a: ['swiss-medical', 'smg50'], b: ['osde', '410'] },
+  // El 210 es el plan base de OSDE y Swiss tiene dos planes por debajo del SMG20: el S1 (con copago) es el que más
+  // se separa en precio (Darío, 17-dic-2026; salen del cuadro SSSalud, ver lib/precios/motor.ts).
+  { slug: 'swiss-medical-s1-vs-osde-210', a: ['swiss-medical', 's1'], b: ['osde', '210'] },
 ]
 
 /** Plan de Swiss Medical equivalente a cada plan de OSDE, según Darío como asesor oficial (3-nov-2026).
@@ -46,7 +49,9 @@ export interface LadoCruzado {
   cartillaHref: string | null
 }
 
-export const EDADES_CRUZADAS = [25, 30, 40, 50, 60, 65]
+// Edades donde cambia quién gana: OSDE tiene tramos 0-27, 28-35 y desde los 36 (precio fijo); Swiss sube cada 5 años
+// hasta los 61 (17-dic-2026: antes 25, 30, 40, 50, 60 y 65, que no mostraban esos quiebres).
+export const EDADES_CRUZADAS = [25, 27, 30, 36, 40, 50, 55, 60, 61, 65]
 
 const codigo = (pl: Plan) => (/\d/.test(pl.nombre) ? pl.nombre.replace(/^Plan /, '') : pl.nombre)
 
@@ -114,5 +119,11 @@ export function comparacionCruzada(slug: string) {
       a: `Sí. Si trabajás en relación de dependencia, tus aportes se pueden derivar a cualquiera de las dos y pagás solo la diferencia. Al cambiar de prepaga empezás de cero con la antigüedad, así que conviene comparar el precio a tu edad antes de decidir.`,
     },
   ]
-  return { par, a, b, precios, conSanatorios, soloA, soloB, titulo, descripcion, respuestaCorta, faq }
+  // Tramos de edad de cada plan según su cuadro (la última franja "61 a 100" cuenta como un tramo): explican por qué
+  // cambia quién gana (OSDE deja de subir a los 36; Swiss sigue hasta los 61).
+  const tramos = (l: LadoCruzado) => {
+    const r = escalaPorEdad(l.prep.slug, l.plan.slug, 'caba')?.rangos ?? []
+    return { cantidad: r.length, ultimoDesde: r.length ? r[r.length - 1].desde : null }
+  }
+  return { par, a, b, precios, conSanatorios, soloA, soloB, titulo, descripcion, respuestaCorta, faq, tramosA: tramos(a), tramosB: tramos(b) }
 }
