@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCartillaSindical(slug)
   if (!os || !c) return {}
   const t = totales(c)
-  const title = `Cartilla de ${os.nombre} ${c.vigencia?.slice(-4) ?? '2026'}: sanatorios y guardias por provincia`
-  const description = `Cartilla oficial de ${os.nombre}: ${t.internacion} sanatorios con internación, ${t.guardia} guardias y ${t.diagnostico} centros de diagnóstico en ${t.provincias} provincias, con dirección y teléfono. Fuente: Superintendencia de Servicios de Salud.`
+  const title = `Cartilla de ${os.nombre} ${c.vigencia?.slice(-4) ?? '2026'}: sanatorios y guardias`
+  const description = `Cartilla oficial de ${os.nombre}: ${t.internacion} sanatorios con internación, ${t.guardia} guardias y ${t.diagnostico} centros de diagnóstico en ${t.provincias} provincias, con dirección y teléfono.`
   const n = os.nombre.toLowerCase()
   return {
     title,
